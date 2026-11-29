@@ -100,4 +100,5 @@ function ciz(){var t=R.length;$('say').textContent=t?(t.toLocaleString('tr-TR')+
 })();
 </script>
 <script>(function(){var d=document.documentElement,b=document.getElementById('temaBtn');if(!b)return;function yaz(){var k=(d.dataset.tema||'dark')==='dark';b.textContent=k?'\u2600\uFE0F Açık':'\uD83C\uDF19 Koyu';b.setAttribute('aria-label',k?'Açık temaya geç':'Koyu temaya geç')}
-b.onclick=function(){var y=(d.dataset.tema||'dark')==='dark'?'light':'dark';d.dataset.tema=y;try{localStorage.setItem('tema',y)}catch(e){}yaz()};yaz()})();</script></body></html>
+b.onclick=function(){var y=(d.dataset.tema||'dark')==='dark'?'light':'dark';d.dataset.tema=y;try{localStorage.setItem('tema',y)}catch(e){}yaz()};yaz()})();</script><script>/*geri*/(function(){try{var r=document.referrer;if(!r||r.indexOf(location.origin)!==0)return;var p=new URL(r).pathname;if(/\/(index\.html)?$/.test(p))return;var a=document.querySelector('a.back,a.back-btn');if(!a)return;var b=document.createElement('a');b.href='#';b.className=a.className;b.textContent='\u2190 Geri';b.onclick=function(e){e.preventDefault();history.back()};a.parentNode.insertBefore(b,a)}catch(e){}})();</script>
+</body></html>

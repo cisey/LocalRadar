@@ -495,5 +495,6 @@ function hesapla(){
 function ac(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var e=document.getElementById(h);if(!e)return;var d=e.tagName==='DETAILS'?e:e.closest('details.bol');if(d){d.open=true;setTimeout(function(){e.scrollIntoView()},30)}}
 b.onclick=function(){var k=b.textContent==='Tümünü aç';D().forEach(function(d){d.open=k});b.textContent=k?'Tümünü kapat':'Tümünü aç'};
 window.addEventListener('hashchange',ac);ac()})();</script>
+<script>/*geri*/(function(){try{var r=document.referrer;if(!r||r.indexOf(location.origin)!==0)return;var p=new URL(r).pathname;if(/\/(index\.html)?$/.test(p))return;var a=document.querySelector('a.back,a.back-btn');if(!a)return;var b=document.createElement('a');b.href='#';b.className=a.className;b.textContent='\u2190 Geri';b.onclick=function(e){e.preventDefault();history.back()};a.parentNode.insertBefore(b,a)}catch(e){}})();</script>
 </body>
 </html>
