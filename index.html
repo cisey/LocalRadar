@@ -144,6 +144,14 @@ html[data-tema="light"] #mcek{background:#fff}
 body.macik #mperde{opacity:1;pointer-events:auto}body.macik #mcek{transform:none}
 #mcek h3{margin:0 0 8px;font-size:17px;color:var(--text-main)}#mcek h4{margin:14px 4px 4px;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:#f59e0b}
 #mcek a{display:block;padding:10px 8px;border-radius:10px;text-decoration:none;color:var(--text-main);font-size:14.5px;font-weight:600}#mcek a:active{background:rgba(148,163,184,.2)}
+.hero{background:linear-gradient(135deg,#fbbf24,#f97316);border-radius:20px;padding:16px;color:#1a1204;box-shadow:0 8px 26px rgba(249,115,22,.35);margin:6px 0 10px}
+.hero b{display:block;font-size:19px;font-weight:800}.hero span{display:block;font-size:12.5px;font-weight:600;opacity:.85}
+.hero select{width:100%;margin-top:12px;padding:13px;border-radius:13px;border:0;font:inherit;font-size:15px;background:#fff;color:#111827}
+.hero .gps{display:block;margin-top:8px;background:rgba(26,18,4,.14);border-radius:13px;padding:11px;text-align:center;font-weight:700;font-size:14px;color:#1a1204;text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 4px}.chips a{font-size:13px;font-weight:700;background:rgba(255,255,255,.08);border:1px solid rgba(148,163,184,.3);border-radius:99px;padding:6px 12px;text-decoration:none;color:var(--text-main)}
+html[data-tema="light"] .chips a{background:rgba(15,23,42,.05)}
+.kbaslik{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:#f59e0b;font-weight:800;margin:16px 2px 8px}
+.izgara.g3{grid-template-columns:1fr 1fr 1fr}.izgara.g3 .mini{font-size:12.5px}
 </style>
 <script>/*temaPaketi*/try{var _t=localStorage.getItem('tema');if(_t==='dark'||_t==='light')document.documentElement.dataset.tema=_t;}catch(e){}</script>
 <link rel="manifest" href="manifest.json">
@@ -163,11 +171,15 @@ body.macik #mperde{opacity:1;pointer-events:auto}body.macik #mcek{transform:none
       <div class="radar-icon"><img src="ikon-192.png" alt="" width="44" height="44"></div>
       <h1>Local Radar</h1>
     </div>
-    <p class="desc">Bölge ve mekan rehberleri. Bir ile dokunup rehberi seçin.</p>
+    <p class="desc">Türkiye'nin yeme-içme rehberi, il il.</p>
 
-    <a href="yakinimda.html?mod=konum" class="harita-btn konum-btn">📍 Yakınımdakiler · Konumuma Göre <span>→</span></a>
-    <a href="kesfet.html" class="kesfet-btn"><b>🧭 Keşfet</b><span>Tüm sayfalar, listeler ve rekorlar burada</span><em>→</em></a>
-    <div class="izgara">
+    <div class="hero"><b>📍 Hangi ilde yemek arıyorsun?</b><span>İli seç, o ilin her şeyi tek sayfada</span>
+      <select id="ilSec" aria-label="İl seç"><option value="">İl seç…</option><option>Adana</option><option>Adıyaman</option><option>Afyonkarahisar</option><option>Aksaray</option><option>Amasya</option><option>Ankara</option><option>Antalya</option><option>Ardahan</option><option>Artvin</option><option>Aydın</option><option>Ağrı</option><option>Balıkesir</option><option>Bartın</option><option>Batman</option><option>Bayburt</option><option>Bilecik</option><option>Bingöl</option><option>Bitlis</option><option>Bolu</option><option>Burdur</option><option>Bursa</option><option>Denizli</option><option>Diyarbakır</option><option>Düzce</option><option>Edirne</option><option>Elazığ</option><option>Erzincan</option><option>Erzurum</option><option>Eskişehir</option><option>Gaziantep</option><option>Giresun</option><option>Gümüşhane</option><option>Hakkâri</option><option>Hatay</option><option>Isparta</option><option>İstanbul</option><option>İzmir</option><option>Iğdır</option><option>Kahramanmaraş</option><option>Karabük</option><option>Karaman</option><option>Kars</option><option>Kastamonu</option><option>Kayseri</option><option>Kilis</option><option>Kocaeli</option><option>Konya</option><option>Kütahya</option><option>Kırklareli</option><option>Kırıkkale</option><option>Kırşehir</option><option>Malatya</option><option>Manisa</option><option>Mardin</option><option>Mersin</option><option>Muğla</option><option>Muş</option><option>Nevşehir</option><option>Niğde</option><option>Ordu</option><option>Osmaniye</option><option>Rize</option><option>Sakarya</option><option>Samsun</option><option>Siirt</option><option>Sinop</option><option>Sivas</option><option>Tekirdağ</option><option>Tokat</option><option>Trabzon</option><option>Tunceli</option><option>Uşak</option><option>Van</option><option>Yalova</option><option>Yozgat</option><option>Zonguldak</option><option>Çanakkale</option><option>Çankırı</option><option>Çorum</option><option>Şanlıurfa</option><option>Şırnak</option></select>
+      <a href="yakinimda.html?mod=konum" class="gps">🎯 Konumumdan bul</a></div>
+    <div class="chips"><a href="il.html?il=%C4%B0stanbul">İstanbul</a><a href="il.html?il=Ankara">Ankara</a><a href="il.html?il=%C4%B0zmir">İzmir</a><a href="il.html?il=Gaziantep">Gaziantep</a><a href="il.html?il=Bursa">Bursa</a><a href="il.html?il=Antalya">Antalya</a><a href="il.html?il=Adana">Adana</a><a href="il.html?il=Konya">Konya</a></div>
+    <div class="kbaslik">Tüm Türkiye</div>
+    <div class="izgara g3">
+      <a href="ara.html" class="mini"><i>🔎</i>Arama</a>
       <a href="ulusal.html" class="mini"><i>🏆</i>En Popülerler</a>
       <a href="gizli.html" class="mini"><i>💎</i>Gizli Cevherler</a>
     </div>
@@ -511,6 +523,6 @@ b.onclick=function(){if(dp){dp.prompt();dp.userChoice.finally(function(){dp=null
  alert(ios?'Safari\'de alttaki Paylaş (kare ve ok) simgesine dokun, sonra "Ana Ekrana Ekle"yi seç.':'Tarayıcı menüsünü (⋮) aç, "Ana ekrana ekle" ya da "Uygulamayı yükle"yi seç.')}})();</script>
 <div id="mperde"></div>
 <nav id="mcek"><h3>🧭 Local Radar</h3><a href="kesfet.html">✨ Keşfet · Tüm Sayfalar</a><h4>Mekan Bul</h4><a href="yakinimda.html?mod=konum">📍 Yakınımdakiler</a><a href="yol.html">🛣️ Yol Üstü Lezzet Molası</a><a href="kumeler.html">🚶 Yürünebilir Kümeler</a><a href="ilce.html">⭐ İlçesinin Yıldızları</a><a href="harita.html">🗺️ Harita</a><h4>Listeler</h4><a href="ara.html">🔎 Türkiye Geneli Arama</a><a href="ulusal.html">🏆 En Popülerler</a><a href="gizli.html">💎 Gizli Cevherler</a><a href="ustalar.html">🍽️ Tek İşin Ustaları</a><a href="imza.html">🍢 İmza Lezzetler</a><h4>Rakamlarla Türkiye</h4><a href="dna.html">🧬 Lezzet DNA'sı</a><a href="enler.html">🏅 Türkiye'nin En'leri</a><a href="puanlama.html">ℹ️ Puanlama</a></nav>
-<script>(function(){var d=document.body,c=function(){d.classList.remove("macik")};document.getElementById("menuBtn").onclick=function(){d.classList.add("macik")};document.getElementById("mperde").onclick=c;document.getElementById("mcek").addEventListener("click",function(e){if(e.target.tagName=="A")c()})})();</script>
+<script>(function(){var d=document.body,c=function(){d.classList.remove("macik")};document.getElementById("ilSec").onchange=function(){if(this.value)location.href="il.html?il="+encodeURIComponent(this.value)};document.getElementById("menuBtn").onclick=function(){d.classList.add("macik")};document.getElementById("mperde").onclick=c;document.getElementById("mcek").addEventListener("click",function(e){if(e.target.tagName=="A")c()})})();</script>
 </body>
 </html>
