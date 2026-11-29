@@ -399,7 +399,7 @@ a.il-a{display:flex;justify-content:space-between;align-items:center;text-decora
         ch.className = 'chev'; ch.textContent = '›';
         s.append(ad, ch);
         d.appendChild(s);
-        if (!qn && IL_SAYFA.includes(il)) {
+        if ((!qn || normalize(il).includes(qn)) && IL_SAYFA.includes(il)) {
           const al = document.createElement('a');
           al.className = 'il il-a';
           al.href = 'il.html?il=' + encodeURIComponent(il);
