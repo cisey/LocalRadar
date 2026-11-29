@@ -133,6 +133,17 @@ html[data-tema="light"] .chip { color: #1f2937; background: #fff; }
 html[data-tema="light"] .chip:hover { background: var(--card-hover); border-color: rgba(15,23,42,0.25); }
 html[data-tema="light"] .chip:active { background: rgba(56,189,248,0.25); }
 html[data-tema="light"] a[href="puanlama.html"] { color: var(--text-muted) !important; }
+.kesfet-btn{display:block;text-decoration:none;color:#1a1204;margin:6px 0 8px;padding:16px;border-radius:16px;background:linear-gradient(135deg,#fbbf24,#f97316);box-shadow:0 6px 22px rgba(249,115,22,.35);position:relative;overflow:hidden}
+.kesfet-btn b{display:block;font-size:19px;font-weight:800}.kesfet-btn span{display:block;font-size:13px;margin-top:3px;opacity:.85;font-weight:600}.kesfet-btn em{color:#1a1204;position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;font-size:34px;opacity:.9}
+.kesfet-btn:active{transform:scale(.98)}
+.menu-btn{white-space:nowrap;font:inherit;font-size:13px;font-weight:700;color:var(--text-main);background:rgba(255,255,255,.08);border:1px solid rgba(148,163,184,.3);border-radius:999px;padding:7px 12px;cursor:pointer}
+html[data-tema="light"] .menu-btn{background:rgba(15,23,42,.05)}
+#mperde{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.2s;z-index:50}
+#mcek{position:fixed;top:0;bottom:0;left:0;width:82%;max-width:320px;background:#0f172a;transform:translateX(-102%);transition:transform .22s;z-index:51;overflow-y:auto;padding:16px 14px 30px;box-shadow:4px 0 24px rgba(0,0,0,.5)}
+html[data-tema="light"] #mcek{background:#fff}
+body.macik #mperde{opacity:1;pointer-events:auto}body.macik #mcek{transform:none}
+#mcek h3{margin:0 0 8px;font-size:17px;color:var(--text-main)}#mcek h4{margin:14px 4px 4px;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:#f59e0b}
+#mcek a{display:block;padding:10px 8px;border-radius:10px;text-decoration:none;color:var(--text-main);font-size:14.5px;font-weight:600}#mcek a:active{background:rgba(148,163,184,.2)}
 </style>
 <script>/*temaPaketi*/try{var _t=localStorage.getItem('tema');if(_t==='dark'||_t==='light')document.documentElement.dataset.tema=_t;}catch(e){}</script>
 <link rel="manifest" href="manifest.json">
@@ -143,6 +154,7 @@ html[data-tema="light"] a[href="puanlama.html"] { color: var(--text-muted) !impo
 <body>
   <div class="container">
     <div class="top">
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Menü">☰</button>
       <a href="/" class="back-btn">← Ana sayfa</a>
       <button type="button" class="tema-btn" id="temaBtn" aria-label="Temayı değiştir"></button>
       <button type="button" class="tema-btn" id="ekleBtn" style="display:none">📲 Ana ekrana ekle</button>
@@ -154,17 +166,10 @@ html[data-tema="light"] a[href="puanlama.html"] { color: var(--text-muted) !impo
     <p class="desc">Bölge ve mekan rehberleri. Bir ile dokunup rehberi seçin.</p>
 
     <a href="yakinimda.html?mod=konum" class="harita-btn konum-btn">📍 Yakınımdakiler · Konumuma Göre <span>→</span></a>
+    <a href="kesfet.html" class="kesfet-btn"><b>🧭 Keşfet</b><span>Tüm sayfalar, listeler ve rekorlar burada</span><em>→</em></a>
     <div class="izgara">
       <a href="ulusal.html" class="mini"><i>🏆</i>En Popülerler</a>
       <a href="gizli.html" class="mini"><i>💎</i>Gizli Cevherler</a>
-      <a href="ustalar.html" class="mini"><i>🍽️</i>Tek İşin Ustaları</a>
-      <a href="ilce.html" class="mini"><i>⭐</i>İlçesinin Yıldızları</a>
-      <a href="yol.html" class="mini"><i>🛣️</i>Yol Üstü Molası</a>
-      <a href="kumeler.html" class="mini"><i>🚶</i>Yürünebilir Kümeler</a>
-      <a href="dna.html" class="mini"><i>🧬</i>Lezzet DNA'sı</a>
-      <a href="enler.html" class="mini"><i>🏅</i>Türkiye'nin En'leri</a>
-      <a href="ara.html" class="mini"><i>🔎</i>Türkiye Geneli Arama</a>
-      <a href="imza.html" class="mini"><i>🍢</i>İmza Lezzetler</a>
     </div>
     <p style="margin:2px 4px 12px;font-size:12.5px"><a href="puanlama.html" style="color:#94a3b8">ℹ️ Sıralamalar nasıl hesaplanıyor?</a></p>
 
@@ -504,5 +509,8 @@ window.addEventListener('appinstalled',function(){b.style.display='none'});
 b.onclick=function(){if(dp){dp.prompt();dp.userChoice.finally(function(){dp=null});return}
  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
  alert(ios?'Safari\'de alttaki Paylaş (kare ve ok) simgesine dokun, sonra "Ana Ekrana Ekle"yi seç.':'Tarayıcı menüsünü (⋮) aç, "Ana ekrana ekle" ya da "Uygulamayı yükle"yi seç.')}})();</script>
+<div id="mperde"></div>
+<nav id="mcek"><h3>🧭 Local Radar</h3><a href="kesfet.html">✨ Keşfet · Tüm Sayfalar</a><h4>Mekan Bul</h4><a href="yakinimda.html?mod=konum">📍 Yakınımdakiler</a><a href="yol.html">🛣️ Yol Üstü Lezzet Molası</a><a href="kumeler.html">🚶 Yürünebilir Kümeler</a><a href="ilce.html">⭐ İlçesinin Yıldızları</a><a href="harita.html">🗺️ Harita</a><h4>Listeler</h4><a href="ara.html">🔎 Türkiye Geneli Arama</a><a href="ulusal.html">🏆 En Popülerler</a><a href="gizli.html">💎 Gizli Cevherler</a><a href="ustalar.html">🍽️ Tek İşin Ustaları</a><a href="imza.html">🍢 İmza Lezzetler</a><h4>Rakamlarla Türkiye</h4><a href="dna.html">🧬 Lezzet DNA'sı</a><a href="enler.html">🏅 Türkiye'nin En'leri</a><a href="puanlama.html">ℹ️ Puanlama</a></nav>
+<script>(function(){var d=document.body,c=function(){d.classList.remove("macik")};document.getElementById("menuBtn").onclick=function(){d.classList.add("macik")};document.getElementById("mperde").onclick=c;document.getElementById("mcek").addEventListener("click",function(e){if(e.target.tagName=="A")c()})})();</script>
 </body>
 </html>
