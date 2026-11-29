@@ -66,7 +66,7 @@ html[data-tema="light"] .hesap input,html[data-tema="light"] .hesap select{backg
   <p class="lead">Sıralamalar tek bir sayıya bakmaz. Hem Google puanına hem de kaç kişinin oy verdiğine bakar. Bu sayfa nasıl yaptığımızı sade bir dille anlatıyor.</p>
 
     <h2 class="ana" id="ozet" style="border-top:0;padding-top:0;margin-top:22px">Hangi sayfada hangi sıralama?</h2>
-  <p>Sitede on bir farklı hesap kullanılıyor. Hangi sayfada hangisinin çalıştığı aşağıda. Sayfa adına dokununca ilgili bölüme geçersin.</p>
+  <p>Sitede on üç farklı hesap kullanılıyor. Hangi sayfada hangisinin çalıştığı aşağıda. Sayfa adına dokununca ilgili bölüme geçersin.</p>
   <table>
     <tr><th>Sayfa</th><th>Ne gösteriyor?</th><th>Hesap</th></tr>
     <tr><td><a href="#rehber" style="color:var(--accent)">Rehberler</a> (ilçe ve il)</td><td>En iyi kutusu, kategori sekmeleri, haritadaki en güvenilir 3 yer</td><td>Güvenilir Skor</td></tr>
@@ -80,6 +80,8 @@ html[data-tema="light"] .hesap input,html[data-tema="light"] .hesap select{backg
     <tr><td><a href="#yol" style="color:var(--accent)">Yol Üstü Lezzet Molası</a></td><td>Şehirlerarası güzergâh boyunca mola yerleri</td><td>Yola yakınlık + Güvenilir Skor</td></tr>
     <tr><td><a href="#kumeler" style="color:var(--accent)">Yürünebilir Lezzet Kümeleri</a></td><td>Arabayı bir kez park edip yürüyerek gezilebilen mekan grupları</td><td>250 m yoğunluk + Güvenilir Skor</td></tr>
     <tr><td><a href="#enler" style="color:var(--accent)">Türkiye'nin En'leri</a></td><td>Rekorlar: en çok yorumlu yerler, kategori şampiyonları, il ve ilçe rekorları</td><td>Yorum sayısı, Güvenilir Skor, paylar ve ortancalar</td></tr>
+    <tr><td><a href="#ara" style="color:var(--accent)">Türkiye Geneli Arama</a></td><td>Adında aradığın kelime geçen yerler</td><td>Güvenilir Skor, yorum sayısı, puan ya da yakınlık</td></tr>
+    <tr><td><a href="#imza" style="color:var(--accent)">İmza Lezzetler</a></td><td>Hangi il hangi yemekle öne çıkıyor</td><td>Yemeğin ildeki payı ÷ Türkiye payı</td></tr>
   </table>
   <p>Puan, yorum ve mesafe gibi tek bir şeye bakan sıralamalar (En Yakın, Puan, Yorum) hesap sayılmaz, bunlar ilgili bölümde birer satırla anlatılıyor.</p>
 
@@ -429,6 +431,29 @@ html[data-tema="light"] .hesap input,html[data-tema="light"] .hesap select{backg
     <li><b>81 ilin en çok yorumlu yeri:</b> Her ilde en çok yorum alan yer, yoruma göre sıralı.</li>
     <li><b>İl rekorları:</b> Kategori payları (tatlı, kebap, balık, kafe gibi), ortanca puan ve ortanca yorum sayısı. Yalnızca 300+ yeri taranmış iller karşılaştırılır.</li>
     <li><b>İlçe rekorları:</b> En kalabalık ilçeler; 100'den çok mekanı olan ilçelerde ortanca puanı en yüksek ve en düşük olan, en çok yorum yazılan ilçe.</li>
+  </ul>
+</div></details>
+
+  <details class="bol" id="ara"><summary>1️⃣3️⃣ Türkiye Geneli Arama</summary>
+<div class="ic">
+  <p>Yazdığın kelimeyi tüm Türkiye'deki yerlerin adında arar ve istediğin gibi sıralar. Örnek: "döner" yaz, yoruma göre sırala. "Baklava" yaz, Güvenilir Skor'a göre sırala.</p>
+  <ul>
+    <li><b>Kapsam:</b> Zincirler, kapanmışlar, alkollü mekanlar ve yemek dışı işletmeler çıkarılmış; puanı en az 4,0 ve yorumu en az 50 olan yerler.</li>
+    <li><b>Arama:</b> Mekan adında aranır. Türkçe harf farkı gözetilmez ("cig" yazınca "çiğ" de bulunur). Birden çok kelime yazarsan hepsi adda geçmelidir.</li>
+    <li><b>Sıralama:</b> Güvenilir Skor (K = 100), yorum sayısı, ham puan ya da konumuna yakınlık.</li>
+    <li><b>Sınır:</b> Adında aranan kelime geçmeyen ama o işi yapan yerler bulunmaz (adı "Hacı Usta" olan bir kebapçı gibi).</li>
+  </ul>
+</div></details>
+
+  <details class="bol" id="imza"><summary>1️⃣4️⃣ İmza Lezzetler</summary>
+<div class="ic">
+  <p>"Bu il hangi yemekle meşhur?" ve "Bu yemek için hangi ile gitmeli?" sorularına cevap verir.</p>
+  <ul>
+    <li>Tek İşin Ustaları'ndaki yemek gruplarından bölgeye özgü olanlar kullanılır (tavuk, kumpir, simit, kahvaltı hariç).</li>
+    <li>Bir yemeğin ilin yerleri içindeki payı, Türkiye genelindeki payına bölünür; sonuç "ortalamanın kaç katı" olarak yazılır.</li>
+    <li>İmza sayılması için ilde en az 6 yer ve en az 2 kat gerekir. En az 150 yeri taranmış iller değerlendirilir.</li>
+    <li>Gösterilen yerler puan ve yorum sayısının birlikte değerlendirildiği en iyiler (aynı markadan tek şube).</li>
+    <li>Küçük illerde veri azdır, sonuçlar yaklaşıktır.</li>
   </ul>
 </div></details>
 
