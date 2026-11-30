@@ -261,9 +261,9 @@ function ciz(vur){var h=H.hatlar[hi],l=liste();$('ac').textContent=h.ad.replace(
  if(vur!=null){var e=document.querySelector('.k.vur');if(e)e.scrollIntoView({block:'center'})}}
 function km(a,b,c,d){var r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return 6371*Math.sqrt(x*x+y*y)}
 sel.onchange=function(){hi=+sel.value;N=ADIM;ciz()};$('ters').onclick=function(){ters=!ters;N=ADIM;ciz()};$('df').onclick=function(){N+=ADIM;ciz()};
-$('geo').onclick=function(){if(!navigator.geolocation){alert('Bu cihazda konum desteklenmiyor.');return}
+$('geo').onclick=function(){if(!navigator.geolocation){toast('Bu cihazda konum desteklenmiyor.');return}
  navigator.geolocation.getCurrentPosition(function(p){var l=liste(),b=0,bd=1e9;l.forEach(function(m,i){var d=km(p.coords.latitude,p.coords.longitude,m.e,m.b);if(d<bd){bd=d;b=i}});
-  if(bd>60)alert('En yakın mola '+Math.round(bd)+' km uzakta; bu hattan uzaktasın.');ciz(b)},function(){alert('Konum alınamadı. Tarayıcıda konum iznini kontrol et.')},{timeout:10000})};
+  if(bd>60)toast('En yakın mola '+Math.round(bd)+' km uzakta; bu hattan uzaktasın.');ciz(b)},function(){toast('Konum alınamadı. Tarayıcıda konum iznini kontrol et.')},{timeout:10000})};
 ciz();
 })();
 """

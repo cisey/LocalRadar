@@ -72,12 +72,13 @@ function ciz(vur){var h=H.hatlar[hi],l=liste();$('ac').textContent=h.ad.replace(
  if(vur!=null){var e=document.querySelector('.k.vur');if(e)e.scrollIntoView({block:'center'})}}
 function km(a,b,c,d){var r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return 6371*Math.sqrt(x*x+y*y)}
 sel.onchange=function(){hi=+sel.value;N=ADIM;ciz()};$('ters').onclick=function(){ters=!ters;N=ADIM;ciz()};$('df').onclick=function(){N+=ADIM;ciz()};
-$('geo').onclick=function(){if(!navigator.geolocation){alert('Bu cihazda konum desteklenmiyor.');return}
+$('geo').onclick=function(){if(!navigator.geolocation){toast('Bu cihazda konum desteklenmiyor.');return}
  navigator.geolocation.getCurrentPosition(function(p){var l=liste(),b=0,bd=1e9;l.forEach(function(m,i){var d=km(p.coords.latitude,p.coords.longitude,m.e,m.b);if(d<bd){bd=d;b=i}});
-  if(bd>60)alert('En yakın mola '+Math.round(bd)+' km uzakta; bu hattan uzaktasın.');ciz(b)},function(){alert('Konum alınamadı. Tarayıcıda konum iznini kontrol et.')},{timeout:10000})};
+  if(bd>60)toast('En yakın mola '+Math.round(bd)+' km uzakta; bu hattan uzaktasın.');ciz(b)},function(){toast('Konum alınamadı. Tarayıcıda konum iznini kontrol et.')},{timeout:10000})};
 ciz();
 })();
 </script>
 <script>(function(){var d=document.documentElement,b=document.getElementById('temaBtn');if(!b)return;function yaz(){var k=(d.dataset.tema||'dark')==='dark';b.textContent=k?'\u2600\uFE0F Açık':'\uD83C\uDF19 Koyu';b.setAttribute('aria-label',k?'Açık temaya geç':'Koyu temaya geç')}
 b.onclick=function(){var y=(d.dataset.tema||'dark')==='dark'?'light':'dark';d.dataset.tema=y;try{localStorage.setItem('tema',y)}catch(e){}yaz()};yaz()})();</script><script>/*geri*/(function(){try{var r=document.referrer;if(!r||r.indexOf(location.origin)!==0)return;var p=new URL(r).pathname;if(/\/(index\.html)?$/.test(p))return;var a=document.querySelector('a.back,a.back-btn');if(!a)return;var b=document.createElement('a');b.href='#';b.className=a.className;b.textContent='\u2190 Geri';b.onclick=function(e){e.preventDefault();history.back()};a.parentNode.insertBefore(b,a)}catch(e){}})();</script>
+<script>/*toast*/(function(){var t;window.toast=function(m,ms){var e=document.getElementById('toastKutu');if(!e){e=document.createElement('div');e.id='toastKutu';e.setAttribute('role','status');e.style.cssText='position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);max-width:88%;background:#1e293b;color:#f8fafc;border:1px solid rgba(148,163,184,.35);padding:12px 16px;border-radius:14px;font:600 13.5px/1.4 system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.45);opacity:0;transition:.25s;z-index:99;pointer-events:none;text-align:center';document.body.appendChild(e)}e.textContent=m;e.style.opacity=1;e.style.transform='translate(-50%,0)';clearTimeout(t);t=setTimeout(function(){e.style.opacity=0;e.style.transform='translate(-50%,20px)'},ms||4500)}})();</script>
 </body></html>

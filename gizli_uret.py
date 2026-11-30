@@ -39,8 +39,8 @@ S=S.replace('</style>','.geo{background:var(--btn);color:var(--text);border:1px 
 S=S.replace('<div class="fl"><select id="il"></select><select id="kat"></select></div>','<div class="fl"><select id="il"></select><select id="kat"></select><button type="button" class="geo" id="geo">📍 Yakından uzağa</button></div>')
 S=S.replace("var S='secki',","""var __g=false;function __km(a,b,c,d){var r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return 6371*Math.sqrt(x*x+y*y)}
 function __geo(cb){var g=$('geo');if(__g){__g=false;window.__pos=null;g.textContent='📍 Yakından uzağa';cb();return}
- if(!navigator.geolocation){alert('Bu cihazda konum desteklenmiyor.');return}g.textContent='Konum alınıyor…';
- navigator.geolocation.getCurrentPosition(function(p){window.__pos=p.coords;__g=true;g.textContent='⭐ Puana göre';cb()},function(){g.textContent='📍 Yakından uzağa';alert('Konum alınamadı. Tarayıcıda konum iznini kontrol et.')},{timeout:10000})}
+ if(!navigator.geolocation){toast('Bu cihazda konum desteklenmiyor.');return}g.textContent='Konum alınıyor…';
+ navigator.geolocation.getCurrentPosition(function(p){window.__pos=p.coords;__g=true;g.textContent='⭐ Puana göre';cb()},function(){g.textContent='📍 Yakından uzağa';toast('Konum alınamadı. Tarayıcıda konum iznini kontrol et.')},{timeout:10000})}
 function __sirala(l){if(!window.__pos)return l;l=l.slice();l.forEach(function(m){m.km=m.e!=null?__km(window.__pos.latitude,window.__pos.longitude,m.e,m.b):1e9});return l.sort(function(a,b){return a.km-b.km})}
 var __KM=function(m){return window.__pos&&m.km<1e8?'<span class="et">'+Math.round(m.km)+' km</span> ':''};
 var S='secki',""",1)

@@ -65,9 +65,9 @@ function ciz(){var i=elIl.value,l=K.filter(function(m){return!i||m.il===i});
 elIl.onchange=function(){N=ADIM;ciz()};$('sf').onclick=function(){elIl.value='';ciz()};$('df').onclick=function(){N+=ADIM;ciz()};
 $('geo').onclick=function(){
  if(geo){geo=false;K.sort(function(a,b){return a.i-b.i});$('geo').textContent='📍 Yakından uzağa';N=ADIM;ciz();return}
- if(!navigator.geolocation){alert('Bu cihazda konum desteklenmiyor.');return}
+ if(!navigator.geolocation){toast('Bu cihazda konum desteklenmiyor.');return}
  $('geo').textContent='Konum alınıyor…';
- navigator.geolocation.getCurrentPosition(function(p){K.forEach(function(m){m.km=km(p.coords.latitude,p.coords.longitude,m.e,m.b)});K.sort(function(a,b){return a.km-b.km});geo=true;$('geo').textContent='⭐ Puana göre';N=ADIM;ciz()},function(){$('geo').textContent='📍 Yakından uzağa';alert('Konum alınamadı. Tarayıcıda konum iznini kontrol et.')},{timeout:10000});};
+ navigator.geolocation.getCurrentPosition(function(p){K.forEach(function(m){m.km=km(p.coords.latitude,p.coords.longitude,m.e,m.b)});K.sort(function(a,b){return a.km-b.km});geo=true;$('geo').textContent='⭐ Puana göre';N=ADIM;ciz()},function(){$('geo').textContent='📍 Yakından uzağa';toast('Konum alınamadı. Tarayıcıda konum iznini kontrol et.')},{timeout:10000});};
 ciz();
 (function(){var q=new URLSearchParams(location.search).get('il');if(!q)return;var __f=function(s){return String(s).toLocaleLowerCase('tr').replace(/[çğıöşü]/g,function(c){return{'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u'}[c]})};for(var i=0;i<elIl.options.length;i++){if(__f(elIl.options[i].value)===__f(q)){elIl.value=elIl.options[i].value;ciz();break}}})();
 })();

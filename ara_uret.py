@@ -58,8 +58,8 @@ var tm=null;function gec(){clearTimeout(tm);tm=setTimeout(function(){N=ADIM;ara(
 $('q').oninput=gec;$('il').onchange=$('kat').onchange=$('srt').onchange=function(){N=ADIM;ara()};
 $('df').onclick=function(){N+=ADIM;ciz()};$('sf').style.display='none';
 $('geo').onclick=function(){if(pos){pos=null;$('geo').textContent='📍 Yakından uzağa';N=ADIM;ara();return}
- if(!navigator.geolocation){alert('Bu cihazda konum desteklenmiyor.');return}$('geo').textContent='Konum alınıyor…';
- navigator.geolocation.getCurrentPosition(function(p){pos=p.coords;$('geo').textContent='⭐ Skora göre';N=ADIM;ara()},function(){$('geo').textContent='📍 Yakından uzağa';alert('Konum alınamadı. Tarayıcıda konum iznini kontrol et.')},{timeout:10000})};
+ if(!navigator.geolocation){toast('Bu cihazda konum desteklenmiyor.');return}$('geo').textContent='Konum alınıyor…';
+ navigator.geolocation.getCurrentPosition(function(p){pos=p.coords;$('geo').textContent='⭐ Skora göre';N=ADIM;ara()},function(){$('geo').textContent='📍 Yakından uzağa';toast('Konum alınamadı. Tarayıcıda konum iznini kontrol et.')},{timeout:10000})};
 function ara(){if(!D)return;var q=fold($('q').value).trim().split(/\s+/).filter(Boolean),il=$('il').value,kt=$('kat').value,srt=$('srt').value;
  try{var u=new URLSearchParams();if($('q').value.trim())u.set('q',$('q').value.trim());if(il!=='')u.set('il',D.il[il]);history.replaceState(null,'',u.toString()?'?'+u:location.pathname)}catch(e){}
  if(!q.length&&il===''&&kt===''){R=[];$('say').textContent='Bir kelime yaz ya da yukarıdaki yemeklerden birine dokun.';$('liste').innerHTML='';$('df').style.display='none';return}
