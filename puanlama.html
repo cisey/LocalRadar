@@ -82,6 +82,7 @@ html[data-tema="light"] .hesap input,html[data-tema="light"] .hesap select{backg
     <tr><td><a href="#enler" style="color:var(--accent)">Türkiye'nin En'leri</a></td><td>Rekorlar: en çok yorumlu yerler, kategori şampiyonları, il ve ilçe rekorları</td><td>Yorum sayısı, Güvenilir Skor, paylar ve ortancalar</td></tr>
     <tr><td><a href="#ara" style="color:var(--accent)">Türkiye Geneli Arama</a></td><td>Adında aradığın kelime geçen yerler</td><td>Güvenilir Skor, yorum sayısı, puan ya da yakınlık</td></tr>
     <tr><td><a href="#imza" style="color:var(--accent)">İmza Lezzetler</a></td><td>Hangi il hangi yemekle öne çıkıyor</td><td>Yemeğin ildeki payı ÷ Türkiye payı</td></tr>
+    <tr><td><a href="#aile" style="color:var(--accent)">Aile Sofraları</a></td><td>Kalabalık sofralara uygun görünen iyi yerler</td><td>Güvenilir Skor (K = 150), adda "aile / sofra / bahçe / salon"</td></tr>
     <tr><td><a href="#ilsayfa" style="color:var(--accent)">İl Sayfası</a></td><td>Bir ilin her şeyi tek yerde</td><td>Yeni hesap yok, diğer sayfalardan derlenir</td></tr>
   </table>
   <p>Puan, yorum ve mesafe gibi tek bir şeye bakan sıralamalar (En Yakın, Puan, Yorum) hesap sayılmaz, bunlar ilgili bölümde birer satırla anlatılıyor.</p>
@@ -459,7 +460,18 @@ html[data-tema="light"] .hesap input,html[data-tema="light"] .hesap select{backg
   </ul>
 </div></details>
 
-  <details class="bol" id="ilsayfa"><summary>1️⃣5️⃣ İl Sayfası</summary>
+  <details class="bol" id="aile"><summary>1️⃣5️⃣ Aile Sofraları</summary>
+<div class="ic">
+  <p>"Ailece ya da kalabalık gidilecek iyi bir yer nerede?" sorusuna cevap vermeye çalışır. Elimizde "çocuk dostu" ya da "geniş salon" bilgisi olmadığı için bu bir <b>tahmindir</b>.</p>
+  <ul>
+    <li><b>Hangi yerler:</b> Adında "aile", "sofra", "bahçe" ya da "salon" geçen (örneğin "Kebap Salonu", "Gönül Sofrası") yerler. Bu kelimeler genelde geniş, oturaklı ve ailelere yönelik yerlerde kullanılır.</li>
+    <li><b>Kapsam:</b> Zincirler, kapanmışlar, alkollü mekanlar ve yemek dışı işletmeler çıkarılmış; puanı en az 4,2 ve yorumu en az 100 olan yerler.</li>
+    <li><b>Sıralama:</b> Güvenilir Skor (K = 150): az yorumlu yerin puanı ilin ortalamasına doğru çekilir. Her ilde en iyi 15 yer gösterilir, aynı markadan tek şube.</li>
+    <li><b>Sınır:</b> Adında bu kelimeler geçmeyen ama aile için çok uygun olan yerler listede olmaz. Yer seçerken yorumlara da bak.</li>
+  </ul>
+</div></details>
+
+  <details class="bol" id="ilsayfa"><summary>1️⃣6️⃣ İl Sayfası</summary>
 <div class="ic">
   <p>Ana sayfada bir ili seçince açılır. Yeni bir hesap yapmaz; sitedeki diğer sayfaların o ile ait sonuçlarını bir araya getirir.</p>
   <ul>
