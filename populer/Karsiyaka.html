@@ -4,10 +4,10 @@
 <meta name="color-scheme" content="light dark">
 <title>Karşıyaka&#x27;da ne yenir, nerede yenir? · Local Radar</title>
 <meta name="description" content="Karşıyaka'a ilk kez gelenler için Google Haritalar'da en çok değerlendirilen favori mekanlar.">
-<style>
-:root{--bg:#fff8ef;--card:#fff;--text:#2b1d12;--muted:#7a6a5c;--line:#f0e1cf;--accent:#c2410c;--bar:#fdba74}
-@media (prefers-color-scheme:dark){:root{--bg:#1a120c;--card:#261a12;--text:#f6eadc;--muted:#b9a592;--line:#3a2a1e;--accent:#fb923c;--bar:#9a4a16}}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+/*sitePaleti*/:root{--bg:#0b0f17;--card:rgba(26,32,44,.7);--text:#f8fafc;--muted:#94a3b8;--line:rgba(255,255,255,.08);--accent:#38bdf8;--accent-soft:rgba(56,189,248,.14);--gold:#fbbf24;--bar:#0e6a96;color-scheme:dark}
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
 .w{max-width:760px;margin:0 auto;padding:0 16px 40px}
 header{padding:20px 0 14px}.geri{display:inline-block;margin:0 6px 14px 0;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);text-decoration:none;font-size:13px;font-weight:600}header small{color:var(--accent);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
 h1{font-size:clamp(28px,7vw,44px);line-height:1.1;margin:6px 0 10px;font-weight:800}
@@ -22,17 +22,17 @@ h2{font-size:19px;margin:26px 0 10px;color:var(--accent)}
 .g{flex:1;min-width:0}.g b{display:block;font-size:15.5px;line-height:1.25}
 .g small{display:block;color:var(--muted);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .et{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.et:empty{display:none}
-.et s{text-decoration:none;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(194,65,12,.1);color:var(--accent)}
+.et s{text-decoration:none;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
 .et s.z{background:rgba(120,120,120,.15);color:var(--muted)}
 .g i{display:block;height:5px;border-radius:3px;background:var(--bar);margin-top:7px}
 .r{flex:none;text-align:right}.r em{display:block;font-style:normal;font-weight:700;font-size:14px}.r u{text-decoration:none;color:var(--muted);font-size:12px}
-.dev summary{cursor:pointer;list-style:none;text-align:center;padding:12px;margin:4px 0 10px;font-weight:700;font-size:13.5px;color:var(--accent);background:rgba(194,65,12,.08);border:1px solid var(--accent);border-radius:14px}
+.dev summary{cursor:pointer;list-style:none;text-align:center;padding:12px;margin:4px 0 10px;font-weight:700;font-size:13.5px;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent);border-radius:14px}
 .dev summary::-webkit-details-marker{display:none}
 .dev[open] summary{display:none}
 .not{margin:-4px 0 10px;color:var(--muted);font-size:13px}
 .alt{margin-top:28px;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:13px;color:var(--muted)}
 .alt a{color:var(--accent);font-weight:700}
-</style><style>/*temaPaketi*/html[data-tema="light"]{--bg:#fff8ef;--card:#fff;--text:#2b1d12;--muted:#7a6a5c;--line:#f0e1cf;--accent:#c2410c;--bar:#fdba74;color-scheme:light}html[data-tema="dark"]{--bg:#1a120c;--card:#261a12;--text:#f6eadc;--muted:#b9a592;--line:#3a2a1e;--accent:#fb923c;--bar:#9a4a16;color-scheme:dark}.tema-btn{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;margin:0 0 6px 8px;vertical-align:middle}.tema-btn:hover{border-color:var(--muted)}html[data-tema="light"] #map .leaflet-tile-pane{filter:none!important}html[data-tema="light"] #map{background:#f3f4f6}html[data-tema="light"] #map .leaflet-bar a{background:#fff;color:#111827}html[data-tema="dark"] #map{background:#0f172a}html[data-tema="dark"] #map .leaflet-bar a{background:#1e293b;color:#e2e8f0}</style><script>/*temaPaketi*/try{var _t=localStorage.getItem('tema');if(_t==='dark'||_t==='light')document.documentElement.dataset.tema=_t;}catch(e){}</script></head><body><div class="w">
+.no{color:#06202e}html[data-tema="light"] .no{color:#fff}</style><style>/*temaPaketi*/html[data-tema="light"]{--bg:#f3f4f6;--card:rgba(255,255,255,.92);--text:#111827;--muted:#5b6678;--line:rgba(15,23,42,.12);--accent:#0369a1;--accent-soft:rgba(3,105,161,.09);--gold:#b45309;--bar:#7dd3fc;color-scheme:light}html[data-tema="dark"]{--bg:#0b0f17;--card:rgba(26,32,44,.7);--text:#f8fafc;--muted:#94a3b8;--line:rgba(255,255,255,.08);--accent:#38bdf8;--accent-soft:rgba(56,189,248,.14);--gold:#fbbf24;--bar:#0e6a96;color-scheme:dark}.tema-btn{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;margin:0 0 6px 8px;vertical-align:middle}.tema-btn:hover{border-color:var(--muted)}html[data-tema="light"] #map .leaflet-tile-pane{filter:none!important}html[data-tema="light"] #map{background:#f3f4f6}html[data-tema="light"] #map .leaflet-bar a{background:#fff;color:#111827}html[data-tema="dark"] #map{background:#0f172a}html[data-tema="dark"] #map .leaflet-bar a{background:#1e293b;color:#e2e8f0}</style><script>/*temaPaketi*/try{var _t=localStorage.getItem('tema');document.documentElement.dataset.tema=(_t==='light')?'light':'dark';}catch(e){document.documentElement.dataset.tema='dark';}</script></head><body><div class="w">
 <header><a class="geri" href="../index.html">← Ana sayfa</a> <a class="geri" href="../rehberler/Karsiyaka.html">← Karşıyaka rehberi</a><br><small>Local Radar · İzmir · Şehir lezzet rehberi</small><h1>Karşıyaka&#x27;da ne yenir, nerede yenir?</h1>
 <p>Karşıyaka'a ilk kez gelenler için Google Haritalar'da en çok değerlendirilen ve 4,0 üzeri puan alan favori mekanlar. Sıralama yorum sayısı ağırlıklıdır, puanla dengelenir. Çubuklar yorum yoğunluğunu gösterir (logaritmik ölçek, kabaca kıyas içindir). 💎 = 4,7 ve üzeri puan. Güncelleme: 26.11.2026</p></header>
 <nav class="cip"><a href="#kacirma">🔥 Kaçırma</a><a href="#k0">🥙 Kebap</a><a href="#k1">🌯 Çiğ köfte</a><a href="#k2">🍕 Pide</a><a href="#k3">🍲 Restoran</a><a href="#k4">🐟 Balık</a><a href="#k5">🍳 Kahvaltı</a><a href="#k6">🍯 Tatlı</a><a href="#k7">☕ Kafe</a><a href="#k8">🍔 Fast food</a><a href="#dusuk">⚠️ Puanı düşük</a></nav>
