@@ -6,6 +6,7 @@ exec('\n'.join(u[3:5]));exec(u[6])   # GR, DIGER
 DISLA={'Tavuk','Kumpir & Waffle','Simit & Poğaça','Kahvaltı'}
 GR=[(k,r) for k,r in GR if k not in DISLA]
 MIN_TOP,MIN_N,MIN_E=150,6,2.0
+PRIOR=100   # küçük illerde rastlantıyı törpülemek için: il, 'PRIOR' yerlik Türkiye ortalaması ile karıştırılır
 tot=collections.Counter();gc=collections.defaultdict(collections.Counter);hit_=collections.defaultdict(list)
 for f in sorted(glob.glob('rehberler/*-Tum-Ilceler.html')):
     il=os.path.basename(f).replace('-Tum-Ilceler.html','')
@@ -44,7 +45,7 @@ for a in sorted(tot):
     o=[]
     for k,n in gc[a].items():
         if n<MIN_N or G[k]<40:continue
-        e=(n/tot[a])/(G[k]/N)
+        q=G[k]/N;e=((n+PRIOR*q)/(tot[a]+PRIOR))/q
         if e>=MIN_E:o.append(dict(k=k,e=round(e,1),n=n,m=mekan(a,k)))
     o.sort(key=lambda d:-d['e']);iller[a]=dict(n=tot[a],i=o[:3])
     for d in o:yemek[d['k']].append(dict(il=a,e=d['e'],n=d['n'],m=d['m'][:1]))
@@ -57,7 +58,7 @@ a=S.index('<div class="fl">');b=S.index('</div>',a)+6
 S=S[:a]+'<div class="fl"><button type="button" class="seg on" id="m1">İle göre</button><button type="button" class="seg" id="m2">Yemeğe göre</button></div>\n<div class="fl"><select id="il"></select></div>'+S[b:]
 S=S.replace('</style>','.seg{flex:1;background:var(--btn);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.seg.on{border-color:var(--accent);color:var(--accent)}.kc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}.kc .ti{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.04em}.kc .bs{font-weight:800;font-size:16px;margin:2px 0}.kc .kt{color:var(--muted);font-size:12.5px}.kc ol{margin:8px 0 0 18px;font-size:13.5px}.kc li{margin:3px 0}.kc li a{color:var(--text);text-decoration:none;font-weight:600}.kc li small{color:var(--muted)}.kc li b{color:var(--gold)}</style>',1)
 a=S.index('<div class="not">');b=S.index('</div>',a)+6
-S=S[:a]+'''<div class="not"><b>Nasıl hesaplandı?</b><br>Tek İşin Ustaları'ndaki yemek grupları kullanılır (tavuk, kumpir, simit, kahvaltı gibi bölgeye özgü olmayanlar hariç). Her il için o yemeğin ilin yerleri içindeki payı, Türkiye genelindeki payına bölünür; sonuç "ortalamanın kaç katı" olarak yazılır. Bir yemeğin imza sayılması için ilde en az 6 yer ve en az 2 kat olması gerekir; en az 150 yeri taranmış iller değerlendirilir. Gösterilen yerler, puan ve yorum sayısının birlikte değerlendirildiği en iyiler (aynı markadan tek şube). Küçük illerde veri azdır, sonuçlar yaklaşıktır. Ayrıntılar: <a href="puanlama.html">Puanlama nasıl çalışır?</a></div>'''+S[b:]
+S=S[:a]+'''<div class="not"><b>Nasıl hesaplandı?</b><br>Tek İşin Ustaları'ndaki yemek grupları kullanılır (tavuk, kumpir, simit, kahvaltı gibi bölgeye özgü olmayanlar hariç). Her il için o yemeğin ilin yerleri içindeki payı, Türkiye genelindeki payına bölünür; sonuç "ortalamanın kaç katı" olarak yazılır. Bir yemeğin imza sayılması için ilde en az 6 yer ve en az 2 kat olması gerekir; en az 150 yeri taranmış iller değerlendirilir. Gösterilen yerler, puan ve yorum sayısının birlikte değerlendirildiği en iyiler (aynı markadan tek şube). Küçük illerde birkaç yerle fazla yüksek çıkmasın diye oran, Türkiye ortalamasına doğru biraz çekilir; sonuçlar yine de yaklaşıktır. Ayrıntılar: <a href="puanlama.html">Puanlama nasıl çalışır?</a></div>'''+S[b:]
 j0=S.index('<script>\n');j1=S.index('</script>',j0)
 js=r'''<script>
 (function(){var H={iller:{},yemek:{}};try{H=JSON.parse(document.getElementById('veri').textContent)}catch(e){}
