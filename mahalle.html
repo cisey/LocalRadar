@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr"><head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8E6VV7GT3C"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-8E6VV7GT3C');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="dark light">
+<title>Mahalleler · Local Radar</title>
+<style>
+:root{--bg:#0b0f17;--card:rgba(26,32,44,.7);--line:rgba(255,255,255,.08);--text:#f8fafc;--muted:#94a3b8;--accent:#38bdf8;--gold:#fbbf24;--soft:#cbd5e1;--btn:#1e293b;--sel:#1a202c;--tint:rgba(255,255,255,.05);--rozet:rgba(251,191,36,.1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background-color:var(--bg);background-image:radial-gradient(at 0% 0%,rgba(56,189,248,.12) 0,transparent 50%),radial-gradient(at 100% 100%,rgba(99,102,241,.12) 0,transparent 50%);background-attachment:fixed;color:var(--text);font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;line-height:1.45;min-height:100vh;-webkit-font-smoothing:antialiased;padding-bottom:48px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}.top .back{margin-bottom:0}
+.tema-btn{font:inherit;font-size:13px;font-weight:500;color:var(--muted);background:var(--tint);padding:6px 12px;border-radius:20px;border:1px solid var(--line);cursor:pointer;white-space:nowrap}
+html[data-tema="light"]{color-scheme:light;--bg:#f3f4f6;--card:rgba(255,255,255,.92);--line:rgba(15,23,42,.12);--text:#111827;--muted:#5b6678;--accent:#0369a1;--gold:#b45309;--soft:#374151;--btn:#e2e8f0;--sel:#fff;--tint:rgba(15,23,42,.05);--rozet:rgba(180,83,9,.1)}
+html[data-tema="light"] .et{background:rgba(3,105,161,.1)}
+.wrap{max-width:580px;margin:0 auto;padding:16px}
+.back{display:inline-block;color:var(--muted);text-decoration:none;font-size:13px;background:var(--tint);padding:6px 12px;border-radius:20px;border:1px solid var(--line);margin-bottom:14px}
+h1{font-size:23px;font-weight:800;line-height:1.25;margin-bottom:6px}
+.ac{color:var(--soft);font-size:13.5px;margin-bottom:14px}
+.sek{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--tint);padding:4px;border-radius:14px;border:1px solid var(--line);margin-bottom:12px}
+.sk{background:transparent;border:0;color:var(--muted);font-size:13.5px;font-weight:700;padding:10px 8px;border-radius:10px;cursor:pointer}
+.sk.a{background:var(--btn);color:var(--text)}
+.fl{display:flex;gap:8px;margin-bottom:8px}
+select{flex:1;min-width:0;background:var(--sel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13.5px}
+.dr{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:6px 2px 10px}
+.sf{background:none;border:0;color:var(--accent);font-size:12px;cursor:pointer;display:none}
+.k{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0;text-decoration:none;color:inherit}
+.no{min-width:34px;text-align:center;font-weight:800;font-size:15px;color:var(--muted)}.no.t{color:var(--gold);font-size:17px}
+.rz{min-width:68px;max-width:68px;text-align:center;font-weight:800;font-size:11px;color:var(--gold);background:var(--rozet);border:1px solid rgba(251,191,36,.22);padding:5px 4px;border-radius:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.b{flex:1;min-width:0}.ad{font-weight:700;font-size:15px}.alt{color:var(--muted);font-size:12.5px;margin-top:2px}
+.pu{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;color:var(--soft);margin-top:4px}.pu b{color:var(--gold)}
+.et{font-size:11px;color:var(--accent);background:rgba(56,189,248,.12);padding:1px 7px;border-radius:6px}
+.ok{color:var(--muted);font-size:14px}
+.df{width:100%;margin-top:10px;padding:12px;background:var(--tint);color:var(--text);border:1px solid var(--line);border-radius:12px;font-size:13.5px;font-weight:600;cursor:pointer}
+.bos{text-align:center;color:var(--muted);font-size:14px;padding:28px 12px;background:var(--card);border-radius:14px;border:1px solid var(--line)}
+.not{font-size:12px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-top:18px}.not a{color:var(--accent);text-decoration:none}
+#mahf{display:block}#mahf select,#mahf input{width:100%;flex:none}#mara{background:var(--sel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;font-size:15px}
+details.mh{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}details.mh summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px}details.mh summary::-webkit-details-marker{display:none}
+details.mh summary b{flex:1;font-size:15px}details.mh summary i{font-style:normal;font-size:12px;color:var(--muted);background:var(--tint);border-radius:99px;padding:2px 9px}details.mh summary:after{content:"›";color:var(--muted);font-size:20px;transition:.2s}details.mh[open] summary:after{transform:rotate(90deg)}
+.mi{padding:0 10px 10px}.ys{display:block;background:var(--tint);border:1px solid var(--line);border-radius:11px;padding:9px 11px;margin-top:6px;text-decoration:none;color:inherit}.ys b{display:block;font-size:14px}.ys small{color:var(--muted);font-size:12px}
+.dh{display:block;width:100%;margin:6px 0 4px;background:var(--btn);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px;font:inherit;font-weight:700;cursor:pointer}
+.alt2{text-align:center;font-size:12.5px;color:var(--muted);margin-top:18px;line-height:1.7}.alt2 a{color:var(--accent);text-decoration:none}.bos{padding:18px;color:var(--muted);text-align:center}</style>
+<script>try{var _t=localStorage.getItem('tema');if(_t==='dark'||_t==='light')document.documentElement.dataset.tema=_t;}catch(e){}</script></head><body><div class="wrap">
+<div class="top"><a class="back" href="index.html">← Ana sayfa</a><button type="button" class="tema-btn" id="temaBtn" aria-label="Temayı değiştir"></button></div>
+<h1>🏘️ Mahalleler</h1>
+<p class="ac" id="ac"></p>
+<div class="fl" id="mahf"><select id="ilsec"></select><select id="ilcesec" style="margin-top:8px"></select><input id="mara" type="search" placeholder="Mahalle ara…" style="margin-top:8px"></div>
+<div class="dr"><span id="say"></span><button class="sf" id="sf" type="button">Filtreyi temizle</button></div>
+<div id="liste"></div>
+<button class="df" id="df" type="button" style="display:none"></button>
+
+</div>
+<script id="veri" type="application/json">{}</script>
+<script>
+(function(){var D=[{"f":"Adana","il":"Adana","n":143},{"f":"Adiyaman","il":"Adıyaman","n":25},{"f":"Afyonkarahisar","il":"Afyonkarahisar","n":28},{"f":"Aksaray","il":"Aksaray","n":18},{"f":"Amasya","il":"Amasya","n":26},{"f":"Ankara","il":"Ankara","n":352},{"f":"Antalya","il":"Antalya","n":170},{"f":"Ardahan","il":"Ardahan","n":1},{"f":"Artvin","il":"Artvin","n":2},{"f":"Aydin","il":"Aydın","n":38},{"f":"Agri","il":"Ağrı","n":8},{"f":"Balikesir","il":"Balıkesir","n":101},{"f":"Bartin","il":"Bartın","n":8},{"f":"Batman","il":"Batman","n":33},{"f":"Bayburt","il":"Bayburt","n":7},{"f":"Bilecik","il":"Bilecik","n":16},{"f":"Bingol","il":"Bingöl","n":10},{"f":"Bitlis","il":"Bitlis","n":19},{"f":"Bolu","il":"Bolu","n":49},{"f":"Burdur","il":"Burdur","n":26},{"f":"Bursa","il":"Bursa","n":243},{"f":"Denizli","il":"Denizli","n":77},{"f":"Diyarbakir","il":"Diyarbakır","n":55},{"f":"Duzce","il":"Düzce","n":16},{"f":"Edirne","il":"Edirne","n":48},{"f":"Elazig","il":"Elazığ","n":26},{"f":"Erzincan","il":"Erzincan","n":22},{"f":"Erzurum","il":"Erzurum","n":19},{"f":"Eskisehir","il":"Eskişehir","n":70},{"f":"Gaziantep","il":"Gaziantep","n":164},{"f":"Giresun","il":"Giresun","n":12},{"f":"Gumushane","il":"Gümüşhane","n":7},{"f":"Hakkari","il":"Hakkâri","n":12},{"f":"Hatay","il":"Hatay","n":94},{"f":"Isparta","il":"Isparta","n":48},{"f":"Istanbul","il":"İstanbul","n":786},{"f":"Izmir","il":"İzmir","n":491},{"f":"Igdir","il":"Iğdır","n":5},{"f":"Kahramanmaras","il":"Kahramanmaraş","n":61},{"f":"Karabuk","il":"Karabük","n":14},{"f":"Karaman","il":"Karaman","n":36},{"f":"Kars","il":"Kars","n":8},{"f":"Kastamonu","il":"Kastamonu","n":22},{"f":"Kayseri","il":"Kayseri","n":136},{"f":"Kilis","il":"Kilis","n":34},{"f":"Kocaeli","il":"Kocaeli","n":186},{"f":"Konya","il":"Konya","n":161},{"f":"Kutahya","il":"Kütahya","n":32},{"f":"Kirklareli","il":"Kırklareli","n":65},{"f":"Kirikkale","il":"Kırıkkale","n":21},{"f":"Kirsehir","il":"Kırşehir","n":5},{"f":"Malatya","il":"Malatya","n":86},{"f":"Manisa","il":"Manisa","n":90},{"f":"Mardin","il":"Mardin","n":40},{"f":"Mersin","il":"Mersin","n":109},{"f":"Mugla","il":"Muğla","n":32},{"f":"Mus","il":"Muş","n":11},{"f":"Nevsehir","il":"Nevşehir","n":19},{"f":"Nigde","il":"Niğde","n":14},{"f":"Ordu","il":"Ordu","n":83},{"f":"Osmaniye","il":"Osmaniye","n":16},{"f":"Rize","il":"Rize","n":93},{"f":"Sakarya","il":"Sakarya","n":102},{"f":"Samsun","il":"Samsun","n":86},{"f":"Siirt","il":"Siirt","n":6},{"f":"Sinop","il":"Sinop","n":12},{"f":"Sivas","il":"Sivas","n":67},{"f":"Tekirdag","il":"Tekirdağ","n":79},{"f":"Tokat","il":"Tokat","n":35},{"f":"Trabzon","il":"Trabzon","n":46},{"f":"Tunceli","il":"Tunceli","n":2},{"f":"Usak","il":"Uşak","n":18},{"f":"Van","il":"Van","n":27},{"f":"Yalova","il":"Yalova","n":28},{"f":"Yozgat","il":"Yozgat","n":14},{"f":"Zonguldak","il":"Zonguldak","n":22},{"f":"Canakkale","il":"Çanakkale","n":21},{"f":"Cankiri","il":"Çankırı","n":6},{"f":"Corum","il":"Çorum","n":12},{"f":"Sanliurfa","il":"Şanlıurfa","n":139},{"f":"Sirnak","il":"Şırnak","n":24}],$=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fold(s){return String(s).replace(/İ/g,"i").replace(/I/g,"ı").toLowerCase().replace(/ı/g,"i").replace(/ş/g,"s").replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ö/g,"o").replace(/ç/g,"c")}
+function tr(x){return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,".")}
+var P=new URLSearchParams(location.search),qi=P.get("il")||"",qd=P.get("ilce")||"",cur=D.filter(function(x){return x.il==qi||x.f==qi})[0];
+var s=$("ilsec");s.innerHTML='<option value="">İl seç…</option>'+D.map(function(x){return'<option value="'+esc(x.il)+'"'+(cur&&cur.il==x.il?" selected":"")+'>'+esc(x.il)+'</option>'}).join("");
+s.onchange=function(){if(s.value)location.href="mahalle.html?il="+encodeURIComponent(s.value)};
+$("say").textContent="";["sf","df"].forEach(function(i){var e=$(i);if(e)e.style.display="none"});
+var FOOT='<div class="alt2"><a href="puanlama.html">ℹ️ Puanlama nasıl yapılıyor?</a><br>📡 Local Radar · Google Maps verileri · Mahalle sınırları: © OpenStreetMap katkıcıları (ODbL)</div>';
+if(!cur){$("ilcesec").style.display=$("mara").style.display="none";$("ac").textContent="Bir il seç, ilçelerindeki mahalleleri ve her mahallenin en iyi yerlerini gör.";$("liste").innerHTML=FOOT;return}
+document.title=cur.il+" Mahalleleri · Local Radar";document.querySelector("h1").textContent="🏘️ "+cur.il+" Mahalleleri";
+$("ac").textContent="Mahallelerin en çok yorum alan, yüksek puanlı yemek yerleri";$("liste").innerHTML='<div class="bos">Yükleniyor…</div>';
+fetch("mahalle/"+encodeURIComponent(cur.f)+".json").then(function(r){return r.json()}).then(function(V){
+ var ils=Object.keys(V.i).sort(function(a,b){return fold(a)<fold(b)?-1:1}),sec=$("ilcesec");
+ var en=ils.slice().sort(function(a,b){return V.i[b].length-V.i[a].length})[0];
+ if(!qd||!V.i[qd])qd=en;
+ sec.innerHTML=ils.map(function(n){return'<option value="'+esc(n)+'"'+(n==qd?" selected":"")+'>'+esc(n)+' ('+V.i[n].length+' mahalle)</option>'}).join("");
+ var lim=40;
+ function ciz(){var q=fold($("mara").value.trim()),L=V.i[sec.value].filter(function(z){return!q||fold(z[0]).indexOf(q)>=0});
+  var h='';L.slice(0,lim).forEach(function(z){h+='<details class="mh"><summary><b>'+esc(z[0])+'</b><i>'+z[1]+' yer</i></summary><div class="mi">'+z[2].map(function(r){return'<a class="ys" target="_blank" rel="noopener" href="https://www.google.com/maps?cid='+r[4]+'"><b>'+esc(r[0])+'</b><small>'+esc(V.k[r[3]])+' · ★ '+String(r[1]).replace(".",",")+' · '+tr(r[2])+' yorum</small></a>'}).join("")+'</div></details>'});
+  if(L.length>lim)h+='<button class="dh" id="dah">Daha fazla göster ('+(L.length-lim)+')</button>';
+  if(!L.length)h='<div class="bos">Bu aramaya uygun mahalle yok.</div>';
+  $("liste").innerHTML=h+FOOT;var d=$("dah");if(d)d.onclick=function(){lim+=40;ciz()}}
+ sec.onchange=function(){lim=40;ciz()};$("mara").oninput=function(){lim=40;ciz()};ciz();
+}).catch(function(){$("liste").innerHTML='<div class="bos">Mahalle verisi yüklenemedi.</div>'+FOOT});
+})();
+</script>
+<script>(function(){var d=document.documentElement,b=document.getElementById('temaBtn');if(!b)return;function yaz(){var k=(d.dataset.tema||'dark')==='dark';b.textContent=k?'\u2600\uFE0F Açık':'\uD83C\uDF19 Koyu';b.setAttribute('aria-label',k?'Açık temaya geç':'Koyu temaya geç')}
+b.onclick=function(){var y=(d.dataset.tema||'dark')==='dark'?'light':'dark';d.dataset.tema=y;try{localStorage.setItem('tema',y)}catch(e){}yaz()};yaz()})();</script><script>/*geri*/(function(){try{var r=document.referrer;if(!r||r.indexOf(location.origin)!==0)return;var p=new URL(r).pathname;if(/\/(index\.html)?$/.test(p))return;var a=document.querySelector('a.back,a.back-btn');if(!a)return;var b=document.createElement('a');b.href='#';b.className=a.className;b.textContent='\u2190 Geri';b.onclick=function(e){e.preventDefault();history.back()};a.parentNode.insertBefore(b,a)}catch(e){}})();</script>
+<script>/*toast*/(function(){var t;window.toast=function(m,ms){var e=document.getElementById('toastKutu');if(!e){e=document.createElement('div');e.id='toastKutu';e.setAttribute('role','status');e.style.cssText='position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);max-width:88%;background:#1e293b;color:#f8fafc;border:1px solid rgba(148,163,184,.35);padding:12px 16px;border-radius:14px;font:600 13.5px/1.4 system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.45);opacity:0;transition:.25s;z-index:99;pointer-events:none;text-align:center';document.body.appendChild(e)}e.textContent=m;e.style.opacity=1;e.style.transform='translate(-50%,0)';clearTimeout(t);t=setTimeout(function(){e.style.opacity=0;e.style.transform='translate(-50%,20px)'},ms||4500)}})();</script>
+</body></html>
