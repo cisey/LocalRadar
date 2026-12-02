@@ -15,7 +15,7 @@ for f in sorted(glob.glob('rehberler/*-Tum-Ilceler.html')):
         try:p=float(str(x['p']).replace(',','.'))
         except:continue
         if not(0<p<=5):continue
-        il_yer[il].append(dict(ad=temiz(n0),p=p,y=x.get('y') or 0,S=x['S'],c=(x.get('c') or '').strip(),l=x.get('l') or ''));il_k[il][x['S']]+=1;il_p[il].append(p);il_y[il].append(x.get('y') or 0)
+        il_yer[il].append(dict(ad=temiz(n0),p=p,y=x.get('y') or 0,S=x['S'],c=(x.get('c') or '').strip(),l=x.get('l') or '',tg=t));il_k[il][x['S']]+=1;il_p[il].append(p);il_y[il].append(x.get('y') or 0)
 tum=collections.Counter()
 for c in il_k.values():tum.update(c)
 N=sum(tum.values());kats=[k for k,_ in tum.most_common()]
@@ -37,7 +37,7 @@ for d in iller:
     for mn in (300,100,30):
         c=[r for r in P if r['y']>=mn]
         if c:
-            u=max(c,key=lambda r:(r['p'],r['y']));B=[u['ad'],'\u2605 '+fm(u['p'])+' \u00b7 '+tr(u['y'])+' yorum',u['l']];break
+            u=max(c,key=lambda r:(r['p'],r['y']));B=[u['ad'],'★ '+fm(u['p'])+' · '+tr(u['y'])+' yorum',u['l']];break
     top=max(uyg,key=lambda k:d['endeks'][k])
     D.append(dict(il=d['il'],f=d['f'],n=d['n'],p=d['p'],y=d['y'],k=d['kismi'],a=A,b=B,t=[top,'Türkiye ortalamasının '+fm(d['endeks'][top])+' katı']))
 
@@ -61,7 +61,7 @@ for d in D:
 # --- acilir menu onizlemeleri: uretilmis sayfalardan ilk 3 ---
 def _v(f):
     h=open(f,encoding='utf-8').read();return json.loads(re.search(r'id="veri"[^>]*>(.*?)</script>',h,re.S).group(1))
-def _alt(ilce,kat,p,y):return ' · '.join(x for x in (ilce,kat,'\u2605 '+fm(p)+' · '+tr(y)+' yorum') if x)
+def _alt(ilce,kat,p,y):return ' · '.join(x for x in (ilce,kat,'★ '+fm(p)+' · '+tr(y)+' yorum') if x)
 ONZ={}
 try:
     gz=_v('gizli.html')['secki'];ic=_v('ilce.html')['secki'];ul=_v('ulusal.html');us=_v('ustalar.html')['gruplar'];im=_v('imza.html')['iller']
@@ -76,9 +76,9 @@ try:
         for x in g['liste']:ekle('usta',x['il'],x['ad'],g['ad']+' · '+_alt(x['ilce'],'',x['puan'],x['yorum']),x['link'])
     for k,v in im.items():
         for z in v['i'][:3]:
-            m=z['m'][0];ekle('imza',k,z['k']+' ('+fm(z['e'])+'x)',m[0]+' · '+m[3]+' \u00b7 \u2605 '+fm(m[1])+' \u00b7 '+tr(m[2])+' yorum',m[4])
+            m=z['m'][0];ekle('imza',k,z['k']+' ('+fm(z['e'])+'x)',m[0]+' · '+m[3]+' · ★ '+fm(m[1])+' · '+tr(m[2])+' yorum',m[4])
     for kk,v in ONZ.items():
-        if 'usta' in v:v['usta']=sorted(v['usta'],key=lambda r:-int(re.sub(r'\D','',r[1].split('\u00b7')[-1]) or 0))
+        if 'usta' in v:v['usta']=sorted(v['usta'],key=lambda r:-int(re.sub(r'\D','',r[1].split('·')[-1]) or 0))
 except Exception as ex:print('onizleme okunamadi:',ex)
 for d in D:d['o']={k:v[:3] for k,v in ONZ.get(nz(d['il']),{}).items()}
 S=open('ulusal_sablon.html',encoding='utf-8').read()
@@ -91,7 +91,7 @@ CSS='''.kb{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:up
 .iz u{text-decoration:none;font-size:22px;display:block;margin-bottom:2px}.iz b{display:block;font-size:14px}.iz small{display:block;color:var(--muted);font-size:11.5px;line-height:1.3;margin-top:2px}
 .ys{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:10px 12px;margin-bottom:7px;text-decoration:none;color:inherit}
 .ys b{display:block;font-size:14.5px}.ys small{color:var(--muted);font-size:12px}.ys em{font-style:normal;font-size:20px}
-.iz.g3.d2{grid-template-columns:1fr 1fr}#mahf{display:block}#mahf select{width:100%;flex:none;margin-top:8px}#mahf select:first-child{margin-top:0}#mres{margin-bottom:6px}.mh2{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin:12px 2px 8px}.ys2{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:6px;text-decoration:none;color:inherit}.ys2 b{display:block;font-size:14px}.ys2 small{color:var(--muted);font-size:12px}.dh2{display:block;width:100%;background:var(--btn);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px;font:inherit;font-weight:700;cursor:pointer;margin-bottom:6px}.alt3{text-align:center;font-size:11.5px;color:var(--muted);margin:14px 0 6px;line-height:1.7}.alt3 a{color:var(--muted)}.cgh{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin:12px 4px 4px}.cgr{padding:8px 10px;border-top:1px solid var(--line)}.cgr b{display:block;font-size:14px}.cgr small{color:var(--muted);font-size:12px}.cgk{text-align:center;font-size:11.5px;color:var(--muted);margin-top:12px}.cgk a{color:var(--muted)}.bos{padding:12px 14px;color:var(--muted);font-size:13.5px;text-align:center}.alt2{text-align:center;font-size:12.5px;color:var(--muted);margin-top:18px;line-height:1.7}.alt2 a{color:var(--accent);text-decoration:none}
+.iz.g3.d2{grid-template-columns:1fr 1fr}#mahf{display:block}#mahf select{width:100%;flex:none;margin-top:8px}#mahf select:first-child{margin-top:0}#mres{margin-bottom:6px}.mh2{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin:12px 2px 8px}.ys2{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:6px;text-decoration:none;color:inherit}.ys2 b{display:block;font-size:14px}.ys2 small{color:var(--muted);font-size:12px}.dh2{display:block;width:100%;background:var(--btn);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px;font:inherit;font-weight:700;cursor:pointer;margin-bottom:6px}.alt3{text-align:center;font-size:11.5px;color:var(--muted);margin:14px 0 6px;line-height:1.7}.alt3 a{color:var(--muted)}.cgn{margin-top:6px}.cgn summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--ac,#38bdf8)}.cgv{display:block;margin:5px 0 0 6px;font-size:13px;text-decoration:none;color:inherit}.cgv small{display:block;opacity:.7}.cgb{margin:10px 0;padding:8px 14px;border-radius:10px;border:1px solid currentColor;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer}.cgh{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin:12px 4px 4px}.cgr{padding:8px 10px;border-top:1px solid var(--line)}.cgr b{display:block;font-size:14px}.cgr small{color:var(--muted);font-size:12px}.cgk{text-align:center;font-size:11.5px;color:var(--muted);margin-top:12px}.cgk a{color:var(--muted)}.bos{padding:12px 14px;color:var(--muted);font-size:13.5px;text-align:center}.alt2{text-align:center;font-size:12.5px;color:var(--muted);margin-top:18px;line-height:1.7}.alt2 a{color:var(--accent);text-decoration:none}
 .rk{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:12.5px;color:var(--soft)}.rk b{color:var(--gold)}
 #ilsec{width:100%}.iz.b2 a.ust{border-color:rgba(251,191,36,.45);background:linear-gradient(135deg,rgba(251,191,36,.12),rgba(249,115,22,.08))}.iz.b2 b{font-size:15.5px}.iz.g3{grid-template-columns:1fr 1fr 1fr;margin-top:10px}.iz.g3 a{text-align:center;padding:10px 6px}.iz.g3 b{font-size:12.5px}.ac2{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden;text-decoration:none;color:inherit}.ac2 summary,a.ac2{display:flex;align-items:center;gap:12px;padding:12px;cursor:pointer;list-style:none}.ac2 summary::-webkit-details-marker{display:none}.ac2 .e{font-size:22px}.ac2 .t{flex:1}.ac2 .t b{display:block;font-size:14.5px}.ac2 .t small{color:var(--muted);font-size:12px}.ac2 .ch{color:var(--muted);font-size:20px;transition:transform .2s}.ac2[open] .ch{transform:rotate(90deg)}.ac2 .ic{padding:0 10px 10px}.ac2 .ys{margin-bottom:6px}.ac2 .tm{display:block;text-align:center;color:var(--accent);font-size:13px;font-weight:700;padding:8px;text-decoration:none}.ch{display:flex;flex-wrap:wrap;gap:7px}.ch .c{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:99px;overflow:hidden;font-size:13px;font-weight:700}.ch .c a{padding:7px 12px;text-decoration:none;color:inherit}.ch .c a.p{padding-left:8px;border-left:1px solid var(--line);font-weight:400}h1{margin-bottom:2px}</style>'''
 S=S.replace('</style>',CSS,1)
@@ -100,6 +100,38 @@ try:
 except Exception:
     CGD={'g':[],'i':{}}
 for _d in D:_d['cg']=CGD['i'].get(re.sub(r'[^a-z0-9]','',C.fold(_d['il'])),[])
+
+# --- Tescilli urun -> mekan eslestirme (Nerede yenir?) ---
+_SW=set('geleneksel usulu yoresel ve ile yaprak el yapimi ozel tatlisi corbasi'.split())
+def _cid(l):
+    m=re.search(r'1s0x[0-9a-f]+:0x([0-9a-f]+)',l or '')
+    return str(int(m.group(1),16)) if m else ''
+def _stems(name,ilad):
+    out=[]
+    for alt in name.split('/'):
+        ilf=re.sub(r'[^a-z0-9]','',C.fold(ilad))
+        tk=[w for w in re.findall(r'[a-z0-9]+',C.fold(alt)) if w not in ilf and w!=ilf and w not in ('antep','maras','urfa','icel') and w not in _SW and len(w)>2]
+        tk=tk[-2:]
+        if tk:out.append([(' '+w+' ') if len(w)<5 else (' '+w[:max(4,len(w)-2)]) for w in tk])
+    return out
+def _eslestir(d):
+    P=[r for r in il_yer[d['f']] if r['y']>=30 and r['p']>=4.2 and _cid(r['l'])]
+    for r in P:r['_f']=' '+re.sub(r'[^a-z0-9]+',' ',C.fold(r['ad']+' '+r.get('c','')+' '+r.get('tg','')))+' ';r['_s']=r['y']/(r['y']+50)*r['p']+50/(r['y']+50)*4.0
+    res=[]
+    for it in d['cg']:
+        v=[]
+        if it[0]<=7:
+            ss=_stems(it[1],d['il'])
+            if ss:
+                M=sorted([r for r in P if any(all(w in r['_f'] for w in a) for a in ss)],key=lambda r:-r['_s'])
+                sg=set()
+                for r in M:
+                    if r['ad'] in sg:continue
+                    sg.add(r['ad']);v.append([r['ad'],_cid(r['l']),r['p'],r['y']])
+                    if len(v)==3:break
+        res.append(list(it[:4])+[v])
+    d['cg']=res
+for _d in D:_eslestir(_d)
 JS='''<script>
 (function(){var D=%s,$=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -134,8 +166,11 @@ A.forEach(function(k){var L=O[k[0]];
  if((!L||!L.length)&&k[0]=="imza"){h+='<details class="ac2"><summary><span class="e">'+k[1]+'</span><span class="t"><b>'+k[2]+'</b><small>'+k[3]+'</small></span><span class="ch">›</span></summary><div class="ic"><div class="bos">Bu il için belirgin bir imza yemeği çıkmadı.</div></div></details>';return}
  if(!L||!L.length){h+='<a class="ac2" href="'+k[4]+'"><span class="e">'+k[1]+'</span><span class="t"><b>'+k[2]+'</b><small>'+k[3]+'</small></span><span class="ch">›</span></a>';return}
  h+='<details class="ac2"><summary><span class="e">'+k[1]+'</span><span class="t"><b>'+k[2]+'</b><small>'+k[3]+'</small></span><span class="ch">›</span></summary><div class="ic">'+L.map(function(r){return'<a class="ys" target="_blank" rel="noopener" href="'+esc(r[2])+'"><div><b>'+esc(r[0])+'</b><small>'+esc(r[1])+'</small></div></a>'}).join("")+'<a class="tm" href="'+k[4]+'">Tümünü gör →</a></div></details>'});
-if(cur.cg&&cur.cg.length){var G=__CGG__,by={};cur.cg.forEach(function(r){(by[r[0]]=by[r[0]]||[]).push(r)});
- h+='<details class="ac2"><summary><span class="e">🏅</span><span class="t"><b>Tescilli Lezzetler</b><small>'+cur.cg.length+' coğrafi işaretli ürün</small></span><span class="ch">›</span></summary><div class="ic">'+G.map(function(g,i){var L=by[i];if(!L)return"";return'<div class="cgh">'+esc(g)+' ('+L.length+')</div>'+L.map(function(r){return'<div class="cgr"><b>'+esc(r[1])+'</b><small>'+esc(r[2])+(r[3]?' · '+r[3]:'')+'</small></div>'}).join("")}).join("")+'<div class="cgk">Kaynak: <a href="https://ci.turkpatent.gov.tr/veri-tabani" target="_blank" rel="noopener">TÜRKPATENT Coğrafi İşaretler Veritabanı</a></div></div></details>'}
+if(cur.cg&&cur.cg.length){var G=__CGG__,W=cur.cg.filter(function(r){return r[4]&&r[4].length}),nm=W.length;
+ var rw=function(r){var v=r[4]&&r[4].length?'<details class="cgn"><summary>Nerede yenir?</summary>'+r[4].map(function(x){return'<a class="cgv" target="_blank" rel="noopener" href="https://www.google.com/maps?cid='+x[1]+'">'+esc(x[0])+'<small>★ '+String(x[2]).replace('.',',')+' · '+x[3]+' yorum</small></a>'}).join("")+'</details>':"";return'<div class="cgr"><b>'+esc(r[1])+'</b><small>'+esc(r[2])+(r[3]?' · '+r[3]:'')+'</small>'+v+'</div>'};
+ var lst=function(L){var by={};L.forEach(function(r){(by[r[0]]=by[r[0]]||[]).push(r)});return G.map(function(g,i){var X=by[i];if(!X)return"";return'<div class="cgh">'+esc(g)+' ('+X.length+')</div>'+X.map(rw).join("")}).join("")};
+ window.cgT=function(b){var all=b.getAttribute('data-a')!=='1';b.setAttribute('data-a',all?'1':'0');b.textContent=all?'Sadece mekanı olanlar':'Tümünü göster ('+cur.cg.length+')';document.getElementById('cgl').innerHTML=lst(all?cur.cg:W)};
+ h+='<details class="ac2"><summary><span class="e">🏅</span><span class="t"><b>Tescilli Lezzetler</b><small>'+cur.cg.length+' coğrafi işaretli ürün'+(nm?' · '+nm+' tanesinin mekanı var':'')+'</small></span><span class="ch">›</span></summary><div class="ic">'+(nm?'<div id="cgl">'+lst(W)+'</div><button class="cgb" data-a="0" onclick="cgT(this)">Tümünü göster ('+cur.cg.length+')</button>':'<div class="cgk">Bu ilde eşleşen mekan bulunamadı; tüm tescilli ürünler gösteriliyor.</div><div id="cgl">'+lst(cur.cg)+'</div>')+'<div class="cgk">Kaynak: <a href="https://ci.turkpatent.gov.tr/veri-tabani" target="_blank" rel="noopener">TÜRKPATENT Coğrafi İşaretler Veritabanı</a> · Mekanlar: Google Maps</div></div></details>'}
 h+='<div class="iz g3">'+[["🚶","Yürünebilir Kümeler","kumeler.html?il="+e],["🔎","Ara","ara.html?il="+e],["🧬","Lezzet DNA'sı","dna.html?il1="+e]].map(function(k){return'<a href="'+k[2]+'"><u>'+k[0]+'</u><b>'+k[1]+'</b></a>'}).join("")+'</div>';
 if(cur.ic&&cur.ic.length)h+='<div class="kb">İlçeler</div><div class="ch">'+cur.ic.map(function(z){return'<span class="c"><a href="rehberler/'+encodeURIComponent(z[1])+'">'+esc(z[0])+'</a>'+(z[3]?'<a class="p" title="Neler yenir?" href="populer/'+encodeURIComponent(z[1])+'">🥘</a>':"")+'</span>'}).join("")+"</div>";
 h+='<div class="alt2"><a href="puanlama.html">ℹ️ Puanlama nasıl yapılıyor?</a></div><div class="alt3">📡 Local Radar · Google Maps verileri · İlçe sınırları: geoBoundaries (CC BY 4.0) · Mahalle sınırları: © OpenStreetMap katkıcıları (ODbL)<br><a href="https://github.com/cisey/LocalRadar" target="_blank" rel="noopener">Rehberler (GitHub)</a> · <a href="https://github.com/cisey/local-radar" target="_blank" rel="noopener">Program kodu (GitHub)</a></div>';
