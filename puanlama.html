@@ -83,7 +83,7 @@ html[data-tema="light"] .hesap input,html[data-tema="light"] .hesap select{backg
     <tr><td><a href="#ara" style="color:var(--accent)">Türkiye Geneli Arama</a></td><td>Adında aradığın kelime geçen yerler</td><td>Güvenilir Skor, yorum sayısı, puan ya da yakınlık</td></tr>
     <tr><td><a href="#imza" style="color:var(--accent)">İmza Lezzetler</a></td><td>Hangi il hangi yemekle öne çıkıyor</td><td>Yemeğin ildeki payı ÷ Türkiye payı</td></tr>
     <tr><td><a href="#ilsayfa" style="color:var(--accent)">İl Sayfası</a></td><td>Bir ilin her şeyi tek yerde</td><td>Yeni hesap yok, diğer sayfalardan derlenir</td></tr>
-    <tr><td><a href="#mahalle" style="color:var(--accent)">Mahalleler</a></td><td>Mahallenin en iyi yemek yerleri</td><td>Güvenilir Skor (50 yorumluk ağırlıkla)</td></tr>
+    <tr><td><a href="#mahalle" style="color:var(--accent)">Mahalleler</a></td><td>Mahallenin en iyi yemek yerleri</td><td>Güvenilir Skor (50 yorumluk ağırlıkla), filtre yok</td></tr>
   </table>
   <p>Puan, yorum ve mesafe gibi tek bir şeye bakan sıralamalar (En Yakın, Puan, Yorum) hesap sayılmaz, bunlar ilgili bölümde birer satırla anlatılıyor.</p>
 
@@ -473,11 +473,11 @@ html[data-tema="light"] .hesap input,html[data-tema="light"] .hesap select{backg
 
   <details class="bol" id="mahalle"><summary>1️⃣6️⃣ Mahalleler</summary>
 <div class="ic">
-  <p>İl sayfasındaki "Mahalleler" kartından açılır. Önce ilçe, sonra mahalle seçilir; her mahallenin en iyi yemek yerleri listelenir.</p>
+  <p>İl sayfasında il seçiminin hemen altındadır. Önce ilçe, sonra mahalle seçilir; mahalledeki yerler aynı sayfada listelenir.</p>
   <ul>
     <li><b>Mahalle sınırları:</b> OpenStreetMap (ODbL) idari sınırlarından alınır. Her mekanın konumu hangi mahalle sınırı içine düşüyorsa o mahalleye yazılır. Köy ve sınırı haritada olmayan yerler listelenmez.</li>
-    <li><b>Hangi yerler:</b> Yemek kategorileri, en az 4,3 puan ve en az 10 yorum. Zincirler ve alkol ağırlıklı mekanlar diğer sayfalardaki gibi dışarıda tutulur.</li>
-    <li><b>Sıralama:</b> Güvenilir Skor. Yorum sayısı az olan yerin puanı 4,0'a doğru çekilir (50 yorumluk ağırlık). Aynı kategoriden en fazla 3 yer, mahalle başına en fazla 10 yer gösterilir.</li>
+    <li><b>Hangi yerler:</b> Mahalle sınırı içinde kalan bütün yerler; puan, yorum sayısı ya da kategori sınırı yoktur. Sadece alkol ağırlıklı mekanlar diğer sayfalardaki gibi dışarıda tutulur. Puanı olmayan yerler listenin sonunda "puan yok" yazısıyla çıkar.</li>
+    <li><b>Sıralama:</b> Güvenilir Skor. Yorum sayısı az olan yerin puanı 4,0'a doğru çekilir (50 yorumluk ağırlık).</li>
     <li><b>Mahalle sırası:</b> Kriterlere uyan yer sayısı çok olandan aza doğrudur.</li>
   </ul>
 </div></details>
