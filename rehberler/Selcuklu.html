@@ -88,7 +88,7 @@ html[data-hv="6"] #map .leaflet-tile-pane{filter:saturate(.55) brightness(.92)}
 }
 </style>
 <style>/*haritaNormal*/html[data-hv="0"] #map .leaflet-tile-pane{filter:none}</style>
-<style>/*butonStil*/.reset{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:12.5px;color:var(--muted)}.reset:hover{border-color:var(--muted);color:var(--text)}</style></head><body><div class="wrap">
+<style>/*butonStil*/.reset{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:12.5px;color:var(--muted)}.reset:hover{border-color:var(--muted);color:var(--text)}.fdr summary{list-style:none;cursor:pointer;font-size:13.5px;font-weight:700;color:var(--accent);padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-align:center}.fdr summary::-webkit-details-marker{display:none}.fdr[open] summary{margin-bottom:8px}.fdr>*:not(summary){margin-top:8px}.fdr>.frow:first-of-type{margin-top:0}</style></head><body><div class="wrap">
 
 <a class="back" href="https://cisey.github.io/LocalRadar/">← Rehberler</a>
 
@@ -100,6 +100,7 @@ html[data-hv="6"] #map .leaflet-tile-pane{filter:saturate(.55) brightness(.92)}
 <div class="filters">
   <input id="q" type="search" placeholder="🔍 Mekan, yemek veya mahalle ara">
   <input id="mq" type="hidden">
+  <details class="fdr" id="fdr"><summary>⚙️ Filtrele · Sırala</summary>
   <div class="frow">
     <select id="mh" aria-label="Mahalle"></select>
     <select id="sirala" aria-label="Sıralama">
@@ -118,6 +119,7 @@ html[data-hv="6"] #map .leaflet-tile-pane{filter:saturate(.55) brightness(.92)}
   </div>
   <select id="ic" aria-label="İlçe" style="display:none;"></select>
   <button class="reset" onclick="tumVerileriTemizle()">↺ Sıfırla</button>
+  </details>
 </div>
 
 <div class="tabs" id="tabs" role="tablist"></div>
@@ -469,4 +471,4 @@ draw();
   hedef.insertAdjacentElement('afterend',b);yaz();
 })();
 </script>
-</body></html>
+<script>(function(){var d=document.getElementById("fdr");if(d&&innerWidth>=700)d.open=true})()</script></body></html>

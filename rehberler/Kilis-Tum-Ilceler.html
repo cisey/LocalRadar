@@ -96,7 +96,7 @@ html[data-hv="6"] #map .leaflet-tile-pane{filter:saturate(.55) brightness(.92)}
 }
 </style>
 <style>/*haritaNormal*/html[data-hv="0"] #map .leaflet-tile-pane{filter:none}</style>
-<style>/*temaPaketi*/html[data-tema="light"]{--bg:#f3f4f6;--card:rgba(255,255,255,.92);--text:#111827;--muted:#5b6678;--line:rgba(15,23,42,.12);--accent:#0369a1;--accent-soft:rgba(3,105,161,.09);--gold:#b45309;color-scheme:light}html[data-tema="dark"]{--bg:#0b0f17;--card:rgba(26,32,44,.7);--text:#f8fafc;--muted:#94a3b8;--line:rgba(255,255,255,.08);--accent:#38bdf8;--accent-soft:rgba(56,189,248,.14);--gold:#fbbf24;color-scheme:dark}.tema-btn{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;margin:0 0 6px 8px;vertical-align:middle}.tema-btn:hover{border-color:var(--muted)}html[data-tema="light"] #map .leaflet-tile-pane{filter:none!important}html[data-tema="light"] #map{background:#f3f4f6}html[data-tema="light"] #map .leaflet-bar a{background:#fff;color:#111827}html[data-tema="dark"] #map{background:#0f172a}html[data-tema="dark"] #map .leaflet-bar a{background:#1e293b;color:#e2e8f0}</style><script>/*temaPaketi*/try{var _t=localStorage.getItem('tema');document.documentElement.dataset.tema=(_t==='light')?'light':'dark';}catch(e){document.documentElement.dataset.tema='dark';}</script><style>/*butonStil*/.reset{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:12.5px;color:var(--muted)}.reset:hover{border-color:var(--muted);color:var(--text)}</style></head><body><div class="wrap">
+<style>/*temaPaketi*/html[data-tema="light"]{--bg:#f3f4f6;--card:rgba(255,255,255,.92);--text:#111827;--muted:#5b6678;--line:rgba(15,23,42,.12);--accent:#0369a1;--accent-soft:rgba(3,105,161,.09);--gold:#b45309;color-scheme:light}html[data-tema="dark"]{--bg:#0b0f17;--card:rgba(26,32,44,.7);--text:#f8fafc;--muted:#94a3b8;--line:rgba(255,255,255,.08);--accent:#38bdf8;--accent-soft:rgba(56,189,248,.14);--gold:#fbbf24;color-scheme:dark}.tema-btn{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;margin:0 0 6px 8px;vertical-align:middle}.tema-btn:hover{border-color:var(--muted)}html[data-tema="light"] #map .leaflet-tile-pane{filter:none!important}html[data-tema="light"] #map{background:#f3f4f6}html[data-tema="light"] #map .leaflet-bar a{background:#fff;color:#111827}html[data-tema="dark"] #map{background:#0f172a}html[data-tema="dark"] #map .leaflet-bar a{background:#1e293b;color:#e2e8f0}</style><script>/*temaPaketi*/try{var _t=localStorage.getItem('tema');document.documentElement.dataset.tema=(_t==='light')?'light':'dark';}catch(e){document.documentElement.dataset.tema='dark';}</script><style>/*butonStil*/.reset{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:12.5px;color:var(--muted)}.reset:hover{border-color:var(--muted);color:var(--text)}.fdr summary{list-style:none;cursor:pointer;font-size:13.5px;font-weight:700;color:var(--accent);padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-align:center}.fdr summary::-webkit-details-marker{display:none}.fdr[open] summary{margin-bottom:8px}.fdr>*:not(summary){margin-top:8px}.fdr>.frow:first-of-type{margin-top:0}</style></head><body><div class="wrap">
 
 <a class="back" href="https://cisey.github.io/LocalRadar/">← Rehberler</a>
 
@@ -109,6 +109,7 @@ html[data-hv="6"] #map .leaflet-tile-pane{filter:saturate(.55) brightness(.92)}
 <div class="filters">
   <input id="q" type="search" placeholder="🔍 Mekan, yemek veya mahalle ara">
   <input id="mq" type="hidden">
+  <details class="fdr" id="fdr"><summary>⚙️ Filtrele · Sırala</summary>
   <div class="frow">
     <select id="mh" aria-label="Mahalle"></select>
     <select id="sirala" aria-label="Sıralama">
@@ -127,6 +128,7 @@ html[data-hv="6"] #map .leaflet-tile-pane{filter:saturate(.55) brightness(.92)}
   </div>
   
   <button class="reset" onclick="tumVerileriTemizle()">↺ Sıfırla</button>
+  </details>
 </div>
 
 <div class="tabs" id="tabs" role="tablist"></div>
@@ -478,4 +480,4 @@ draw();
   hedef.insertAdjacentElement('afterend',b);yaz();
 })();
 </script>
-</body></html>
+<script>(function(){var d=document.getElementById("fdr");if(d&&innerWidth>=700)d.open=true})()</script></body></html>

@@ -63,6 +63,25 @@ ils=re.search(r'const IL_SAYFA = \[(.*?)\]',open('index.html',encoding='utf-8').
 if ils:
     from urllib.parse import quote
     for il in re.findall(r'"([^"]+)"',ils.group(1)):urls.append(BASE+'il.html?il='+quote(il))
+# --- Rehber filtrelerini katlanir yap (tekrar calistirilabilir) ---
+FA='  <input id="mq" type="hidden">\n  <div class="frow">'
+FA2='  <input id="mq" type="hidden">\n  <details class="fdr" id="fdr"><summary>⚙️ Filtrele · Sırala</summary>\n  <div class="frow">'
+FB='  <button class="reset" onclick="tumVerileriTemizle()">↺ Sıfırla</button>\n</div>'
+FB2='  <button class="reset" onclick="tumVerileriTemizle()">↺ Sıfırla</button>\n  </details>\n</div>'
+FCSS='.fdr summary{list-style:none;cursor:pointer;font-size:13.5px;font-weight:700;color:var(--accent);padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-align:center}.fdr summary::-webkit-details-marker{display:none}.fdr[open] summary{margin-bottom:8px}.fdr>*:not(summary){margin-top:8px}.fdr>.frow:first-of-type{margin-top:0}'
+FJS='<script>(function(){var d=document.getElementById("fdr");if(d&&innerWidth>=700)d.open=true})()</script>'
+fk=0
+for fn in glob.glob('rehberler/*.html'):
+    h=open(fn,encoding='utf-8',errors='surrogateescape').read()
+    if 'class="fdr"' in h or FA not in h or FB not in h:continue
+    h=h.replace(FA,FA2,1).replace(FB,FB2,1)
+    j=h.rfind('</style>',0,h.index('<div class="filters">'))
+    h=h[:j]+FCSS+h[j:]
+    k=h.rfind('</body>')
+    h=h[:k]+FJS+h[k:]
+    open(fn,'w',encoding='utf-8',errors='surrogateescape').write(h);fk+=1
+print('filtre katlanir yapildi',fk)
+
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>%s</loc></url>\n'%html.escape(u) for u in dict.fromkeys(urls))+'</urlset>\n'
 open('sitemap.xml','w',encoding='utf-8').write(sm)
 open('robots.txt','w').write('User-agent: *\nAllow: /\nSitemap: '+BASE+'sitemap.xml\n')

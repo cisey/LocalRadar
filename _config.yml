@@ -1,0 +1,30 @@
+# GitHub Pages (Jekyll) yayinina girmeyecek dosyalar: uretim betikleri ve ara veriler.
+exclude:
+  - "*.py"
+  - alkol_osm.py
+  - ara_uret.py
+  - cografi_hazirla.py
+  - dna_uret.py
+  - enler_uret.py
+  - gizli_uret.py
+  - gurman_hazirla.py
+  - il_uret.py
+  - ilce_uret.py
+  - imza_uret.py
+  - indeks_uret.py
+  - kesfet_uret.py
+  - kumeler_uret.py
+  - mahalle_esle.py
+  - mahalle_uret.py
+  - pc_yama_alkol.py
+  - seo_ekle.py
+  - ulusal_uret.py
+  - ustalar_uret.py
+  - yol_uret.py
+  - ulusal_sablon.html
+  - ulusal_elenenler.txt
+  - mahalle_esle.json
+  - cografi.json
+  - gurman.json
+  - gurman_eslesmeyen.txt
+  - README.md
