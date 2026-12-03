@@ -132,6 +132,10 @@ def _eslestir(d):
         res.append(list(it[:4])+[v])
     d['cg']=res
 for _d in D:_eslestir(_d)
+try:GMD=json.load(open('gurman.json',encoding='utf-8'))
+except Exception:GMD={}
+for _d in D:
+    _g=GMD.get(re.sub(r'[^a-z0-9]','',C.fold(_d['il'])),[]);_d['gm']=sorted(_g,key=lambda r:(-(1 if len(r)>5 else 0),-(r[6] if len(r)>6 else 0)))
 JS='''<script>
 (function(){var D=%s,$=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -152,7 +156,7 @@ setTimeout(yukle,400);
 ils.onchange=function(){R.innerHTML="";ms.style.display=ils.value?"block":"none";if(!ils.value||!V)return;var A=V.i[ils.value];ms.innerHTML='<option value="">Mahalle seç…</option>'+A.map(function(z,i){return[z,i]}).sort(function(a,b){return az(a[0][0],b[0][0])}).map(function(p){return'<option value="'+p[1]+'">'+esc(p[0][0])+' ('+p[0][1]+' yer)</option>'}).join("")};
 ms.onchange=function(){lim=50;goster()};
 function goster(){if(ms.value===""||!V){R.innerHTML="";return}var z=V.i[ils.value][+ms.value],L=z[2].slice(0,lim);
-R.innerHTML='<div class="mh2">'+esc(z[0])+' · '+z[1]+' yer</div>'+L.map(function(r){return'<a class="ys2" target="_blank" rel="noopener" href="https://www.google.com/maps?cid='+r[4]+'"><b>'+esc(r[0])+'</b><small>'+esc(V.k[r[3]])+(r[1]?' · ★ '+String(r[1]).replace(".",",")+' · '+tr(r[2])+' yorum':' · puan yok')+'</small></a>'}).join("")+(z[2].length>lim?'<button class="dh2" id="dah2">Daha fazla göster ('+(z[2].length-lim)+')</button>':"");
+var GC={};(cur.gm||[]).forEach(function(g){if(g[5])GC[g[5]]=1});R.innerHTML='<div class="mh2">'+esc(z[0])+' · '+z[1]+' yer</div>'+L.map(function(r){return'<a class="ys2" target="_blank" rel="noopener" href="https://www.google.com/maps?cid='+r[4]+'"><b>'+(GC[r[4]]?'🎖️ ':'')+esc(r[0])+'</b><small>'+esc(V.k[r[3]])+(r[1]?' · ★ '+String(r[1]).replace(".",",")+' · '+tr(r[2])+' yorum':' · puan yok')+'</small></a>'}).join("")+(z[2].length>lim?'<button class="dh2" id="dah2">Daha fazla göster ('+(z[2].length-lim)+')</button>':"");
 var d=$("dah2");if(d)d.onclick=function(){lim+=50;goster()}}
 })();
 var e=encodeURIComponent(cur.il),h="";
@@ -166,6 +170,7 @@ A.forEach(function(k){var L=O[k[0]];
  if((!L||!L.length)&&k[0]=="imza"){h+='<details class="ac2"><summary><span class="e">'+k[1]+'</span><span class="t"><b>'+k[2]+'</b><small>'+k[3]+'</small></span><span class="ch">›</span></summary><div class="ic"><div class="bos">Bu il için belirgin bir imza yemeği çıkmadı.</div></div></details>';return}
  if(!L||!L.length){h+='<a class="ac2" href="'+k[4]+'"><span class="e">'+k[1]+'</span><span class="t"><b>'+k[2]+'</b><small>'+k[3]+'</small></span><span class="ch">›</span></a>';return}
  h+='<details class="ac2"><summary><span class="e">'+k[1]+'</span><span class="t"><b>'+k[2]+'</b><small>'+k[3]+'</small></span><span class="ch">›</span></summary><div class="ic">'+L.map(function(r){return'<a class="ys" target="_blank" rel="noopener" href="'+esc(r[2])+'"><div><b>'+esc(r[0])+'</b><small>'+esc(r[1])+'</small></div></a>'}).join("")+'<a class="tm" href="'+k[4]+'">Tümünü gör →</a></div></details>'});
+if(cur.gm&&cur.gm.length){h+='<details class="ac2"><summary><span class="e">🎖️</span><span class="t"><b>Gurman Tavsiyeleri</b><small>'+cur.gm.length+' mekan · Gurmanatlas listesi</small></span><span class="ch">›</span></summary><div class="ic">'+cur.gm.map(function(g){var u=g[5]?'https://www.google.com/maps?cid='+g[5]:'https://www.google.com/maps?q='+g[3]+','+g[4];return'<div class="cgr"><a class="cgv" style="margin:0" target="_blank" rel="noopener" href="'+u+'"><b>'+esc(g[0])+'</b><small>'+esc(g[1])+(g[6]?' · ★ '+String(g[6]).replace('.',',')+' · '+g[7]+' yorum':'')+'</small></a> <a class="cgk" style="display:inline" target="_blank" rel="noopener" href="'+g[2]+'">Gurmanatlas ›</a></div>'}).join("")+'<div class="cgk">Mekan listesi: <a href="https://www.gurmanatlas.com" target="_blank" rel="noopener">Gurmanatlas</a>. Puan ve yorum sayısı Google Haritalar verisidir.</div></div></details>'}
 if(cur.cg&&cur.cg.length){var G=__CGG__,W=cur.cg.filter(function(r){return r[4]&&r[4].length}),nm=W.length;
  var rw=function(r){var v=r[4]&&r[4].length?'<details class="cgn"><summary>Nerede yenir?</summary>'+r[4].map(function(x){return'<a class="cgv" target="_blank" rel="noopener" href="https://www.google.com/maps?cid='+x[1]+'">'+esc(x[0])+'<small>★ '+String(x[2]).replace('.',',')+' · '+x[3]+' yorum</small></a>'}).join("")+'</details>':"";return'<div class="cgr"><b>'+esc(r[1])+'</b><small>'+esc(r[2])+(r[3]?' · '+r[3]:'')+'</small>'+v+'</div>'};
  var lst=function(L){var by={};L.forEach(function(r){(by[r[0]]=by[r[0]]||[]).push(r)});return G.map(function(g,i){var X=by[i];if(!X)return"";return'<div class="cgh">'+esc(g)+' ('+X.length+')</div>'+X.map(rw).join("")}).join("")};
