@@ -17,6 +17,7 @@ OZEL={'index.html':'Türkiye\'nin yeme-içme rehberi: 81 il, 600+ ilçede Google
 'harita.html':'Türkiye haritasında il il yeme-içme rehberi.',
 'bolge.html':'Bölge bölge yeme-içme haritası.',
 'puanlama.html':'Local Radar mekanları nasıl puanlıyor ve sıralıyor? Güvenilir Skor, veri kaynakları ve filtreler.',
+'gizlilik.html':'Local Radar gizlilik ve çerez bilgilendirmesi.',
 'il.html':'İl sayfası: ilin en iyi mekanları, ilçeler, mahalleler, tescilli lezzetler ve gurman tavsiyeleri.',
 'ilce.html':'İlçenin en yüksek puanlı yıldız mekanları.'}
 SKIP={'mahalle.html','ulusal_sablon.html','404.html'}
@@ -26,8 +27,10 @@ def blok(url,title,desc,tur='website'):
      '<meta property="og:type" content="%s"><meta property="og:site_name" content="Local Radar"><meta property="og:locale" content="tr_TR">'
      '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">'
      '<meta name="twitter:card" content="summary"><meta name="twitter:title" content="%s"><meta name="twitter:description" content="%s"><!--/seo-->')%(d,url,tur,t,d,url,t,d)
+GA=re.compile(r'(?:<!-- Google tag \(gtag\.js\) -->\s*)?<script async src="https://www\.googletagmanager\.com/gtag/js\?id=G-8E6VV7GT3C"></script>\s*<script>.*?</script>',re.S)
 def uygula(fn,url,desc):
     h=open(fn,encoding='utf-8',errors='surrogateescape').read()
+    h=GA.sub('',h).replace('<script src="/LocalRadar/cerez.js"></script>','')
     m=re.search(r'<title>([^<]*)</title>',h)
     if not m:return False
     title=html.unescape(m.group(1))

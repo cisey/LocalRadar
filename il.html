@@ -1,13 +1,5 @@
 <!DOCTYPE html>
 <html lang="tr"><head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-8E6VV7GT3C"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-8E6VV7GT3C');
-</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -104,7 +96,7 @@ if(cur.cg&&cur.cg.length){var G=["Yemekler ve çorbalar", "Hamur işleri ve tatl
  h+='<details class="ac2"><summary><span class="e">🏅</span><span class="t"><b>Tescilli Lezzetler</b><small>'+cur.cg.length+' coğrafi işaretli ürün'+(nm?' · '+nm+' tanesinin mekanı var':'')+'</small></span><span class="ch">›</span></summary><div class="ic">'+(nm?'<div id="cgl">'+lst(W)+'</div><button class="cgb" data-a="0" onclick="cgT(this)">Tümünü göster ('+cur.cg.length+')</button>':'<div class="cgk">Bu ilde eşleşen mekan bulunamadı; tüm tescilli ürünler gösteriliyor.</div><div id="cgl">'+lst(cur.cg)+'</div>')+'<div class="cgk">Kaynak: <a href="https://ci.turkpatent.gov.tr/veri-tabani" target="_blank" rel="noopener">TÜRKPATENT Coğrafi İşaretler Veritabanı</a> · Mekanlar: Google Maps</div></div></details>'}
 h+='<div class="iz g3">'+[["🚶","Yürünebilir Kümeler","kumeler.html?il="+e],["🔎","Ara","ara.html?il="+e],["🧬","Lezzet DNA'sı","dna.html?il1="+e]].map(function(k){return'<a href="'+k[2]+'"><u>'+k[0]+'</u><b>'+k[1]+'</b></a>'}).join("")+'</div>';
 if(cur.ic&&cur.ic.length)h+='<div class="kb">İlçeler</div><div class="ch">'+cur.ic.map(function(z){return'<span class="c"><a href="rehberler/'+encodeURIComponent(z[1])+'">'+esc(z[0])+'</a>'+(z[3]?'<a class="p" title="Neler yenir?" href="populer/'+encodeURIComponent(z[1])+'">🥘</a>':"")+'</span>'}).join("")+"</div>";
-h+='<div class="alt2"><a href="puanlama.html">ℹ️ Puanlama nasıl yapılıyor?</a></div><div class="alt3">📡 Local Radar · Google Maps verileri · İlçe sınırları: geoBoundaries (CC BY 4.0) · Mahalle sınırları: © OpenStreetMap katkıcıları (ODbL)<br><a href="https://github.com/cisey/LocalRadar" target="_blank" rel="noopener">Rehberler (GitHub)</a> · <a href="https://github.com/cisey/local-radar" target="_blank" rel="noopener">Program kodu (GitHub)</a></div>';
+h+='<div class="alt2"><a href="puanlama.html">ℹ️ Puanlama nasıl yapılıyor?</a> · <a href="gizlilik.html">Gizlilik</a></div><div class="alt3">📡 Local Radar · Google Maps verileri · İlçe sınırları: geoBoundaries (CC BY 4.0) · Mahalle sınırları: © OpenStreetMap katkıcıları (ODbL)<br><a href="https://github.com/cisey/LocalRadar" target="_blank" rel="noopener">Rehberler (GitHub)</a> · <a href="https://github.com/cisey/local-radar" target="_blank" rel="noopener">Program kodu (GitHub)</a></div>';
 $("liste").innerHTML=h})();
 </script>
 <script>(function(){var d=document.documentElement,b=document.getElementById('temaBtn');if(!b)return;function yaz(){var k=(d.dataset.tema||'dark')==='dark';b.textContent=k?'\u2600\uFE0F Açık':'\uD83C\uDF19 Koyu';b.setAttribute('aria-label',k?'Açık temaya geç':'Koyu temaya geç')}
