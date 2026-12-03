@@ -1,8 +1,8 @@
 """Gurmanatlas Turkiye mekanlarini rehber verisiyle eslestirir -> gurman.json
 Kullanim: gurmanatlas_ham.json (Gurmanatlas'tan indirilen ham dosya) ayni klasorde olsun; python gurman_hazirla.py
 Sadece mekan adi, ilce, koordinat ve Gurmanatlas baglantisi alinir. Meyhane/bar ve alkollu mekanlar alinmaz."""
-import re,json,glob,math,os,sys
-src=open('ulusal_uret.py',encoding='utf-8').read();exec(src[:src.index('rows=[]')])
+import re,json,math,os,sys
+from ortak import C, guvenli_json_yaz, guvenli_yaz, illeri_oku, kara
 HAM=sys.argv[1] if len(sys.argv)>1 else 'gurmanatlas_ham.json'
 d=json.load(open(HAM,encoding='utf-8'));f=d['fields'];P=[dict(zip(f,p)) for p in d['points']]
 nz=lambda t:re.sub(r'[^a-z0-9]','',C.fold(t))
@@ -21,10 +21,9 @@ for p in P:
     G.append(dict(ad=p['title'],ilce=parts[0] if len(parts)>1 else '',il=parts[-1],lat=p['lat'],lng=p['lng'],url=p['url']))
 # rehber yerleri
 yer={}
-for fn in glob.glob('rehberler/*-Tum-Ilceler.html'):
-    h=open(fn,encoding='utf-8').read();v=json.JSONDecoder().raw_decode(h[h.find('const V=')+8:])[0]
+for il, _adi, v in illeri_oku():
     for x in v['I']:
-        if x.get('e') and x.get('b'):yer.setdefault(nz(os.path.basename(fn).split('-Tum')[0]),[]).append(x)
+        if x.get('e') and x.get('b'):yer.setdefault(nz(il),[]).append(x)
 OUT={};eş=0;eşsiz=[]
 for g in G:
     best=None
@@ -45,6 +44,6 @@ for g in G:
         r+= [cid(x.get('l')),pp,x.get('y') or 0]
     else:eşsiz.append(g['ad']+' ('+g['ilce']+', '+g['il']+')')
     OUT.setdefault(nz(g['il']),[]).append(r)
-json.dump(OUT,open('gurman.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+guvenli_json_yaz('gurman.json',OUT)
 print('Turkiye mekan',len(G),'eslesen',eş,'eslesmeyen',len(eşsiz));print('alkol/bar diye alinmayan:',dis)
-open('gurman_eslesmeyen.txt','w',encoding='utf-8').write('\n'.join(eşsiz))
+guvenli_yaz('gurman_eslesmeyen.txt','\n'.join(eşsiz))

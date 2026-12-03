@@ -1,6 +1,7 @@
-"""Gizli Cevherler -> gizli.html. ulusal_uret.py'nin veri yükleme/temizleme kısmını yeniden kullanır. Repo kökünden: python3 gizli_uret.py"""
+"""Gizli Cevherler -> gizli.html. Repo kökünden: python3 gizli_uret.py"""
 import re,json,collections,statistics
-src=open('ulusal_uret.py',encoding='utf-8').read();exec(src[:src.index('TR=max(')])
+from ortak import BUY, gtag_oku, guvenli_yaz, temiz_satirlari_yukle
+rows, ilmax, ad, elenen = temiz_satirlari_yukle()
 MIN_P,FARK,TOP,K=4.5,0.2,100,150
 by=collections.defaultdict(list)
 for r in rows:by[r['il']].append(r)
@@ -53,8 +54,8 @@ S=re.sub(r"\$\('ac'\)\.textContent=x==='secki'\?'[^']*':'[^']*';","$('ac').textC
 S=S.replace("Türkiye'nin En Popüler Yerleri · Local Radar","Gizli Cevherler · Local Radar").replace("🏆 Türkiye'nin En Popüler Yerleri","💎 Gizli Cevherler")
 a=S.index('<div class="not">');b=S.index('</div>',a)+6
 S=S[:a]+'''<div class="not"><b>Nasıl seçildi?</b><br>Zincirler, kapanmış yerler, alkollü mekanlar ve yemek dışı işletmeler baştan çıkarılır. Yorumu en az 100 (küçük illerde 60) olan, puanı en az 4,5 olan yerler değerlendirilir. İlin en çok yorum alan %15'lik dilimi (herkesin bildiği yerler) ve 500'den fazla yorumlu olanlar dışarıda tutulur; yorumu 100'ün altındaki tam 5,0 puanlılar da elenir. Kalanlar, az yorumlu yerin puanını ortalamaya doğru çeken Güvenilir Skor'un <b>aynı ildeki aynı türden yerlerin ortalamasından farkına</b> göre sıralanır (çiğ köfteci çiğ köftecilerle, kebapçı kebapçılarla kıyaslanır; ilde o türden yeterince yer yoksa Türkiye ortalaması kullanılır; en az +0,2 fark). Büyükşehirlerden en fazla 5, diğer illerden en fazla 3 yer, kategori başına en fazla 20 yer, marka başına 1 şube girer. Veri son taramayı yansıtır; az yorumlu yerler daha kolay kapanabilir, gitmeden önce Haritalar'dan kontrol edin. Ayrıntılar: <a href="puanlama.html#gizli">Puanlama nasıl çalışır?</a></div>'''+S[b:]
-T=open('puanlama.html',encoding='utf-8').read();gt=T[T.find('<!-- Google tag'):T.find('<meta charset')]
-open('gizli.html','w',encoding='utf-8').write(S.replace('__GTAG__',gt).replace('__VERI__',veri))
+gt=gtag_oku()
+guvenli_yaz('gizli.html',S.replace('__GTAG__',gt).replace('__VERI__',veri))
 print(len(adaylar),'aday;',len(out),'liste;',len(ic),'il')
 for i,x in enumerate(out[:15],1):print(i,x['ad'],'|',x['il'],'|',x['puan'],x['yorum'],x['kat'],x['etiket'])
 print(kc.most_common(4),ic.most_common(4))

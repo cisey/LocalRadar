@@ -16,11 +16,15 @@ exclude:
   - kumeler_uret.py
   - mahalle_esle.py
   - mahalle_uret.py
+  - ortak.py
   - pc_yama_alkol.py
   - seo_ekle.py
   - ulusal_uret.py
   - ustalar_uret.py
+  - veri_cikar.py
   - yol_uret.py
+  - data
+  - data/
   - ulusal_sablon.html
   - ulusal_elenenler.txt
   - mahalle_esle.json

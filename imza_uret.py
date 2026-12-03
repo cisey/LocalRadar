@@ -1,17 +1,12 @@
 """İmza Lezzetler -> imza.html. Repo kökünden: python3 imza_uret.py"""
-import re,json,glob,collections,os
-src=open('ulusal_uret.py',encoding='utf-8').read();exec(src[:src.index('rows=[]')])
-u=open('ustalar_uret.py',encoding='utf-8').read().split('\n')
-exec('\n'.join(u[3:5]));exec(u[6])   # GR, DIGER
+import re,json,collections,os
+from ortak import C, HARIC, USTA_DIGER as DIGER, USTA_GR, gtag_oku, guvenli_yaz, illeri_oku, kara, marka, temiz
 DISLA={'Tavuk','Kumpir & Waffle','Simit & Poğaça','Kahvaltı'}
-GR=[(k,r) for k,r in GR if k not in DISLA]
+GR=[(k,r) for k,r in USTA_GR if k not in DISLA]
 MIN_TOP,MIN_N,MIN_E=150,6,2.0
 PRIOR=100   # küçük illerde rastlantıyı törpülemek için: il, 'PRIOR' yerlik Türkiye ortalaması ile karıştırılır
 tot=collections.Counter();gc=collections.defaultdict(collections.Counter);hit_=collections.defaultdict(list)
-for f in sorted(glob.glob('rehberler/*-Tum-Ilceler.html')):
-    il=os.path.basename(f).replace('-Tum-Ilceler.html','')
-    h=open(f,encoding='utf-8').read();v=json.JSONDecoder().raw_decode(h[h.find('const V=')+8:])[0]
-    m=re.search(r'<title>([^<·–-]+)',h);a=(m.group(1).strip() if m else il);a=DUZ.get(a,DUZ.get(il,a))
+for il, a, v in illeri_oku():
     for x in v['I']:
         if x.get('u') or x.get('S') not in C.POPULER_KATEGORILER or not x.get('l'):continue
         n0=C._PUA.sub('',x['n']).strip();t=C._PUA.sub('',x.get('t') or '')
@@ -86,8 +81,8 @@ else{mode(1);var g=qi||'Gaziantep';ILLER.forEach(function(x){if(f(x)===f(g))sel.
 })();
 '''
 S=S[:j0]+js+S[j1:]
-T=open('puanlama.html',encoding='utf-8').read();gt=T[T.find('<!-- Google tag'):T.find('<meta charset')]
-open('imza.html','w',encoding='utf-8').write(S.replace('__GTAG__',gt).replace('__VERI__',veri))
+gt=gtag_oku()
+guvenli_yaz('imza.html',S.replace('__GTAG__',gt).replace('__VERI__',veri))
 print(len(iller),'il;',sum(1 for d in iller.values() if d['i']),'ilde imza;',len(yem),'yemek;',round(len(veri)/1024),'KB')
 for a in ['Gaziantep','Hatay','Mersin','Konya','Şanlıurfa','Trabzon','Adana','Eskişehir']:
     d=iller.get(a);print(a,[(x['k'],x['e'],x['n'],x['m'][0][0] if x['m'] else '-') for x in d['i']] if d else None)

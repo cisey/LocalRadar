@@ -1,12 +1,10 @@
 """Türkiye'nin En'leri -> enler.html. Repo kökünden: python3 enler_uret.py"""
-import re,json,glob,collections,statistics,os
-src=open('ulusal_uret.py',encoding='utf-8').read();exec(src[:src.index('rows=[]')])
+import re,json,collections,statistics,os
+from ortak import C, HARIC, gtag_oku, guvenli_yaz, illeri_oku, kara, marka, temiz
 KISMI=300
 yer=[];ad={}
-for f in sorted(glob.glob('rehberler/*-Tum-Ilceler.html')):
-    il=os.path.basename(f).replace('-Tum-Ilceler.html','')
-    h=open(f,encoding='utf-8').read();v=json.JSONDecoder().raw_decode(h[h.find('const V=')+8:])[0]
-    m=re.search(r'<title>([^<·–-]+)',h);a=(m.group(1).strip() if m else il);a=DUZ.get(a,DUZ.get(il,a));ad[il]=a
+for il, a, v in illeri_oku():
+    ad[il]=a
     for x in v['I']:
         if x.get('u') or x.get('S') not in C.POPULER_KATEGORILER or not x.get('l'):continue
         n0=C._PUA.sub('',x['n']).strip();t=C._PUA.sub('',x.get('t') or '')
@@ -99,6 +97,6 @@ $('liste').innerHTML=H.bolumler.map(function(b,i){return'<details class="bol"'+(
 })();
 '''
 S=S[:j0]+js+S[j1:]
-T_=open('puanlama.html',encoding='utf-8').read();gt=T_[T_.find('<!-- Google tag'):T_.find('<meta charset')]
-open('enler.html','w',encoding='utf-8').write(S.replace('__GTAG__',gt).replace('__VERI__',veri))
+gt=gtag_oku()
+guvenli_yaz('enler.html',S.replace('__GTAG__',gt).replace('__VERI__',veri))
 for b in B:print(b['b'],len(b['s']),b['s'][0]['ad'][:50],b['s'][0].get('sag'))

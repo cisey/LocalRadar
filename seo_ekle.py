@@ -70,6 +70,7 @@ for fn in sorted(glob.glob('*.html')):
     if uygula(fn,u,OZEL.get(fn,'Local Radar · yeme-içme keşif rehberi.')):urls.append(u)
 n=0
 for fn in sorted(glob.glob('rehberler/*.html')):
+    fn=fn.replace('\\','/')
     ad=re.search(r'<title>([^<·–-]+)',open(fn,encoding='utf-8',errors='ignore').read())
     ad=(ad.group(1).strip() if ad else os.path.basename(fn)[:-5])
     if fn.endswith('-Tum-Ilceler.html'):desc='%s genelinde en çok beğenilen restoran, kafe ve lokantalar; Google puanı, yorum sayısı ve ilçeye göre sıralı rehber.'%ad
@@ -78,6 +79,7 @@ for fn in sorted(glob.glob('rehberler/*.html')):
     if uygula(fn,u,desc,ad):urls.append(u);n+=1
 p=0
 for fn in sorted(glob.glob('populer/*.html')):
+    fn=fn.replace('\\','/')
     h=open(fn,encoding='utf-8',errors='ignore').read();m=re.search(r'<title>([^<]*)</title>',h)
     ad=html.unescape(m.group(1)).split('·')[0].strip() if m else os.path.basename(fn)[:-5]
     if uygula(fn,BASE+fn,'%s için en popüler yerler ve yenilecek lezzetler: Google puanı ve yorum sayısına göre sıralı Local Radar listesi.'%ad):urls.append(BASE+fn);p+=1

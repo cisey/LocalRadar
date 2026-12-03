@@ -1,13 +1,10 @@
-"""İl sayfası -> il.html (il.html?il=Gaziantep). Repo kökünden: python3 il_uret.py
-Bağımsız çalışır: sadece ulusal_uret.py ve rehberler/ gerekir."""
-import re,json,glob,collections,statistics
-src=open('ulusal_uret.py',encoding='utf-8').read();exec(src[:src.index('rows=[]')])
+"""İl sayfası -> il.html (il.html?il=Gaziantep). Repo kökünden: python3 il_uret.py"""
+import re,json,collections,statistics
+from ortak import C, HARIC, gtag_oku, guvenli_yaz, illeri_oku, kara, temiz
 KISMI=300
 il_yer=collections.defaultdict(list);il_k=collections.defaultdict(collections.Counter);il_p=collections.defaultdict(list);il_y=collections.defaultdict(list);ad={}
-for f in sorted(glob.glob('rehberler/*-Tum-Ilceler.html')):
-    il=__import__('os').path.basename(f).replace('-Tum-Ilceler.html','')
-    h=open(f,encoding='utf-8').read();v=json.JSONDecoder().raw_decode(h[h.find('const V=')+8:])[0]
-    m=re.search(r'<title>([^<·–-]+)',h);a=(m.group(1).strip() if m else il);ad[il]=DUZ.get(a,DUZ.get(il,a))
+for il, a, v in illeri_oku():
+    ad[il]=a
     for x in v['I']:
         if x.get('u') or x.get('S') not in C.POPULER_KATEGORIES if False else (x.get('u') or x.get('S') not in C.POPULER_KATEGORILER):continue
         n0=C._PUA.sub('',x['n']).strip();t=C._PUA.sub('',x.get('t') or '')
@@ -184,6 +181,6 @@ $("liste").innerHTML=h})();
 JS=JS.replace('__CGG__',json.dumps(CGD['g'],ensure_ascii=False))
 j0=S.index('<script>\n');j1=S.index('</script>',j0)+9
 S=S[:j0]+JS+S[j1:]
-T=open('puanlama.html',encoding='utf-8').read();gt=T[T.find('<!-- Google tag'):T.find('<meta charset')]
-open('il.html','w',encoding='utf-8').write(S.replace('__GTAG__',gt).replace('__VERI__','{}'))
+gt=gtag_oku()
+guvenli_yaz('il.html',S.replace('__GTAG__',gt).replace('__VERI__','{}'))
 print('ok',len(D))

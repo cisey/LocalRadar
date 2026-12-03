@@ -1,8 +1,8 @@
 """Mahalle sayfası -> mahalle.html + mahalle/<il>.json  (mahalle.html?il=Gaziantep)
-Gerekenler: ulusal_uret.py, rehberler/ ve mahalle_esle.py'nin ürettiği mahalle_esle.json
+Gerekenler: data/iller/ (veya rehberler/) ve mahalle_esle.json
 Kullanım (repo klasöründe):  python mahalle_uret.py"""
-import re,json,glob,collections,os,sys
-src=open('ulusal_uret.py',encoding='utf-8').read();exec(src[:src.index('rows=[]')])
+import re,json,collections,os,sys
+from ortak import C, gtag_oku, guvenli_json_yaz, guvenli_yaz, illeri_oku, kara, temiz
 ESLE=json.load(open(sys.argv[1] if len(sys.argv)>1 else 'mahalle_esle.json',encoding='utf-8'))
 W=50
 def cid(l):
@@ -11,10 +11,7 @@ def mtemiz(n):return re.sub(r'\s+(mahallesi|mahalle|mah\.?)$','',n.strip(),flags
 kats=['Diğer'];kidx={'Diğer':0}
 os.makedirs('mahalle',exist_ok=True)
 iller=[]
-for f in sorted(glob.glob('rehberler/*-Tum-Ilceler.html')):
-    il=os.path.basename(f).replace('-Tum-Ilceler.html','')
-    h=open(f,encoding='utf-8').read();v=json.JSONDecoder().raw_decode(h[h.find('const V=')+8:])[0]
-    m=re.search(r'<title>([^<·–-]+)',h);a=(m.group(1).strip() if m else il);adi=DUZ.get(a,DUZ.get(il,a))
+for il, adi, v in illeri_oku():
     G=collections.defaultdict(lambda:collections.defaultdict(list))
     for x in v['I']:
         if x.get('u'):continue
@@ -39,7 +36,7 @@ for f in sorted(glob.glob('rehberler/*-Tum-Ilceler.html')):
             L.append([mn,len(P),sec])
         L.sort(key=lambda z:(-z[1],z[0]));out[ic]=L
     if not out:continue
-    json.dump({'k':kats,'i':out},open('mahalle/%s.json'%il,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+    guvenli_json_yaz('mahalle/%s.json'%il,{'k':kats,'i':out})
     iller.append(dict(f=il,il=adi,n=sum(len(L) for L in out.values())))
 iller.sort(key=lambda d:d['il'].replace('İ','I').lower())
 S=open('ulusal_sablon.html',encoding='utf-8').read()
@@ -84,6 +81,6 @@ fetch("mahalle/"+encodeURIComponent(cur.f)+".json").then(function(r){return r.js
 </script>'''.replace('__D__',json.dumps(iller,ensure_ascii=False,separators=(',',':')))
 j0=S.index('<script>\n');j1=S.index('</script>',j0)+9
 S=S[:j0]+JS+S[j1:]
-T=open('puanlama.html',encoding='utf-8').read();gt=T[T.find('<!-- Google tag'):T.find('<meta charset')]
-open('mahalle.html','w',encoding='utf-8').write(S.replace('__GTAG__',gt).replace('__VERI__','{}'))
+gt=gtag_oku()
+guvenli_yaz('mahalle.html',S.replace('__GTAG__',gt).replace('__VERI__','{}'))
 print('ok',len(iller),'il')

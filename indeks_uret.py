@@ -1,6 +1,21 @@
 import json,os,re,sys
+from ortak import DATA_ILCE_LISTESI, guvenli_json_yaz
+
 KLASOR=sys.argv[1] if len(sys.argv)>1 else 'rehberler'
 OUT=sys.argv[2] if len(sys.argv)>2 else 'rehber_indeks.json'
+
+if len(sys.argv) <= 1 and os.path.exists(DATA_ILCE_LISTESI):
+    with open(DATA_ILCE_LISTESI, encoding='utf-8') as _fh:
+        _meta = json.load(_fh).get('rehberler', [])
+    sonuc = [
+        {'f': r['f'], 'ad': r['ad'], 'n': r['n_koord'], 'b': r['b'], 'k': r['k'], 't': r['t'], 'kap': r['kap']}
+        for r in _meta if r.get('n_koord') and r.get('b')
+    ]
+    guvenli_json_yaz(OUT, sonuc)
+    tm = [s for s in sonuc if s['t']]
+    print('dosya', len(sonuc), 'tum', len(tm), 'kapsanmayan tum:', [(s['f'], s['kap']) for s in tm if s['kap'] < 0.98])
+    sys.exit(0)
+
 AR=re.compile(r'[؀-ۿ]')
 def pid(l):
     m=re.search(r'!1s([^!]+)',l or ''); return m.group(1) if m else l

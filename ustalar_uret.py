@@ -1,15 +1,10 @@
-"""Tek İşin Ustaları -> ustalar.html. ulusal_uret.py'nin temizleme kısmını kullanır. Repo kökünden: python3 ustalar_uret.py"""
-import re,json,glob,collections
-src=open('ulusal_uret.py',encoding='utf-8').read();exec(src[:src.index('rows=[]')])
-GR=[('Çorba',r'corba|iskembe|paca'),('Ciğer',r'ciger'),('Tantuni',r'tantuni'),('Kokoreç',r'kokorec'),('Katmer',r'katmer'),('Künefe',r'kunefe'),('Baklava',r'baklava'),('Lahmacun',r'lahmacun'),('Mantı',r'manti'),('Börek',r'borek'),('Köfte',r'kofte|kofteci'),('Pide',r'pide|pideci'),('Kebap',r'kebap|kebab|ocakbasi'),('Döner',r'doner'),('Balık',r'balik(?!ligol)'),('Kahvaltı',r'kahvalti'),('Dondurma',r'dondurma'),('Tavuk',r'tavuk|pilic'),('Kumpir & Waffle',r'kumpir|waffle'),('Simit & Poğaça',r'simit|pogaca')]
-GR=[(k,re.compile('(?<![a-z])(?:'+v+')')) for k,v in GR]
+"""Tek İşin Ustaları -> ustalar.html. Repo kökünden: python3 ustalar_uret.py"""
+import re,json,collections
+from ortak import C, HARIC, USTA_DIGER as DIGER, USTA_GR as GR, gtag_oku, guvenli_yaz, illeri_oku, kara, marka, temiz
 MIN_Y,MIN_P,TOP,ILKOTA,MINGRUP,K=50,4.3,60,10,20,250
-DIGER=re.compile(r'gozleme|ev yemek|anne yemek|makarna|(?<![a-z])tost(?![a-z])|tahin')
 hamg=collections.defaultdict(list);ad={}
-for f in sorted(glob.glob('rehberler/*-Tum-Ilceler.html')):
-    il=__import__('os').path.basename(f).replace('-Tum-Ilceler.html','')
-    h=open(f,encoding='utf-8').read();v=json.JSONDecoder().raw_decode(h[h.find('const V=')+8:])[0]
-    m=re.search(r'<title>([^<·–-]+)',h);a=(m.group(1).strip() if m else il);ad[il]=DUZ.get(a,DUZ.get(il,a))
+for il, a, v in illeri_oku():
+    ad[il]=a
     for x in v['I']:
         if x.get('u') or x.get('S') not in C.POPULER_KATEGORILER or not x.get('l'):continue
         n0=C._PUA.sub('',x['n']).strip();t=C._PUA.sub('',x.get('t') or '')
@@ -75,6 +70,6 @@ chips();doldur();ciz();
 })();
 '''
 S=S[:j0]+js+S[j1:]
-T=open('puanlama.html',encoding='utf-8').read();gt=T[T.find('<!-- Google tag'):T.find('<meta charset')]
-open('ustalar.html','w',encoding='utf-8').write(S.replace('__GTAG__',gt).replace('__VERI__',veri))
+gt=gtag_oku()
+guvenli_yaz('ustalar.html',S.replace('__GTAG__',gt).replace('__VERI__',veri))
 print(len(gruplar),'grup',[(g['ad'],len(g['liste'])) for g in gruplar])

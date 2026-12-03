@@ -1,16 +1,13 @@
 """Türkiye geneli arama -> ara.html + ara_veri.json. Repo kökünden: python3 ara_uret.py"""
-import re,json,glob,os
-src=open('ulusal_uret.py',encoding='utf-8').read();exec(src[:src.index('rows=[]')])
+import re,json,os
+from ortak import C, HARIC, gtag_oku, guvenli_json_yaz, guvenli_yaz, illeri_oku, kara, temiz
 MIN_Y,MIN_P=50,4.0
 ils=[];ilces=[];kats=[];I={},{},{}
 def ix(L,D,v):
     if v not in D:D[v]=len(L);L.append(v)
     return D[v]
 A=[]
-for f in sorted(glob.glob('rehberler/*-Tum-Ilceler.html')):
-    il=os.path.basename(f).replace('-Tum-Ilceler.html','')
-    h=open(f,encoding='utf-8').read();v=json.JSONDecoder().raw_decode(h[h.find('const V=')+8:])[0]
-    m=re.search(r'<title>([^<·–-]+)',h);a=(m.group(1).strip() if m else il);a=DUZ.get(a,DUZ.get(il,a))
+for il, a, v in illeri_oku():
     for x in v['I']:
         if x.get('u') or x.get('S') not in C.POPULER_KATEGORILER or not x.get('l'):continue
         n0=C._PUA.sub('',x['n']).strip();t=C._PUA.sub('',x.get('t') or '')
@@ -22,7 +19,7 @@ for f in sorted(glob.glob('rehberler/*-Tum-Ilceler.html')):
         pid=re.search(r'19s(ChIJ[\w-]+)',x['l'])
         A.append([temiz(n0),round(p*10),y,ix(ils,I[0],a),ix(ilces,I[1],(x.get('c') or 'Merkez').strip()),ix(kats,I[2],x['S']),pid.group(1) if pid else '',round(x['e']*10000),round(x['b']*10000)])
 A.sort(key=lambda r:-r[2])
-json.dump(dict(il=ils,ilce=ilces,kat=kats,y=A),open('ara_veri.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+guvenli_json_yaz('ara_veri.json',dict(il=ils,ilce=ilces,kat=kats,y=A))
 S=open('ulusal_sablon.html',encoding='utf-8').read()
 S=re.sub(r'<div class="sek">.*?</div>\n','',S,flags=re.S)
 S=S.replace("Türkiye'nin En Popüler Yerleri · Local Radar","Türkiye Geneli Arama · Local Radar").replace("🏆 Türkiye'nin En Popüler Yerleri","🔎 Türkiye Geneli Arama")
@@ -77,6 +74,6 @@ function ciz(){var t=R.length;$('say').textContent=t?(t.toLocaleString('tr-TR')+
 })();
 '''
 S=S[:j0]+js+S[j1:]
-T=open('puanlama.html',encoding='utf-8').read();gt=T[T.find('<!-- Google tag'):T.find('<meta charset')]
-open('ara.html','w',encoding='utf-8').write(S.replace('__GTAG__',gt).replace('__VERI__','{}'))
+gt=gtag_oku()
+guvenli_yaz('ara.html',S.replace('__GTAG__',gt).replace('__VERI__','{}'))
 print(len(A),'yer;',round(os.path.getsize('ara_veri.json')/1e6,1),'MB')

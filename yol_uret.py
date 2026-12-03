@@ -5,7 +5,6 @@ Kullanım (repo kökünden):
 Yol verisi yol_cache/ klasörüne kaydedilir; ikinci çalıştırmada internet kullanmaz.
 """
 import collections
-import glob
 import json
 import math
 import os
@@ -14,7 +13,8 @@ import sys
 import time
 import urllib.request
 
-CORE_YOLU = "C:/Users/Kahveci/projeler/local-radar"  # local-radar klasörünün yolu
+from ortak import C, HARIC, gtag_oku, guvenli_json_yaz, guvenli_yaz, illeri_oku, kara, marka, temiz
+
 MAX_SAPMA = 3.0       # anayoldan en fazla kuş uçuşu sapma (km)
 DILIM_KM = 40         # her kaç km'de bir mola seçilsin
 DILIM_ADET = 3        # her dilimde en fazla kaç mekan
@@ -97,22 +97,8 @@ def osrm_rota(ad, noktalar):
 
 
 def yerleri_oku():
-    sys.path.insert(0, CORE_YOLU)
-    import local_radar_core as C
-
-    src = open("ulusal_uret.py", encoding="utf-8").read()
-    g = {}
-    exec(src[: src.index("rows=[]")], g)
-    kara, temiz, marka, DUZ, HARIC = g["kara"], g["temiz"], g["marka"], g["DUZ"], g["HARIC"]
-
     yer = []
-    for f in sorted(glob.glob(os.path.join("rehberler", "*-Tum-Ilceler.html"))):
-        il = os.path.basename(f).replace("-Tum-Ilceler.html", "")
-        h = open(f, encoding="utf-8").read()
-        v = json.JSONDecoder().raw_decode(h[h.find("const V=") + 8 :])[0]
-        m = re.search(r"<title>([^<·–-]+)", h)
-        a = m.group(1).strip() if m else il
-        a = DUZ.get(a, DUZ.get(il, a))
+    for _il, a, v in illeri_oku():
         for x in v["I"]:
             if x.get("u") or x.get("S") not in C.POPULER_KATEGORILER or not x.get("l") or not x.get("e"):
                 continue
@@ -268,10 +254,10 @@ ciz();
 })();
 """
     S = S[:j0] + js + S[j1:]
-    T = open("puanlama.html", encoding="utf-8").read()
-    gt = T[T.find("<!-- Google tag") : T.find("<meta charset")]
-    open(cikti, "w", encoding="utf-8").write(
-        S.replace("__GTAG__", gt).replace("__VERI__", json.dumps(veri, ensure_ascii=False, separators=(",", ":")))
+    gt = gtag_oku()
+    guvenli_yaz(
+        cikti,
+        S.replace("__GTAG__", gt).replace("__VERI__", json.dumps(veri, ensure_ascii=False, separators=(",", ":"))),
     )
 
 

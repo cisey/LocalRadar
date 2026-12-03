@@ -1,12 +1,10 @@
 """İlçesinin Yıldızları -> ilce.html. Repo kökünden: python3 ilce_uret.py"""
-import re,json,glob,collections,statistics
-src=open('ulusal_uret.py',encoding='utf-8').read();exec(src[:src.index('rows=[]')])
+import re,json,collections,statistics
+from ortak import C, HARIC, gtag_oku, guvenli_yaz, illeri_oku, kara, marka, temiz
 MIN_N,MAX_N,MIN_P,MIN_Y,PAY=15,200,4.4,100,0.15
 ilcel=collections.defaultdict(list);ad={}
-for f in sorted(glob.glob('rehberler/*-Tum-Ilceler.html')):
-    il=__import__('os').path.basename(f).replace('-Tum-Ilceler.html','')
-    h=open(f,encoding='utf-8').read();v=json.JSONDecoder().raw_decode(h[h.find('const V=')+8:])[0]
-    m=re.search(r'<title>([^<·–-]+)',h);a=(m.group(1).strip() if m else il);ad[il]=DUZ.get(a,DUZ.get(il,a))
+for il, a, v in illeri_oku():
+    ad[il]=a
     for x in v['I']:
         if x.get('u') or x.get('S') not in C.POPULER_KATEGORILER or not x.get('l'):continue
         n0=C._PUA.sub('',x['n']).strip();t=C._PUA.sub('',x.get('t') or '')
@@ -73,8 +71,8 @@ ciz();
 })();
 '''
 S=S[:j0]+js+S[j1:]
-T=open('puanlama.html',encoding='utf-8').read();gt=T[T.find('<!-- Google tag'):T.find('<meta charset')]
-open('ilce.html','w',encoding='utf-8').write(S.replace('__GTAG__',gt).replace('__VERI__',veri))
+gt=gtag_oku()
+guvenli_yaz('ilce.html',S.replace('__GTAG__',gt).replace('__VERI__',veri))
 print(len(ilcel),'ilçe;',sum(1 for L in ilcel.values() if len(L)>=MIN_N),'>=15;',elenen_buyuk,'büyük elendi;',len(out),'yıldız')
 c=collections.Counter(x['il'] for x in out);print(len(c),c.most_common(5))
 for x in out[:12]:print(x['ad'],'|',x['il'],x['ilce'],x['puan'],x['yorum'],x['etiket'],x['nn'])
