@@ -27,16 +27,39 @@ def blok(url,title,desc,tur='website'):
      '<meta property="og:type" content="%s"><meta property="og:site_name" content="Local Radar"><meta property="og:locale" content="tr_TR">'
      '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">'
      '<meta name="twitter:card" content="summary"><meta name="twitter:title" content="%s"><meta name="twitter:description" content="%s"><!--/seo-->')%(d,url,tur,t,d,url,t,d)
+SRI={
+'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css':'sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H',
+'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js':'sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH',
+'https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css':'sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV',
+'https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css':'sha384-wgw+aLYNQ7dlhK47ZPK7FRACiq7ROZwgFNg0m04avm4CaXS+Z9Y7nMu8yNjBKYC+',
+'https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js':'sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr'}
+import json
+def sri_ekle(h):
+    for u,x in SRI.items():h=h.replace(u+'">',u+'" integrity="'+x+'" crossorigin="anonymous">')
+    return h
+def itemlist(h,url,ad):
+    m=h.find('const V=')
+    if m<0:return ''
+    try:V=json.JSONDecoder().raw_decode(h[m+8:])[0]
+    except Exception:return ''
+    L=[x for x in V.get('I',[]) if not x.get('u')]
+    L.sort(key=lambda x:-x.get('s',0));L=L[:10]
+    if not L:return ''
+    d={"@context":"https://schema.org","@type":"ItemList","name":ad+" · Local Radar","url":url,"itemListElement":[{"@type":"ListItem","position":i+1,"name":x['n']} for i,x in enumerate(L)]}
+    return '<!--ld--><script type="application/ld+json">'+json.dumps(d,ensure_ascii=False).replace('</','<\\/')+'</script><!--/ld-->'
 GA=re.compile(r'(?:<!-- Google tag \(gtag\.js\) -->\s*)?<script async src="https://www\.googletagmanager\.com/gtag/js\?id=G-8E6VV7GT3C"></script>\s*<script>.*?</script>',re.S)
-def uygula(fn,url,desc):
+def uygula(fn,url,desc,ld_ad=None):
     h=open(fn,encoding='utf-8',errors='surrogateescape').read()
+    h=sri_ekle(h)
     h=GA.sub('',h).replace('<script src="/LocalRadar/cerez.js"></script>','')
     m=re.search(r'<title>([^<]*)</title>',h)
     if not m:return False
     title=html.unescape(m.group(1))
     h=re.sub(r'<!--seo-->.*?<!--/seo-->','',h,flags=re.S)
     m=re.search(r'<title>([^<]*)</title>',h)
-    h=h[:m.end()]+blok(url,title,desc)+h[m.end():]
+    h=re.sub(r'<!--ld-->.*?<!--/ld-->','',h,flags=re.S)
+    ld=itemlist(h,url,ld_ad) if ld_ad else ''
+    h=h[:m.end()]+blok(url,title,desc)+ld+h[m.end():]
     open(fn,'w',encoding='utf-8',errors='surrogateescape').write(h);return True
 urls=[]
 for fn in sorted(glob.glob('*.html')):
@@ -52,7 +75,7 @@ for fn in sorted(glob.glob('rehberler/*.html')):
     if fn.endswith('-Tum-Ilceler.html'):desc='%s genelinde en çok beğenilen restoran, kafe ve lokantalar; Google puanı, yorum sayısı ve ilçeye göre sıralı rehber.'%ad
     else:desc='%s ilçesinde en çok beğenilen restoran, kafe ve lokantalar; Google puanı ve yorum sayısına göre sıralı rehber.'%ad
     u=BASE+fn
-    if uygula(fn,u,desc):urls.append(u);n+=1
+    if uygula(fn,u,desc,ad):urls.append(u);n+=1
 p=0
 for fn in sorted(glob.glob('populer/*.html')):
     h=open(fn,encoding='utf-8',errors='ignore').read();m=re.search(r'<title>([^<]*)</title>',h)
