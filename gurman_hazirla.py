@@ -29,12 +29,12 @@ OUT={};eş=0;eşsiz=[]
 for g in G:
     best=None
     for x in yer.get(nz(g['il']),[]) or sum(yer.values(),[]):
-        if abs(x['e']-g['lat'])>0.003 or abs(x['b']-g['lng'])>0.004:continue
+        if abs(x['e']-g['lat'])>0.006 or abs(x['b']-g['lng'])>0.008:continue
         m=hv(g['lat'],g['lng'],x['e'],x['b'])
-        if m>150:continue
         a,b=tk(g['ad']),tk(C._PUA.sub('',x['n']))
         ov=len(a&b)/max(1,min(len(a),len(b))) if a and b else 0
-        if ov>=0.5 or (m<40 and ov>0) :
+        # ad birebir ayniysa 600 m'ye, benzerse 150 m'ye kadar kabul
+        if (ov>=0.999 and a==b and m<=600) or (m<=150 and (ov>=0.5 or (m<40 and ov>0))):
             sc=ov*100-m/5
             if not best or sc>best[0]:best=(sc,x,m)
     r=[g['ad'],g['ilce'],g['url'],round(g['lat'],5),round(g['lng'],5)]
