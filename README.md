@@ -14,7 +14,7 @@ Bu depo, [Local Radar](https://github.com/cisey/local-radar) projesinin **canlı
 - 🗂️ **Akıllı gruplama:** Rehberler illere göre otomatik gruplanır, iller kapalı başlar
 - 🧭 **Doğru ilçe:** Her mekan, koordinatından gerçek il ve ilçesine yerleştirilir; komşu ilçenin mekanı yanlış rehberde görünmez
 - 🍴 **Neler yenir?:** Her il ve ilçe için en çok öne çıkan yemekleri gösteren sayfalar (`populer/`)
-- 📚 **Tüm İlçeler rehberi:** 75 ilin ilçeleri tek bir rehberde birleşir, aynı mekan bir kez görünür
+- 📚 **Tüm İlçeler rehberi:** 81 ilin ilçeleri tek bir rehberde birleşir, aynı mekan bir kez görünür
 - ⭐ **En iyi 10 / 20:** Her rehberin en üstünde o bölgenin en iyi yerleri: ilçe rehberlerinde 10, il rehberlerinde 20 (aşağıda nasıl seçildiği yazıyor)
 - 👀 **Tümü görünümü:** Her kategoriden en iyi 7 yer, altında "tamamını gör" düğmesi. Büyük şehirlerde sayfa hızlı açılır, uzun listeler "Daha fazla göster" ile yüklenir
 - 🔗 **Paylaşılabilir görünüm:** Arama ve filtre seçimini tek linkle arkadaşına gönderme

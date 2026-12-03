@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cisey.github.io/LocalRadar/sitemap.xml

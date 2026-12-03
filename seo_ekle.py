@@ -1,0 +1,66 @@
+"""SEO etiketleri + sitemap.xml + robots.txt uretir. Tekrar calistirilabilir (isaretli blogu gunceller).
+Kullanim: LocalRadar klasorunde  python seo_ekle.py   (rehberleri yeniden urettikten sonra da calistir)"""
+import re,glob,os,html
+BASE='https://cisey.github.io/LocalRadar/'
+OZEL={'index.html':'Türkiye\'nin yeme-içme rehberi: 81 il, 600+ ilçede Google puanı ve yorum sayısına göre en iyi restoran, kafe ve lokantalar.',
+'kesfet.html':'Local Radar\'ın tüm keşif sayfaları: gizli cevherler, imza lezzetler, yürünebilir kümeler, yol üstü molalar ve daha fazlası.',
+'ara.html':'Türkiye genelinde mekan, yemek ve ilçe ara; puana ve yoruma göre sırala.',
+'yakinimda.html':'Bulunduğun yere en yakın yüksek puanlı restoran, kafe ve lokantalar.',
+'yol.html':'Yolculukta güzergah üstündeki en iyi lezzet duraklarını bul.',
+'dna.html':'Her ilin lezzet DNA\'sı: hangi yemek türleri öne çıkıyor?',
+'kumeler.html':'Yürüyerek gezilebilecek yoğun lezzet kümeleri.',
+'ustalar.html':'Tek bir işi yıllardır en iyi yapan ustalar ve mekanlar.',
+'gizli.html':'Az bilinen ama yüksek puanlı gizli cevher mekanlar.',
+'imza.html':'İllerin imza lezzetleri ve bunları yiyebileceğin yerler.',
+'enler.html':'Türkiye\'nin en yüksek puanlı, en çok yorumlanan ve en popüler yerleri.',
+'ulusal.html':'Türkiye genelinde en popüler restoran ve kafeler.',
+'harita.html':'Türkiye haritasında il il yeme-içme rehberi.',
+'bolge.html':'Bölge bölge yeme-içme haritası.',
+'puanlama.html':'Local Radar mekanları nasıl puanlıyor ve sıralıyor? Güvenilir Skor, veri kaynakları ve filtreler.',
+'il.html':'İl sayfası: ilin en iyi mekanları, ilçeler, mahalleler, tescilli lezzetler ve gurman tavsiyeleri.',
+'ilce.html':'İlçenin en yüksek puanlı yıldız mekanları.'}
+SKIP={'mahalle.html','ulusal_sablon.html','404.html'}
+def blok(url,title,desc,tur='website'):
+    d=html.escape(desc,quote=True);t=html.escape(title,quote=True)
+    return ('<!--seo--><meta name="description" content="%s"><link rel="canonical" href="%s">'
+     '<meta property="og:type" content="%s"><meta property="og:site_name" content="Local Radar"><meta property="og:locale" content="tr_TR">'
+     '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">'
+     '<meta name="twitter:card" content="summary"><meta name="twitter:title" content="%s"><meta name="twitter:description" content="%s"><!--/seo-->')%(d,url,tur,t,d,url,t,d)
+def uygula(fn,url,desc):
+    h=open(fn,encoding='utf-8',errors='surrogateescape').read()
+    m=re.search(r'<title>([^<]*)</title>',h)
+    if not m:return False
+    title=html.unescape(m.group(1))
+    h=re.sub(r'<!--seo-->.*?<!--/seo-->','',h,flags=re.S)
+    m=re.search(r'<title>([^<]*)</title>',h)
+    h=h[:m.end()]+blok(url,title,desc)+h[m.end():]
+    open(fn,'w',encoding='utf-8',errors='surrogateescape').write(h);return True
+urls=[]
+for fn in sorted(glob.glob('*.html')):
+    if fn in SKIP:continue
+    if fn=='il.html':
+        uygula(fn,BASE+'il.html',OZEL[fn]);urls.append(BASE+fn);continue
+    u=BASE if fn=='index.html' else BASE+fn
+    if uygula(fn,u,OZEL.get(fn,'Local Radar · yeme-içme keşif rehberi.')):urls.append(u)
+n=0
+for fn in sorted(glob.glob('rehberler/*.html')):
+    ad=re.search(r'<title>([^<·–-]+)',open(fn,encoding='utf-8',errors='ignore').read())
+    ad=(ad.group(1).strip() if ad else os.path.basename(fn)[:-5])
+    if fn.endswith('-Tum-Ilceler.html'):desc='%s genelinde en çok beğenilen restoran, kafe ve lokantalar; Google puanı, yorum sayısı ve ilçeye göre sıralı rehber.'%ad
+    else:desc='%s ilçesinde en çok beğenilen restoran, kafe ve lokantalar; Google puanı ve yorum sayısına göre sıralı rehber.'%ad
+    u=BASE+fn
+    if uygula(fn,u,desc):urls.append(u);n+=1
+p=0
+for fn in sorted(glob.glob('populer/*.html')):
+    h=open(fn,encoding='utf-8',errors='ignore').read();m=re.search(r'<title>([^<]*)</title>',h)
+    ad=html.unescape(m.group(1)).split('·')[0].strip() if m else os.path.basename(fn)[:-5]
+    if uygula(fn,BASE+fn,'%s için en popüler yerler ve yenilecek lezzetler: Google puanı ve yorum sayısına göre sıralı Local Radar listesi.'%ad):urls.append(BASE+fn);p+=1
+# il sayfalari
+ils=re.search(r'const IL_SAYFA = \[(.*?)\]',open('index.html',encoding='utf-8').read(),re.S)
+if ils:
+    from urllib.parse import quote
+    for il in re.findall(r'"([^"]+)"',ils.group(1)):urls.append(BASE+'il.html?il='+quote(il))
+sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>%s</loc></url>\n'%html.escape(u) for u in dict.fromkeys(urls))+'</urlset>\n'
+open('sitemap.xml','w',encoding='utf-8').write(sm)
+open('robots.txt','w').write('User-agent: *\nAllow: /\nSitemap: '+BASE+'sitemap.xml\n')
+print('sitemap',len(set(urls)),'rehber',n,'populer',p)
