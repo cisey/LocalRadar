@@ -4,7 +4,6 @@ on:
     branches: [ main, master ]
     paths:
       - 'rehberler/**'
-      - 'populer/**'
   workflow_dispatch:
 permissions:
   contents: write
@@ -32,15 +31,12 @@ jobs:
                   ozet[f] = len(re.findall(r'"l": ?"http', fh.read()))
           with open('ozet.json', 'w', encoding='utf-8') as fh:
               json.dump(ozet, fh, ensure_ascii=False)
-          pl = sorted([os.path.basename(f) for f in glob.glob('populer/*.html')], key=str.lower)
-          with open('populer.json', 'w', encoding='utf-8') as fh:
-              json.dump(pl, fh, ensure_ascii=False)
           PY
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git pull --rebase -q || true
-          git add rehberler.json ozet.json populer.json
+          git add rehberler.json ozet.json
           git diff --staged --quiet || git commit -m "rehberler.json otomatik güncellendi"
           git push
