@@ -131,6 +131,212 @@ def indeks_jsonlardan_uret(il_klasoru=DATA_IL_KLASOR, indeks_guncelle=False):
     return len(json_dosyalar), len(ilce_listesi), ozet_sirali
 
 
+def il_json_guncelle(
+    il_slug,
+    il_adi=None,
+    tum_guncelleme=None,
+    ilce_guncellemeleri=None,
+    il_klasoru=DATA_IL_KLASOR,
+    indeks_guncelle=True,
+):
+    """Tek bir ilin `data/iller/<il_slug>.json` dosyasını artımlı olarak günceller (Şema v2).
+
+    `tum_guncelleme`: `{"dosya": "...-Tum-Ilceler.html", "ad": "...", "baslik": "...", "tarih": "...", "V": {"O": ..., "I": [...]}}`
+    `ilce_guncellemeleri`: `[{"dosya": "Sahinbey.html", "ilce": "Şahinbey", "ad": "...", "baslik": "...", "tarih": "...", "V": {...}}, ...]`
+    """
+    import json
+    os.makedirs(il_klasoru, exist_ok=True)
+    il_adi = il_adi_duzelt(il_adi or il_slug, il_slug)
+    j_yol = os.path.join(il_klasoru, f"{il_slug}.json")
+
+    if os.path.isfile(j_yol):
+        with open(j_yol, encoding="utf-8") as fh:
+            mevcut = json.load(fh)
+    else:
+        mevcut = {
+            "schema_version": SCHEMA_VERSION,
+            "il": il_adi,
+            "slug": il_slug,
+            "guncelleme": time.strftime("%d.%m.%Y"),
+            "O": {"Yemek": []},
+            "I": [],
+            "ek": [],
+            "rehberler": {},
+        }
+
+    eski_havuz = {}
+    for x in mevcut.get("ek", []):
+        eski_havuz[mekan_id(x)] = x
+    for x in mevcut.get("I", []):
+        eski_havuz[mekan_id(x)] = x
+
+    rehberler_sozluk = dict(mevcut.get("rehberler") or {})
+
+    if tum_guncelleme is not None:
+        v_tum = tum_guncelleme["V"]
+        tum_liste = []
+        tum_harita = {}
+        for ham in v_tum.get("I", []):
+            pid = mekan_id(ham)
+            yeni = {"id": pid}
+            yeni.update({k: v for k, v in ham.items() if k != "id"})
+            if pid in eski_havuz:
+                _kayit_birlestir(yeni, eski_havuz[pid])
+            tum_liste.append(yeni)
+            tum_harita[pid] = yeni
+        tum_baz_o = v_tum.get("O") or mevcut.get("O") or {"Yemek": []}
+        tum_tarih = tum_guncelleme.get("tarih") or time.strftime("%d.%m.%Y")
+        tum_dosya = tum_guncelleme.get("dosya") or f"{il_slug}-Tum-Ilceler.html"
+        tum_ad = tum_guncelleme.get("ad") or il_adi
+        tum_baslik = tum_guncelleme.get("baslik") or f"{il_adi} · Tüm İlçeler"
+    else:
+        tum_liste = []
+        tum_harita = {}
+        for ham in mevcut.get("I", []):
+            pid = mekan_id(ham)
+            yeni = {"id": pid}
+            yeni.update({k: v for k, v in ham.items() if k != "id"})
+            tum_liste.append(yeni)
+            tum_harita[pid] = yeni
+        tum_dosya = f"{il_slug}-Tum-Ilceler.html"
+        eski_tum_meta = rehberler_sozluk.get(tum_dosya) or {}
+        tum_baz_o = eski_tum_meta.get("O") or mevcut.get("O") or {"Yemek": []}
+        tum_tarih = eski_tum_meta.get("guncelleme") or mevcut.get("guncelleme") or time.strftime("%d.%m.%Y")
+        tum_ad = eski_tum_meta.get("ad") or il_adi
+        tum_baslik = eski_tum_meta.get("baslik") or f"{il_adi} · Tüm İlçeler"
+
+    ek_liste = []
+    ek_harita = {}
+    for ham in mevcut.get("ek", []):
+        pid = mekan_id(ham)
+        if pid not in tum_harita:
+            yeni = {"id": pid}
+            yeni.update({k: v for k, v in ham.items() if k != "id"})
+            ek_liste.append(yeni)
+            ek_harita[pid] = yeni
+
+    for ik in (ilce_guncellemeleri or []):
+        v_ilce = ik["V"]
+        ilce_adi = ik.get("ilce")
+        ids = []
+        for ham in v_ilce.get("I", []):
+            pid = mekan_id(ham)
+            ids.append(pid)
+            temiz_ham = {k: v for k, v in ham.items() if k != "id"}
+            if pid in tum_harita:
+                _kayit_birlestir(tum_harita[pid], temiz_ham, varsayilan_ilce=ilce_adi)
+            elif pid in ek_harita:
+                _kayit_birlestir(ek_harita[pid], temiz_ham, varsayilan_ilce=ilce_adi)
+            else:
+                yeni = {"id": pid}
+                yeni.update(temiz_ham)
+                if not yeni.get("c") and ilce_adi:
+                    yeni["c"] = ilce_adi
+                ek_liste.append(yeni)
+                ek_harita[pid] = yeni
+
+        havuz_gecici = {**ek_harita, **tum_harita}
+        cozulen = [havuz_gecici[i] for i in ids if i in havuz_gecici]
+        n_koord, merkez, bbox = _konum_ozeti(cozulen)
+        dosya_adi = ik["dosya"]
+        rehberler_sozluk[dosya_adi] = {
+            "dosya": dosya_adi,
+            "slug": os.path.splitext(dosya_adi)[0],
+            "tur": "ilce",
+            "il": il_adi,
+            "ilce": ilce_adi,
+            "ad": ik.get("ad") or ilce_adi or os.path.splitext(dosya_adi)[0],
+            "baslik": ik.get("baslik") or f"{ilce_adi or os.path.splitext(dosya_adi)[0]} · Local Radar",
+            "guncelleme": ik.get("tarih") or time.strftime("%d.%m.%Y"),
+            "merkez": merkez,
+            "bbox": bbox,
+            "mekan_sayisi": len(cozulen),
+            "linkli_sayisi": _linkli_say(cozulen),
+            "koord_sayisi": n_koord,
+            "boyut_kb": ik.get("boyut_kb") or max(42, round(42 + len(cozulen) * 0.35)),
+            "kap": 1.0,
+            "O": _o_kapsa(v_ilce.get("O") or {"Yemek": []}, cozulen),
+            "ids": ids,
+        }
+
+    # Hiçbir ilçe rehberinin referans vermediği yetim ek kayıtları temizle
+    kullanilan_ilce_idleri = set()
+    for r in rehberler_sozluk.values():
+        if r.get("tur") == "ilce":
+            kullanilan_ilce_idleri.update(r.get("ids") or [])
+    ek_liste = [x for x in ek_liste if x["id"] not in tum_harita and x["id"] in kullanilan_ilce_idleri]
+    ek_harita = {x["id"]: x for x in ek_liste}
+    havuz = {**ek_harita, **tum_harita}
+
+    # İlin tüm mevcut ilçe rehberlerinin sayaç/merkez/O özetlerini güncel havuzdan tazele
+    bireysel_koord_idler = set()
+    for d_adi, r in list(rehberler_sozluk.items()):
+        if r.get("tur") != "ilce":
+            continue
+        cozulen = [havuz[i] for i in (r.get("ids") or []) if i in havuz]
+        for x in cozulen:
+            if x.get("e") is not None and x.get("b") is not None and not x.get("u"):
+                bireysel_koord_idler.add(x["id"])
+        n_koord, merkez, bbox = _konum_ozeti(cozulen)
+        r["mekan_sayisi"] = len(cozulen)
+        r["linkli_sayisi"] = _linkli_say(cozulen)
+        r["koord_sayisi"] = n_koord
+        r["merkez"] = merkez
+        r["bbox"] = bbox
+        r["O"] = _o_kapsa(r.get("O") or {"Yemek": []}, cozulen)
+
+    tum_o = _o_kapsa(tum_baz_o, tum_liste)
+    n_koord_il, il_merkez, il_bbox = _konum_ozeti(tum_liste or ek_liste)
+    if tum_liste or tum_dosya in rehberler_sozluk or tum_guncelleme is not None:
+        koordlu_tum = [
+            x for x in tum_liste
+            if isinstance(x.get("e"), (int, float))
+            and isinstance(x.get("b"), (int, float))
+            and not x.get("u")
+        ]
+        kap = (
+            round(sum(x["id"] in bireysel_koord_idler for x in koordlu_tum) / len(koordlu_tum), 3)
+            if koordlu_tum else 1.0
+        )
+        eski_kb = (rehberler_sozluk.get(tum_dosya) or {}).get("boyut_kb")
+        rehberler_sozluk[tum_dosya] = {
+            "dosya": tum_dosya,
+            "slug": os.path.splitext(tum_dosya)[0],
+            "tur": "tum",
+            "il": il_adi,
+            "ilce": None,
+            "ad": tum_ad,
+            "baslik": tum_baslik,
+            "guncelleme": tum_tarih,
+            "merkez": il_merkez,
+            "bbox": il_bbox,
+            "mekan_sayisi": len(tum_liste),
+            "linkli_sayisi": _linkli_say(tum_liste),
+            "koord_sayisi": n_koord_il,
+            "boyut_kb": eski_kb or max(42, round(42 + len(tum_liste) * 0.35)),
+            "kap": kap,
+            "O": tum_o,
+        }
+
+    sirali_rehberler = {k: rehberler_sozluk[k] for k in sorted(rehberler_sozluk, key=str.lower)}
+    yeni_il_veri = {
+        "schema_version": SCHEMA_VERSION,
+        "il": il_adi,
+        "slug": il_slug,
+        "guncelleme": tum_tarih,
+        "merkez": il_merkez,
+        "bbox": il_bbox,
+        "O": tum_o,
+        "I": tum_liste,
+        "ek": ek_liste,
+        "rehberler": sirali_rehberler,
+    }
+    guvenli_json_yaz(j_yol, yeni_il_veri)
+    if indeks_guncelle:
+        indeks_jsonlardan_uret(il_klasoru=il_klasoru, indeks_guncelle=True)
+    return j_yol
+
+
 def cikar(rehber_klasoru=REHBER_KLASOR, il_klasoru=DATA_IL_KLASOR, indeks_guncelle=False):
     os.makedirs(il_klasoru, exist_ok=True)
     dosyalar = sorted(

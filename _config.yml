@@ -18,6 +18,7 @@ exclude:
   - mahalle_uret.py
   - ortak.py
   - pc_yama_alkol.py
+  - rehber_uret.py
   - seo_ekle.py
   - ulusal_uret.py
   - ustalar_uret.py
@@ -25,6 +26,8 @@ exclude:
   - yol_uret.py
   - data
   - data/
+  - templates
+  - templates/
   - ulusal_sablon.html
   - ulusal_elenenler.txt
   - mahalle_esle.json
