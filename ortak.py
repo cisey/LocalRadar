@@ -113,6 +113,151 @@ _ILLER_PLAKA = [
 ]
 PLAKA = {C.fold(n): "{:02d}".format(i + 1) for i, n in enumerate(_ILLER_PLAKA)}
 
+IL_ILCE = {
+    "Adana": ["Aladağ", "Ceyhan", "Çukurova", "Feke", "İmamoğlu", "Karaisalı", "Karataş", "Kozan", "Pozantı", "Saimbeyli", "Sarıçam", "Seyhan", "Tufanbeyli", "Yumurtalık", "Yüreğir"],
+    "Adıyaman": ["Besni", "Çelikhan", "Gerger", "Gölbaşı", "Kahta", "Merkez", "Samsat", "Sincik", "Tut"],
+    "Afyonkarahisar": ["Başmakçı", "Bayat", "Bolvadin", "Çay", "Çobanlar", "Dazkırı", "Dinar", "Emirdağ", "Evciler", "Hocalar", "İhsaniye", "İscehisar", "Kızılören", "Merkez", "Sandıklı", "Sinanpaşa", "Sultandağı", "Şuhut"],
+    "Ağrı": ["Diyadin", "Doğubayazıt", "Eleşkirt", "Hamur", "Merkez", "Patnos", "Taşlıçay", "Tutak"],
+    "Aksaray": ["Ağaçören", "Eskil", "Gülağaç", "Güzelyurt", "Merkez", "Ortaköy", "Sarıyahşi", "Sultanhanı"],
+    "Amasya": ["Göynücek", "Gümüşhacıköy", "Hamamözü", "Merkez", "Merzifon", "Suluova", "Taşova"],
+    "Ankara": ["Akyurt", "Altındağ", "Ayaş", "Bala", "Beypazarı", "Çamlıdere", "Çankaya", "Çubuk", "Elmadağ", "Etimesgut", "Evren", "Gölbaşı", "Güdül", "Haymana", "Kahramankazan", "Kalecik", "Keçiören", "Kızılcahamam", "Mamak", "Nallıhan", "Polatlı", "Pursaklar", "Sincan", "Şereflikoçhisar", "Yenimahalle"],
+    "Antalya": ["Akseki", "Aksu", "Alanya", "Demre", "Döşemealtı", "Elmalı", "Finike", "Gazipaşa", "Gündoğmuş", "İbradı", "Kaş", "Kemer", "Kepez", "Konyaaltı", "Korkuteli", "Kumluca", "Manavgat", "Muratpaşa", "Serik"],
+    "Ardahan": ["Çıldır", "Damal", "Göle", "Hanak", "Merkez", "Posof"],
+    "Artvin": ["Ardanuç", "Arhavi", "Borçka", "Hopa", "Kemalpaşa", "Merkez", "Murgul", "Şavşat", "Yusufeli"],
+    "Aydın": ["Bozdoğan", "Buharkent", "Çine", "Didim", "Efeler", "Germencik", "İncirliova", "Karacasu", "Karpuzlu", "Koçarlı", "Köşk", "Kuşadası", "Kuyucak", "Nazilli", "Söke", "Sultanhisar", "Yenipazar"],
+    "Balıkesir": ["Altıeylül", "Ayvalık", "Balya", "Bandırma", "Bigadiç", "Burhaniye", "Dursunbey", "Edremit", "Erdek", "Gömeç", "Gönen", "Havran", "İvrindi", "Karesi", "Kepsut", "Manyas", "Marmara", "Savaştepe", "Sındırgı", "Susurluk"],
+    "Bartın": ["Amasra", "Kurucaşile", "Merkez", "Ulus"],
+    "Batman": ["Beşiri", "Gercüş", "Hasankeyf", "Kozluk", "Merkez", "Sason"],
+    "Bayburt": ["Aydıntepe", "Demirözü", "Merkez"],
+    "Bilecik": ["Bozüyük", "Gölpazarı", "İnhisar", "Merkez", "Osmaneli", "Pazaryeri", "Söğüt", "Yenipazar"],
+    "Bingöl": ["Adaklı", "Genç", "Karlıova", "Kiğı", "Merkez", "Solhan", "Yayladere", "Yedisu"],
+    "Bitlis": ["Adilcevaz", "Ahlat", "Güroymak", "Hizan", "Merkez", "Mutki", "Tatvan"],
+    "Bolu": ["Dörtdivan", "Gerede", "Göynük", "Kıbrıscık", "Mengen", "Merkez", "Mudurnu", "Seben", "Yeniçağa"],
+    "Burdur": ["Ağlasun", "Altınyayla", "Bucak", "Çavdır", "Çeltikçi", "Gölhisar", "Karamanlı", "Kemer", "Merkez", "Tefenni", "Yeşilova"],
+    "Bursa": ["Büyükorhan", "Gemlik", "Gürsu", "Harmancık", "İnegöl", "İznik", "Karacabey", "Keles", "Kestel", "Mudanya", "Mustafakemalpaşa", "Nilüfer", "Orhaneli", "Orhangazi", "Osmangazi", "Yenişehir", "Yıldırım"],
+    "Çanakkale": ["Ayvacık", "Bayramiç", "Biga", "Bozcaada", "Çan", "Eceabat", "Ezine", "Gelibolu", "Gökçeada", "Lapseki", "Merkez", "Yenice"],
+    "Çankırı": ["Atkaracalar", "Bayramören", "Çerkeş", "Eldivan", "Ilgaz", "Kızılırmak", "Korgun", "Kurşunlu", "Merkez", "Orta", "Şabanözü", "Yapraklı"],
+    "Çorum": ["Alaca", "Bayat", "Boğazkale", "Dodurga", "İskilip", "Kargı", "Laçin", "Mecitözü", "Merkez", "Oğuzlar", "Ortaköy", "Osmancık", "Sungurlu", "Uğurludağ"],
+    "Denizli": ["Acıpayam", "Babadağ", "Baklan", "Bekilli", "Beyağaç", "Bozkurt", "Buldan", "Çal", "Çameli", "Çardak", "Çivril", "Güney", "Honaz", "Kale", "Merkezefendi", "Pamukkale", "Sarayköy", "Serinhisar", "Tavas"],
+    "Diyarbakır": ["Bağlar", "Bismil", "Çermik", "Çınar", "Çüngüş", "Dicle", "Eğil", "Ergani", "Hani", "Hazro", "Kayapınar", "Kocaköy", "Kulp", "Lice", "Silvan", "Sur", "Yenişehir"],
+    "Düzce": ["Akçakoca", "Cumayeri", "Çilimli", "Gölyaka", "Gümüşova", "Kaynaşlı", "Merkez", "Yığılca"],
+    "Edirne": ["Enez", "Havsa", "İpsala", "Keşan", "Lalapaşa", "Meriç", "Merkez", "Süloğlu", "Uzunköprü"],
+    "Elazığ": ["Ağın", "Alacakaya", "Arıcak", "Baskil", "Harput", "Karakoçan", "Keban", "Kovancılar", "Maden", "Merkez", "Palu", "Sivrice"],
+    "Erzincan": ["Çayırlı", "İliç", "Kemah", "Kemaliye", "Merkez", "Otlukbeli", "Refahiye", "Tercan", "Üzümlü"],
+    "Erzurum": ["Aşkale", "Aziziye", "Çat", "Hınıs", "Horasan", "İspir", "Karaçoban", "Karayazı", "Köprüköy", "Narman", "Oltu", "Olur", "Palandöken", "Pasinler", "Pazaryolu", "Şenkaya", "Tekman", "Tortum", "Uzundere", "Yakutiye"],
+    "Eskişehir": ["Alpu", "Beylikova", "Çifteler", "Günyüzü", "Han", "İnönü", "Mahmudiye", "Mihalgazi", "Mihalıççık", "Odunpazarı", "Sarıcakaya", "Seyitgazi", "Sivrihisar", "Tepebaşı"],
+    "Gaziantep": ["Araban", "İslahiye", "Karkamış", "Nizip", "Nurdağı", "Oğuzeli", "Şahinbey", "Şehitkamil", "Yavuzeli"],
+    "Giresun": ["Alucra", "Bulancak", "Çamoluk", "Çanakçı", "Dereli", "Doğankent", "Espiye", "Eynesil", "Görele", "Güce", "Keşap", "Merkez", "Piraziz", "Şebinkarahisar", "Tirebolu", "Yağlıdere"],
+    "Gümüşhane": ["Kelkit", "Köse", "Kürtün", "Merkez", "Şiran", "Torul"],
+    "Hakkâri": ["Çukurca", "Derecik", "Merkez", "Şemdinli", "Yüksekova"],
+    "Hatay": ["Altınözü", "Antakya", "Arsuz", "Belen", "Defne", "Dörtyol", "Erzin", "Hassa", "İskenderun", "Kırıkhan", "Kumlu", "Payas", "Reyhanlı", "Samandağ", "Yayladağı"],
+    "Iğdır": ["Aralık", "Karakoyunlu", "Merkez", "Tuzluca"],
+    "Isparta": ["Aksu", "Atabey", "Eğirdir", "Gelendost", "Gönen", "Keçiborlu", "Merkez", "Senirkent", "Sütçüler", "Şarkikaraağaç", "Uluborlu", "Yalvaç", "Yenişarbademli"],
+    "İstanbul": ["Adalar", "Arnavutköy", "Ataşehir", "Avcılar", "Bağcılar", "Bahçelievler", "Bakırköy", "Başakşehir", "Bayrampaşa", "Beşiktaş", "Beykoz", "Beylikdüzü", "Beyoğlu", "Büyükçekmece", "Çatalca", "Çekmeköy", "Esenler", "Esenyurt", "Eyüpsultan", "Fatih", "Gaziosmanpaşa", "Güngören", "Kadıköy", "Kağıthane", "Kartal", "Küçükçekmece", "Maltepe", "Pendik", "Sancaktepe", "Sarıyer", "Silivri", "Sultanbeyli", "Sultangazi", "Şile", "Şişli", "Tuzla", "Ümraniye", "Üsküdar", "Zeytinburnu"],
+    "İzmir": ["Aliağa", "Balçova", "Bayındır", "Bayraklı", "Bergama", "Beydağ", "Bornova", "Buca", "Çeşme", "Çiğli", "Dikili", "Foça", "Gaziemir", "Güzelbahçe", "Karabağlar", "Karaburun", "Karşıyaka", "Kemalpaşa", "Kınık", "Kiraz", "Konak", "Menderes", "Menemen", "Narlıdere", "Ödemiş", "Seferihisar", "Selçuk", "Tire", "Torbalı", "Urla"],
+    "Kahramanmaraş": ["Afşin", "Andırın", "Çağlayancerit", "Dulkadiroğlu", "Ekinözü", "Elbistan", "Göksun", "Nurhak", "Onikişubat", "Pazarcık", "Türkoğlu"],
+    "Karabük": ["Eflani", "Eskipazar", "Merkez", "Ovacık", "Safranbolu", "Yenice"],
+    "Karaman": ["Ayrancı", "Başyayla", "Ermenek", "Kazımkarabekir", "Merkez", "Sarıveliler"],
+    "Kars": ["Akyaka", "Arpaçay", "Digor", "Kağızman", "Merkez", "Sarıkamış", "Selim", "Susuz"],
+    "Kastamonu": ["Abana", "Ağlı", "Araç", "Azdavay", "Bozkurt", "Cide", "Çatalzeytin", "Daday", "Devrekani", "Doğanyurt", "Hanönü", "İhsangazi", "İnebolu", "Küre", "Merkez", "Pınarbaşı", "Seydiler", "Şenpazar", "Taşköprü", "Tosya"],
+    "Kayseri": ["Akkışla", "Bünyan", "Develi", "Felahiye", "Hacılar", "İncesu", "Kocasinan", "Melikgazi", "Özvatan", "Pınarbaşı", "Sarıoğlan", "Sarız", "Talas", "Tomarza", "Yahyalı", "Yeşilhisar"],
+    "Kilis": ["Elbeyli", "Merkez", "Musabeyli", "Polateli"],
+    "Kırıkkale": ["Bahşılı", "Balışeyh", "Çelebi", "Delice", "Karakeçili", "Keskin", "Merkez", "Sulakyurt", "Yahşihan"],
+    "Kırklareli": ["Babaeski", "Demirköy", "Kofçaz", "Lüleburgaz", "Merkez", "Pehlivanköy", "Pınarhisar", "Vize"],
+    "Kırşehir": ["Akçakent", "Akpınar", "Boztepe", "Çiçekdağı", "Kaman", "Merkez", "Mucur"],
+    "Kocaeli": ["Başiskele", "Çayırova", "Darıca", "Derince", "Dilovası", "Gebze", "Gölcük", "İzmit", "Kandıra", "Karamürsel", "Kartepe", "Körfez"],
+    "Konya": ["Ahırlı", "Akören", "Akşehir", "Altınekin", "Beyşehir", "Bozkır", "Cihanbeyli", "Çeltik", "Çumra", "Derbent", "Derebucak", "Doğanhisar", "Emirgazi", "Ereğli", "Güneysınır", "Hadim", "Halkapınar", "Hüyük", "Ilgın", "Kadınhanı", "Karapınar", "Karatay", "Kulu", "Meram", "Sarayönü", "Selçuklu", "Seydişehir", "Taşkent", "Tuzlukçu", "Yalıhüyük", "Yunak"],
+    "Kütahya": ["Altıntaş", "Aslanapa", "Çavdarhisar", "Domaniç", "Dumlupınar", "Emet", "Gediz", "Hisarcık", "Merkez", "Pazarlar", "Simav", "Şaphane", "Tavşanlı"],
+    "Malatya": ["Akçadağ", "Arapgir", "Arguvan", "Battalgazi", "Darende", "Doğanşehir", "Doğanyol", "Hekimhan", "Kale", "Kuluncak", "Pütürge", "Yazıhan", "Yeşilyurt"],
+    "Manisa": ["Ahmetli", "Akhisar", "Alaşehir", "Demirci", "Gölmarmara", "Gördes", "Kırkağaç", "Köprübaşı", "Kula", "Salihli", "Sarıgöl", "Saruhanlı", "Selendi", "Soma", "Şehzadeler", "Turgutlu", "Yunusemre"],
+    "Mardin": ["Artuklu", "Dargeçit", "Derik", "Kızıltepe", "Mazıdağı", "Midyat", "Nusaybin", "Ömerli", "Savur", "Yeşilli"],
+    "Mersin": ["Akdeniz", "Anamur", "Aydıncık", "Bozyazı", "Çamlıyayla", "Erdemli", "Gülnar", "Mezitli", "Mut", "Silifke", "Tarsus", "Toroslar", "Yenişehir"],
+    "Muğla": ["Bodrum", "Dalaman", "Datça", "Fethiye", "Kavaklıdere", "Köyceğiz", "Marmaris", "Menteşe", "Milas", "Ortaca", "Seydikemer", "Ula", "Yatağan"],
+    "Muş": ["Bulanık", "Hasköy", "Korkut", "Malazgirt", "Merkez", "Varto"],
+    "Nevşehir": ["Acıgöl", "Avanos", "Derinkuyu", "Gülşehir", "Hacıbektaş", "Kozaklı", "Merkez", "Ürgüp"],
+    "Niğde": ["Altunhisar", "Bor", "Çamardı", "Çiftlik", "Merkez", "Ulukışla"],
+    "Ordu": ["Akkuş", "Altınordu", "Aybastı", "Çamaş", "Çatalpınar", "Çaybaşı", "Fatsa", "Gölköy", "Gülyalı", "Gürgentepe", "İkizce", "Kabadüz", "Kabataş", "Korgan", "Kumru", "Mesudiye", "Perşembe", "Ulubey", "Ünye"],
+    "Osmaniye": ["Bahçe", "Düziçi", "Hasanbeyli", "Kadirli", "Merkez", "Sumbas", "Toprakkale"],
+    "Rize": ["Ardeşen", "Çamlıhemşin", "Çayeli", "Derepazarı", "Fındıklı", "Güneysu", "Hemşin", "İkizdere", "İyidere", "Kalkandere", "Merkez", "Pazar"],
+    "Sakarya": ["Adapazarı", "Akyazı", "Arifiye", "Erenler", "Ferizli", "Geyve", "Hendek", "Karapürçek", "Karasu", "Kaynarca", "Kocaali", "Pamukova", "Sapanca", "Serdivan", "Söğütlü", "Taraklı"],
+    "Samsun": ["19 Mayıs", "Alaçam", "Asarcık", "Atakum", "Ayvacık", "Bafra", "Canik", "Çarşamba", "Havza", "İlkadım", "Kavak", "Ladik", "Salıpazarı", "Tekkeköy", "Terme", "Vezirköprü", "Yakakent"],
+    "Siirt": ["Baykan", "Eruh", "Kurtalan", "Merkez", "Pervari", "Şirvan", "Tillo"],
+    "Sinop": ["Ayancık", "Boyabat", "Dikmen", "Durağan", "Erfelek", "Gerze", "Merkez", "Saraydüzü", "Türkeli"],
+    "Sivas": ["Akıncılar", "Altınyayla", "Divriği", "Doğanşar", "Gemerek", "Gölova", "Gürün", "Hafik", "İmranlı", "Kangal", "Koyulhisar", "Merkez", "Suşehri", "Şarkışla", "Ulaş", "Yıldızeli", "Zara"],
+    "Şanlıurfa": ["Akçakale", "Birecik", "Bozova", "Ceylanpınar", "Eyyübiye", "Halfeti", "Haliliye", "Harran", "Hilvan", "Karaköprü", "Siverek", "Suruç", "Viranşehir"],
+    "Şırnak": ["Beytüşşebap", "Cizre", "Güçlükonak", "İdil", "Merkez", "Silopi", "Uludere"],
+    "Tekirdağ": ["Çerkezköy", "Çorlu", "Ergene", "Hayrabolu", "Kapaklı", "Malkara", "Marmaraereğlisi", "Muratlı", "Saray", "Süleymanpaşa", "Şarköy"],
+    "Tokat": ["Almus", "Artova", "Başçiftlik", "Erbaa", "Merkez", "Niksar", "Pazar", "Reşadiye", "Sulusaray", "Turhal", "Yeşilyurt", "Zile"],
+    "Trabzon": ["Akçaabat", "Araklı", "Arsin", "Beşikdüzü", "Çarşıbaşı", "Çaykara", "Dernekpazarı", "Düzköy", "Hayrat", "Köprübaşı", "Maçka", "Of", "Ortahisar", "Sürmene", "Şalpazarı", "Tonya", "Vakfıkebir", "Yomra"],
+    "Tunceli": ["Çemişgezek", "Hozat", "Mazgirt", "Merkez", "Nazımiye", "Ovacık", "Pertek", "Pülümür"],
+    "Uşak": ["Banaz", "Eşme", "Karahallı", "Merkez", "Sivaslı", "Ulubey"],
+    "Van": ["Bahçesaray", "Başkale", "Çaldıran", "Çatak", "Edremit", "Erciş", "Gevaş", "Gürpınar", "İpekyolu", "Muradiye", "Özalp", "Saray", "Tuşba"],
+    "Yalova": ["Altınova", "Armutlu", "Çınarcık", "Çiftlikköy", "Merkez", "Termal"],
+    "Yozgat": ["Akdağmadeni", "Aydıncık", "Boğazlıyan", "Çandır", "Çayıralan", "Çekerek", "Kadışehri", "Merkez", "Saraykent", "Sarıkaya", "Sorgun", "Şefaatli", "Yenifakılı", "Yerköy"],
+    "Zonguldak": ["Alaplı", "Çaycuma", "Devrek", "Ereğli", "Gökçebey", "Kilimli", "Kozlu", "Merkez"],
+}
+
+AYNI_AD_ILCELER = {
+    "Aksu", "Altinyayla", "Aydincik", "Ayvacik", "Bayat", "Bozkurt", "Edremit", "Eregli",
+    "Golbasi", "Gonen", "Kale", "Kemalpasa", "Kemer", "Koprubasi", "Ortakoy", "Ovacik",
+    "Pazar", "Pinarbasi", "Saray", "Ulubey", "Yenice", "Yenipazar", "Yenisehir",
+    "Yesilyurt", "Merkez",
+}
+
+
+def slug_temiz(s):
+    return re.sub(r"[^a-zA-Z0-9_]+", "", C.fold(s).replace(" ", "_")).title()
+
+
+def ilce_slug_yap(ilce, il=None, varsayilan_il="İstanbul"):
+    taban = slug_temiz(ilce)
+    if il and C.fold(il) != C.fold(varsayilan_il) and slug_temiz(il) != taban and taban in AYNI_AD_ILCELER:
+        return slug_temiz(il) + "_" + taban
+    return taban
+
+
+def ilce_eski_slug(ilce, il=None, varsayilan_il="İstanbul"):
+    taban = slug_temiz(ilce)
+    if not il or C.fold(il) == C.fold(varsayilan_il) or slug_temiz(il) == taban:
+        return taban
+    return slug_temiz(il) + "_" + taban
+
+
+def ilce_dosya_haritasi(merkez=True):
+    """Rehber dosya adı (`Sahinbey.html`, `Adiyaman_Golbasi.html`, `Kilis-Merkez.html`) -> `(il_slug, il_adi, ilce_adi)`."""
+    harita = {}
+    for il_adi, ilceler in IL_ILCE.items():
+        il_slug = slug_temiz(il_adi)
+        for ilce in ilceler:
+            kayit = (il_slug, il_adi, ilce)
+            harita[ilce_slug_yap(ilce, il_adi) + ".html"] = kayit
+            harita.setdefault(ilce_eski_slug(ilce, il_adi) + ".html", kayit)
+            harita.setdefault(f"{il_slug}-{slug_temiz(ilce)}.html", kayit)
+        if merkez and "Merkez" in ilceler:
+            harita.setdefault(il_slug + ".html", (il_slug, il_adi, "Merkez"))
+    return harita
+
+
+_ILCE_HARITA_CACHE = None
+
+
+def rehber_il_ilce_bul(dosya_adi):
+    """Rehber dosya adından `(il_slug, il_adi, ilce_adi_veya_None, tur)` döndürür."""
+    global _ILCE_HARITA_CACHE
+    if dosya_adi.endswith("-Tum-Ilceler.html"):
+        slug = dosya_adi[:-len("-Tum-Ilceler.html")]
+        return slug, il_adi_duzelt(slug, slug), None, "tum"
+    if _ILCE_HARITA_CACHE is None:
+        _ILCE_HARITA_CACHE = ilce_dosya_haritasi(merkez=True)
+    bulunan = _ILCE_HARITA_CACHE.get(dosya_adi)
+    if bulunan:
+        return bulunan[0], bulunan[1], bulunan[2], "ilce"
+    kucuk = dosya_adi.lower()
+    for k, v in _ILCE_HARITA_CACHE.items():
+        if k.lower() == kucuk:
+            return v[0], v[1], v[2], "ilce"
+    return None, None, None, None
+
 # ---------- Filtre ve metin temizleme kuralları ----------
 KARA_AD = re.compile(
     r"(?<![a-z])(bungalov|glamping|truzim|oksijen|allahuekber|din\W*tes|tahin|armada|kentpark|"
@@ -216,18 +361,117 @@ def guvenli_json_yaz(yol, veri, indent=None):
     guvenli_yaz(yol, metin)
 
 
-# ---------- JSON veri katmanı okuyucuları ----------
-def html_const_v_oku(yol):
-    """Tek bir rehber HTML dosyasından (baslik_ad, V_dict) döner."""
+# ---------- JSON veri katmanı okuyucuları (Şema v1 + v2 uyumlu) ----------
+_PID_RE = re.compile(r"!1s([^!]+)")
+_TARIH_RE = re.compile(r"(\d{2}\.\d{2}\.\d{4})")
+
+
+def mekan_id(x):
+    """Mekan kaydı için kararlı benzersiz kimlik (Google Place ID `!1s...` veya geri dönüş anahtarı)."""
+    if x.get("id"):
+        return str(x["id"])
+    link = x.get("l") or ""
+    m = _PID_RE.search(link)
+    if m:
+        return m.group(1)
+    if link:
+        return link
+    return f"{x.get('n', '')}|{x.get('e', '')}|{x.get('b', '')}"
+
+
+def html_meta_ve_v_oku(yol):
+    """Tek bir rehber HTML dosyasından `(kisa_ad, tam_baslik, tarih, boyut_kb, V_dict)` döner."""
+    import html as _html
     with open(yol, encoding="utf-8") as f:
         h = f.read()
     i = h.find("const V=")
     if i < 0:
-        return None, None
+        return None, None, None, 0, None
     v = json.JSONDecoder().raw_decode(h[i + 8:])[0]
-    m = re.search(r"<title>([^<·–-]+)", h)
-    ad = m.group(1).strip() if m else os.path.splitext(os.path.basename(yol))[0]
+    m_tam = re.search(r"<title>(.*?)</title>", h, re.S)
+    tam_baslik = _html.unescape(m_tam.group(1).strip()) if m_tam else os.path.splitext(os.path.basename(yol))[0]
+    m_ad = re.search(r"<title>([^<·–-]+)", h)
+    ad = _html.unescape(m_ad.group(1).strip()) if m_ad else tam_baslik
+    m_tar = re.search(r"Veri tarihi:\s*(\d{2}\.\d{2}\.\d{4})", h) or _TARIH_RE.search(h[-4000:]) or _TARIH_RE.search(h[:4000])
+    tarih = m_tar.group(1) if m_tar else ""
+    boyut_kb = os.path.getsize(yol) // 1024
+    return ad, tam_baslik, tarih, boyut_kb, v
+
+
+def html_const_v_oku(yol):
+    """Tek bir rehber HTML dosyasından (baslik_ad, V_dict) döner."""
+    ad, _baslik, _tarih, _kb, v = html_meta_ve_v_oku(yol)
     return ad, v
+
+
+def il_rehber_coz(il_veri, dosya_adi):
+    """Bir il JSON sözlüğünden (`schema_version` 1 veya 2) istenen rehberin `(meta, V_dict)` verisini çözer."""
+    rehberler = il_veri.get("rehberler") or {}
+    meta = rehberler.get(dosya_adi)
+    if meta is None:
+        slug = il_veri.get("slug") or ""
+        if dosya_adi == f"{slug}-Tum-Ilceler.html":
+            ogeler = [{k: v for k, v in x.items() if k != "id"} for x in il_veri.get("I", [])]
+            il_adi = il_adi_duzelt(il_veri.get("il") or slug, slug)
+            meta = {
+                "dosya": dosya_adi,
+                "slug": f"{slug}-Tum-Ilceler",
+                "tur": "tum",
+                "il": il_adi,
+                "ilce": None,
+                "ad": il_adi,
+                "baslik": f"{il_adi} · Tüm İlçeler",
+                "guncelleme": il_veri.get("guncelleme") or "",
+                "O": il_veri.get("O", {}),
+            }
+            return meta, {"O": meta["O"], "I": ogeler}
+        return None, None
+
+    if "ids" in meta:
+        havuz = {}
+        for x in il_veri.get("ek", []):
+            havuz[mekan_id(x)] = x
+        for x in il_veri.get("I", []):
+            havuz[mekan_id(x)] = x
+        ham = [havuz[i] for i in meta["ids"] if i in havuz]
+    else:
+        ham = il_veri.get("I", [])
+
+    ogeler = [{k: v for k, v in x.items() if k != "id"} for x in ham]
+    o_dict = {ana: list(altlar) for ana, altlar in (meta.get("O") or il_veri.get("O") or {}).items()}
+    for x in ogeler:
+        a = x.get("A") or "Yemek"
+        s = x.get("S")
+        if s:
+            altlar = o_dict.setdefault(a, [])
+            if s not in altlar:
+                altlar.append(s)
+    return meta, {"O": o_dict, "I": ogeler}
+
+
+def rehberleri_oku(il_klasoru=None):
+    """`data/iller/*.json` katmanından tüm 681 rehberi `(dosya_adi, meta, V_dict)` olarak sırayla üretir."""
+    il_dir = il_klasoru or DATA_IL_KLASOR
+    json_dosyalar = sorted(glob.glob(os.path.join(il_dir, "*.json")))
+    kayitlar = []
+    for yol in json_dosyalar:
+        with open(yol, encoding="utf-8") as f:
+            d = json.load(f)
+        rehberler = d.get("rehberler")
+        if rehberler:
+            for dosya_adi in rehberler:
+                meta, v = il_rehber_coz(d, dosya_adi)
+                if v is not None:
+                    kayitlar.append((dosya_adi, meta, v))
+        else:
+            slug = d.get("slug") or os.path.splitext(os.path.basename(yol))[0]
+            dosya_adi = f"{slug}-Tum-Ilceler.html"
+            meta, v = il_rehber_coz(d, dosya_adi)
+            if v is not None:
+                kayitlar.append((dosya_adi, meta, v))
+    kayitlar.sort(key=lambda t: t[0].lower())
+    for k in kayitlar:
+        yield k
 
 
 def illeri_oku(il_klasoru=None, rehber_klasoru=None):
