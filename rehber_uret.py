@@ -41,6 +41,7 @@ from ortak import (
 import veri_cikar
 
 SABLON_KLASOR = os.path.join(REPO_KOK, "templates")
+SITE_TABAN_URL = "https://cisey.github.io/LocalRadar/"
 _SABLON_ONBELLEK = {}
 
 BALIK_ALT = "Balık & Deniz Ürünleri"
@@ -154,10 +155,57 @@ def _veri_temizle(veri):
     return {"O": o_dict, "I": ogeler}
 
 
-def rehber_html_uret(veri, baslik, tarih=None, seo="", sablon_klasoru=SABLON_KLASOR):
+def _seo_blok(url, baslik, aciklama, tur="website"):
+    d = html.escape(aciklama, quote=True)
+    t = html.escape(baslik, quote=True)
+    return (
+        f'<!--seo--><meta name="description" content="{d}"><link rel="canonical" href="{url}">'
+        f'<meta property="og:type" content="{tur}"><meta property="og:site_name" content="Local Radar"><meta property="og:locale" content="tr_TR">'
+        f'<meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{url}">'
+        f'<meta name="twitter:card" content="summary"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{d}"><!--/seo-->'
+    )
+
+
+def _rehber_seo_uret(dosya_adi, baslik, kisa_ad, temiz_veri):
+    url = f"{SITE_TABAN_URL}rehberler/{dosya_adi}"
+    if dosya_adi.endswith("-Tum-Ilceler.html"):
+        aciklama = f"{kisa_ad} genelinde en çok beğenilen restoran, kafe ve lokantalar; Google puanı, yorum sayısı ve ilçeye göre sıralı rehber."
+    else:
+        aciklama = f"{kisa_ad} ilçesinde en çok beğenilen restoran, kafe ve lokantalar; Google puanı ve yorum sayısına göre sıralı rehber."
+    seo = _seo_blok(url, baslik, aciklama)
+    adaylar = [x for x in temiz_veri.get("I", []) if not x.get("u")]
+    adaylar.sort(key=lambda x: -(x.get("s") or 0))
+    ilk10 = adaylar[:10]
+    if not ilk10:
+        return seo
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": f"{kisa_ad} · Local Radar",
+        "url": url,
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": x["n"]}
+            for i, x in enumerate(ilk10)
+        ],
+    }
+    return seo + '<!--ld--><script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script><!--/ld-->"
+
+
+def _populer_seo_uret(cikis_dosya, il_adi):
+    ilde = _ek_de(il_adi)
+    baslik = f"{ilde} ne yenir, nerede yenir? · Local Radar"
+    kisa = f"{ilde} ne yenir, nerede yenir?"
+    aciklama = f"{kisa} için en popüler yerler ve yenilecek lezzetler: Google puanı ve yorum sayısına göre sıralı Local Radar listesi."
+    return _seo_blok(f"{SITE_TABAN_URL}populer/{cikis_dosya}", baslik, aciklama)
+
+
+def rehber_html_uret(veri, baslik, tarih=None, seo="", sablon_klasoru=SABLON_KLASOR, seo_dosya_adi=None, kisa_ad=None):
     """Veri sözlüğünden (`{"O": ..., "I": [...]}`) `templates/rehber.html` ile temiz HTML üretir."""
     temiz = _veri_temizle(veri)
     tarih = tarih or time.strftime("%d.%m.%Y")
+    if not seo and seo_dosya_adi:
+        ad_kullan = kisa_ad or str(baslik).split("·")[0].strip()
+        seo = _rehber_seo_uret(seo_dosya_adi, str(baslik), ad_kullan, temiz)
     veri_json = json.dumps(temiz, ensure_ascii=False).replace("</", "<\\/")
     return (
         _sablon_oku("rehber.html", sablon_klasoru)
@@ -380,17 +428,26 @@ def derle(
 
         def _yaz_rehber(gorev):
             dosya_adi, meta, v_dict = gorev
+            baslik = meta.get("baslik") or meta.get("ad") or dosya_adi[:-5]
             icerik = rehber_html_uret(
                 v_dict,
-                baslik=meta.get("baslik") or meta.get("ad") or dosya_adi[:-5],
+                baslik=baslik,
                 tarih=meta.get("guncelleme") or "",
                 sablon_klasoru=sablon_klasoru,
+                seo_dosya_adi=dosya_adi,
+                kisa_ad=meta.get("ad") or baslik.split("·")[0].strip(),
             )
             guvenli_yaz(os.path.join(rehber_hedef, dosya_adi), icerik)
             return 1
 
         with ThreadPoolExecutor(max_workers=min(8, os.cpu_count() or 4)) as havuz:
             rehber_say = sum(havuz.map(_yaz_rehber, is_listesi))
+
+        if not secili_il:
+            gecerli_rehber = {g[0] for g in is_listesi}
+            for eski_ad in os.listdir(rehber_hedef):
+                if eski_ad.lower().endswith(".html") and eski_ad not in gecerli_rehber:
+                    os.remove(os.path.join(rehber_hedef, eski_ad))
 
     il_pop_say = 0
     ilce_pop_say = 0
@@ -406,15 +463,16 @@ def derle(
             meta, v_dict = il_rehber_coz(d, tum_dosya)
             if v_dict is None:
                 continue
+            cikis = f"{slug}.html"
             cikti = populer_html_uret(
                 v_dict,
                 tum_dosya,
                 ad=il_adi,
                 tarih=(meta or {}).get("guncelleme") or d.get("guncelleme"),
+                seo=_populer_seo_uret(cikis, il_adi),
                 sablon_klasoru=sablon_klasoru,
             )
             if cikti:
-                cikis = f"{slug}.html"
                 guvenli_yaz(os.path.join(populer_hedef, cikis), cikti)
                 pop_liste.append(tum_dosya)
                 yazilan_adlar.add(cikis)
@@ -442,6 +500,7 @@ def derle(
                 ad=ilce_adi,
                 ust=il_adi,
                 tarih=meta.get("guncelleme") or d.get("guncelleme"),
+                seo=_populer_seo_uret(dosya_adi, ilce_adi),
                 sablon_klasoru=sablon_klasoru,
             )
             if cikti:
@@ -450,6 +509,10 @@ def derle(
                 ilce_pop_say += 1
 
         if not secili_il:
+            gecerli_pop = {x.replace("-Tum-Ilceler", "") for x in pop_liste}
+            for eski_ad in os.listdir(populer_hedef):
+                if eski_ad.lower().endswith(".html") and eski_ad not in gecerli_pop:
+                    os.remove(os.path.join(populer_hedef, eski_ad))
             guvenli_json_yaz(os.path.join(hedef_kok, "populer.json"), pop_liste)
 
     if indeks_guncelle and not secili_il:

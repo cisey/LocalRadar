@@ -20,14 +20,19 @@ exclude:
   - pc_yama_alkol.py
   - rehber_uret.py
   - seo_ekle.py
+  - site_derle.py
   - ulusal_uret.py
   - ustalar_uret.py
   - veri_cikar.py
   - yol_uret.py
+  - _site
+  - _site/
   - data
   - data/
   - templates
   - templates/
+  - yol_cache
+  - yol_cache/
   - ulusal_sablon.html
   - ulusal_elenenler.txt
   - mahalle_esle.json

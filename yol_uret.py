@@ -65,10 +65,16 @@ def mesafe(a, b):
 
 
 def osrm_rota(ad, noktalar):
+    dosya_adi = "osrm_" + re.sub(r"\W+", "_", ad) + ".json"
+    veri_cache = os.path.join("data", "yol_cache", dosya_adi)
+    if os.path.exists(veri_cache):
+        with open(veri_cache, encoding="utf-8") as fh:
+            return json.load(fh)
     os.makedirs("yol_cache", exist_ok=True)
-    cache_yolu = os.path.join("yol_cache", "osrm_" + re.sub(r"\W+", "_", ad) + ".json")
+    cache_yolu = os.path.join("yol_cache", dosya_adi)
     if os.path.exists(cache_yolu):
-        return json.load(open(cache_yolu, encoding="utf-8"))
+        with open(cache_yolu, encoding="utf-8") as fh:
+            return json.load(fh)
 
     # OSRM koordinatları boylam,enlem sırasıyla ister
     koord = ";".join(f"{lon:.5f},{lat:.5f}" for lat, lon in noktalar)

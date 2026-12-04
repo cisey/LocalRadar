@@ -68,18 +68,28 @@ for fn in sorted(glob.glob('*.html')):
         uygula(fn,BASE+'il.html',OZEL[fn]);urls.append(BASE+fn);continue
     u=BASE if fn=='index.html' else BASE+fn
     if uygula(fn,u,OZEL.get(fn,'Local Radar · yeme-içme keşif rehberi.')):urls.append(u)
+import sys
+ZORLA = '--zorla' in sys.argv
 n=0
 for fn in sorted(glob.glob('rehberler/*.html')):
     fn=fn.replace('\\','/')
+    u=BASE+fn
+    if not ZORLA:
+        bas_parca=open(fn,encoding='utf-8',errors='ignore').read(4096)
+        if '<!--seo-->' in bas_parca:
+            urls.append(u);n+=1;continue
     ad=re.search(r'<title>([^<·–-]+)',open(fn,encoding='utf-8',errors='ignore').read())
     ad=(ad.group(1).strip() if ad else os.path.basename(fn)[:-5])
     if fn.endswith('-Tum-Ilceler.html'):desc='%s genelinde en çok beğenilen restoran, kafe ve lokantalar; Google puanı, yorum sayısı ve ilçeye göre sıralı rehber.'%ad
     else:desc='%s ilçesinde en çok beğenilen restoran, kafe ve lokantalar; Google puanı ve yorum sayısına göre sıralı rehber.'%ad
-    u=BASE+fn
     if uygula(fn,u,desc,ad):urls.append(u);n+=1
 p=0
 for fn in sorted(glob.glob('populer/*.html')):
     fn=fn.replace('\\','/')
+    if not ZORLA:
+        bas_parca=open(fn,encoding='utf-8',errors='ignore').read(4096)
+        if '<!--seo-->' in bas_parca:
+            urls.append(BASE+fn);p+=1;continue
     h=open(fn,encoding='utf-8',errors='ignore').read();m=re.search(r'<title>([^<]*)</title>',h)
     ad=html.unescape(m.group(1)).split('·')[0].strip() if m else os.path.basename(fn)[:-5]
     if uygula(fn,BASE+fn,'%s için en popüler yerler ve yenilecek lezzetler: Google puanı ve yorum sayısına göre sıralı Local Radar listesi.'%ad):urls.append(BASE+fn);p+=1
@@ -96,15 +106,16 @@ FB2='  <button class="reset" onclick="tumVerileriTemizle()">↺ Sıfırla</butto
 FCSS='.fdr summary{list-style:none;cursor:pointer;font-size:13.5px;font-weight:700;color:var(--accent);padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-align:center}.fdr summary::-webkit-details-marker{display:none}.fdr[open] summary{margin-bottom:8px}.fdr>*:not(summary){margin-top:8px}.fdr>.frow:first-of-type{margin-top:0}'
 FJS='<script>(function(){var d=document.getElementById("fdr");if(d&&innerWidth>=700)d.open=true})()</script>'
 fk=0
-for fn in glob.glob('rehberler/*.html'):
-    h=open(fn,encoding='utf-8',errors='surrogateescape').read()
-    if 'class="fdr"' in h or FA not in h or FB not in h:continue
-    h=h.replace(FA,FA2,1).replace(FB,FB2,1)
-    j=h.rfind('</style>',0,h.index('<div class="filters">'))
-    h=h[:j]+FCSS+h[j:]
-    k=h.rfind('</body>')
-    h=h[:k]+FJS+h[k:]
-    open(fn,'w',encoding='utf-8',errors='surrogateescape').write(h);fk+=1
+if ZORLA:
+    for fn in glob.glob('rehberler/*.html'):
+        h=open(fn,encoding='utf-8',errors='surrogateescape').read()
+        if 'class="fdr"' in h or FA not in h or FB not in h:continue
+        h=h.replace(FA,FA2,1).replace(FB,FB2,1)
+        j=h.rfind('</style>',0,h.index('<div class="filters">'))
+        h=h[:j]+FCSS+h[j:]
+        k=h.rfind('</body>')
+        h=h[:k]+FJS+h[k:]
+        open(fn,'w',encoding='utf-8',errors='surrogateescape').write(h);fk+=1
 print('filtre katlanir yapildi',fk)
 
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>%s</loc></url>\n'%html.escape(u) for u in dict.fromkeys(urls))+'</urlset>\n'
