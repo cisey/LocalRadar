@@ -36,12 +36,22 @@ Tüm formüller, özel seçki kuralları ve canlı hesap makinesi için: [Puanla
 
 ## 🛠️ Mimari ve Veri Akışı
 
-1. **Tarama ve Şablon Üretimi ([cisey/local-radar](https://github.com/cisey/local-radar)):** Python tarama motoru ilçeleri tarar, `templates/rehber.html` şablonundan bağımsız rehberleri üretir ve `rehberler/` klasörüne yükler.
-2. **Yapılandırılmış JSON Katmanı (`data/`):**
-   - `veri_cikar.py`, rehberlerden **81 ilin birleşik JSON verisini** (`data/iller/<Il>.json`) ve 681 rehberin özet/sınır dizinini (`data/ilce_listesi.json`) üretir.
-   - `ortak.py`, tüm üretim betikleri (`*_uret.py`) için ortak veri okuma, metin normalizasyonu, zincir/alkol/yemek-dışı filtreleme ve atomik dosya yazma katmanını sağlar.
-3. **Otomasyon (`.github/workflows/update-guides.yml`):** `rehberler/` veya `data/iller/` güncellendiğinde GitHub Actions `python3 veri_cikar.py --indeks` çalıştırarak `data/`, `rehberler.json` ve `ozet.json` dosyalarını otomatik senkronize eder.
-4. **Yayın ve SEO:** Statik HTML/CSS/JS olarak GitHub Pages üzerinden sunulur (`_config.yml` ile üretim betikleri ve ham `data/` klasörü yayın dışı tutulur; `seo_ekle.py` ile canonical, Open Graph, `schema.org/ItemList`, `sitemap.xml` ve `robots.txt` üretilir).
+Bu depo **tek doğruluk kaynağı (Single Source of Truth)** olarak yapılandırılmış JSON verilerini (`data/iller/*.json`) tutar; tüm HTML rehberler ve keşif sayfaları **GitHub Actions** tarafından otomatik derlenip yayınlanır:
+
+1. **Tarama ve JSON Güncelleme ([cisey/local-radar](https://github.com/cisey/local-radar)):** Python tarama motoru ilçeleri tarar; `gece_tarama.py` yalnızca ilgili ilin `data/iller/<Il>.json` (Şema v2) ve `data/ilce_listesi.json` dosyalarını artımlı olarak güncelleyip tek commit'te bu depoya gönderir.
+2. **Yapılandırılmış Veri Katmanı (`data/`):**
+   - `data/iller/<Il>.json`: 81 ilin tekil mekan havuzu (Google Place ID ile benzersiz) + il ve 600 ilçe rehberinin tüm meta verileri ve mekan kimlik listeleri.
+   - `data/ilce_listesi.json`: 681 rehberin özet, merkez ve sınır kutusu dizini.
+   - `data/yol_cache/`: 20 şehirlerarası güzergâhın çevrimdışı OSRM rota geometrileri.
+   - `ortak.py`: Tüm üretim betikleri için ortak JSON okuma, metin normalizasyonu, zincir/alkol/yemek-dışı filtreleme ve atomik dosya yazma katmanı.
+3. **Otomatik Derleme ve Yayın (`.github/workflows/deploy-pages.yml`):**
+   - `main` dalına her push'ta GitHub Actions `python3 site_derle.py --cikti _site` komutunu çalıştırır:
+     - `rehber_uret.py` ile `templates/` şablonlarından **681 rehber HTML** ve **297+ "Neler yenir?" (`populer/`)** sayfasını derler,
+     - 14 Türkiye geneli keşif betiğini (`ara`, `ulusal`, `gizli`, `ustalar`, `imza`, `ilce`, `dna`, `kumeler`, `yol`, `mahalle`, `kesfet`, `indeks`, `enler`, `il`) çalıştırır,
+     - `seo_ekle.py` ile canonical, Open Graph, `schema.org/ItemList`, `sitemap.xml` ve `robots.txt` üretir,
+     - `_site/` paketini bütünlük kontrolünden geçirip `actions/deploy-pages` ile doğrudan GitHub Pages'a yayınlar.
+   - Türetilmiş HTML ve dizin dosyaları `.gitignore` ile repo geçmişinin dışında tutulur; böylece repo şişmez ve bot kaynaklı merge çakışması yaşanmaz.
+   - Yerelde tam önizleme derlemek için: `python site_derle.py --cikti _site` (tek il için `python rehber_uret.py --il Gaziantep`).
 
 ## 🗺️ Veri Kaynakları ve Lisanslar
 

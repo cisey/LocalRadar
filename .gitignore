@@ -1,0 +1,40 @@
+# GitHub Actions (site_derle.py -> _site/) tarafından data/iller/*.json kaynağından derlenen çıktılar
+_site/
+rehberler/
+populer/
+mahalle/
+
+# Türetilmiş keşif sayfaları ve dizin dosyaları
+ara.html
+ara_veri.json
+kesfet.html
+ulusal.html
+ulusal_elenenler.txt
+gizli.html
+ustalar.html
+imza.html
+ilce.html
+dna.html
+kumeler.html
+yol.html
+enler.html
+il.html
+mahalle.html
+rehberler.json
+ozet.json
+populer.json
+rehber_indeks.json
+sitemap.xml
+robots.txt
+
+# Yerel Python ve çalışma önbellekleri
+__pycache__/
+*.pyc
+*.tmp
+yol_cache/
+yol_test.html
+yedek/
+alkol_osm.py
+alkol_rapor.csv
+mahalle_esle.py
+mahalle_rapor.txt
