@@ -150,9 +150,11 @@ function az(a,b){return fold(a)<fold(b)?-1:1}
 ils.style.display="block";ils.innerHTML='<option value="">İlçe seç, mahalle ve yerleri gör…</option>';
 function yukle(){fetch("mahalle/"+encodeURIComponent(cur.f)+".json").then(function(r){return r.json()}).then(function(j){V=j;ils.innerHTML='<option value="">İlçe seç, mahalle ve yerleri gör…</option>'+Object.keys(V.i).sort(az).map(function(n){return'<option value="'+esc(n)+'">'+esc(n)+' ('+V.i[n].length+' mahalle)</option>'}).join("")}).catch(function(){ils.style.display="none"})}
 setTimeout(yukle,400);
-ils.onchange=function(){R.innerHTML="";ms.style.display=ils.value?"block":"none";if(!ils.value||!V)return;var A=V.i[ils.value];ms.innerHTML='<option value="">Mahalle seç…</option>'+A.map(function(z,i){return[z,i]}).sort(function(a,b){return az(a[0][0],b[0][0])}).map(function(p){return'<option value="'+p[1]+'">'+esc(p[0][0])+' ('+p[0][1]+' yer)</option>'}).join("")};
+ils.onchange=function(){R.innerHTML="";ms.style.display=ils.value?"block":"none";if(!ils.value||!V)return;var A=V.i[ils.value];ms.innerHTML='<option value="">Tüm mahalleler</option>'+A.map(function(z,i){return[z,i]}).sort(function(a,b){return az(a[0][0],b[0][0])}).map(function(p){return'<option value="'+p[1]+'">'+esc(p[0][0])+' ('+p[0][1]+' yer)</option>'}).join("");lim=50;goster()};
+var BC={};function sk(r){var p=+r[1]||0,y=+r[2]||0;return p?(y*p+215)/(y+50):0}
+function birles(n){if(BC[n])return BC[n];var m={},L=[];V.i[n].forEach(function(z){z[2].forEach(function(r){var k=r[4]||r[0];if(!m[k]){m[k]=1;L.push(r)}})});L.sort(function(a,b){return sk(b)-sk(a)});return BC[n]=[n+" · tüm mahalleler",L.length,L]}
 ms.onchange=function(){lim=50;goster()};
-function goster(){if(ms.value===""||!V){R.innerHTML="";return}var z=V.i[ils.value][+ms.value],L=z[2].slice(0,lim);
+function goster(){if(!ils.value||!V){R.innerHTML="";return}var z=ms.value===""?birles(ils.value):V.i[ils.value][+ms.value],L=z[2].slice(0,lim);
 var GC={};(cur.gm||[]).forEach(function(g){if(g[5])GC[g[5]]=1});R.innerHTML='<div class="mh2">'+esc(z[0])+' · '+z[1]+' yer</div>'+L.map(function(r){return'<a class="ys2" target="_blank" rel="noopener" href="https://www.google.com/maps?cid='+r[4]+'"><b>'+(GC[r[4]]?'🎖️ ':'')+esc(r[0])+'</b><small>'+esc(V.k[r[3]])+(r[1]?' · ★ '+String(r[1]).replace(".",",")+' · '+tr(r[2])+' yorum':' · puan yok')+'</small></a>'}).join("")+(z[2].length>lim?'<button class="dh2" id="dah2">Daha fazla göster ('+(z[2].length-lim)+')</button>':"");
 var d=$("dah2");if(d)d.onclick=function(){lim+=50;goster()}}
 })();
