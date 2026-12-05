@@ -48,9 +48,12 @@ def itemlist(h,url,ad):
     d={"@context":"https://schema.org","@type":"ItemList","name":ad+" · Local Radar","url":url,"itemListElement":[{"@type":"ListItem","position":i+1,"name":x['n']} for i,x in enumerate(L)]}
     return '<!--ld--><script type="application/ld+json">'+json.dumps(d,ensure_ascii=False).replace('</','<\\/')+'</script><!--/ld-->'
 GA=re.compile(r'(?:<!-- Google tag \(gtag\.js\) -->\s*)?<script async src="https://www\.googletagmanager\.com/gtag/js\?id=G-8E6VV7GT3C"></script>\s*<script>.*?</script>',re.S)
+TEMA_JS="<script>/*temaSenkron*/(function(){function u(){try{var v=localStorage.getItem('tema');if(v!=='light'&&v!=='dark')return;document.documentElement.dataset.tema=v;var k=v==='dark';document.querySelectorAll('.tema-btn,#temaBtn').forEach(function(b){b.textContent=k?'\\u2600\\uFE0F Açık':'\\uD83C\\uDF19 Koyu';b.setAttribute('aria-label',k?'Açık temaya geç':'Koyu temaya geç')})}catch(e){}}addEventListener('pageshow',function(e){if(e.persisted)u()});addEventListener('storage',function(e){if(e.key==='tema')u()});document.addEventListener('visibilitychange',function(){if(!document.hidden)u()})})();</script>"
 def uygula(fn,url,desc,ld_ad=None):
     h=open(fn,encoding='utf-8',errors='surrogateescape').read()
     h=sri_ekle(h)
+    if '/*temaSenkron*/' not in h and re.search(r"getItem\('tema'\)",h) and '</body>' in h:
+        k=h.rfind('</body>');h=h[:k]+TEMA_JS+h[k:]
     h=GA.sub('',h).replace('<script src="/LocalRadar/cerez.js"></script>','')
     m=re.search(r'<title>([^<]*)</title>',h)
     if not m:return False

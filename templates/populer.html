@@ -62,4 +62,4 @@ Veriler Google Haritalar'dan alınmıştır, yorum sayısı popülerliği göste
   hedef.insertAdjacentElement('afterend',b);yaz();
 })();
 </script>
-</body></html>
+<script>/*temaSenkron*/(function(){function u(){try{var v=localStorage.getItem('tema');if(v!=='light'&&v!=='dark')return;document.documentElement.dataset.tema=v;var k=v==='dark';document.querySelectorAll('.tema-btn,#temaBtn').forEach(function(b){b.textContent=k?'\u2600\uFE0F Açık':'\uD83C\uDF19 Koyu';b.setAttribute('aria-label',k?'Açık temaya geç':'Koyu temaya geç')})}catch(e){}}addEventListener('pageshow',function(e){if(e.persisted)u()});addEventListener('storage',function(e){if(e.key==='tema')u()});document.addEventListener('visibilitychange',function(){if(!document.hidden)u()})})();</script></body></html>
