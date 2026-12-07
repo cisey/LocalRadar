@@ -26,7 +26,7 @@ S=S.replace("Türkiye'nin En Popüler Yerleri · Local Radar","Türkiye Geneli A
 a=S.index('<div class="fl">');b=S.index('</div>',a)+6
 S=S[:a]+'''<div class="fl"><input id="q" type="search" placeholder="Yemek veya mekan adı yaz: döner, baklava, künefe…" autocomplete="off"></div>
 <div class="chp" id="chp"></div>
-<div class="fl"><select id="il"></select><select id="kat"></select></div>
+<div class="fl"><select id="il"><option value="">Tüm iller</option></select><select id="kat"><option value="">Tüm kategoriler</option></select></div>
 <div class="fl"><select id="srt"><option value="g">Sıralama: Güvenilir Skor</option><option value="y">Sıralama: Yorum sayısı</option><option value="p">Sıralama: Puan</option></select><button type="button" class="geo" id="geo">📍 Yakından uzağa</button></div>'''+S[b:]
 S=S.replace('</style>','#q{width:100%;background:var(--sel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px}.chp{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}.chp button{background:var(--btn);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:5px 11px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}.geo{background:var(--btn);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}</style>',1)
 a=S.index('<div class="not">');b=S.index('</div>',a)+6

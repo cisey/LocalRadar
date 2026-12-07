@@ -147,8 +147,8 @@ $("ac").textContent=cur.t[0]+" öne çıkıyor · "+cur.t[1].replace(/ · %%.*$/
 function fold(s){return String(s).replace(/İ/g,"i").replace(/I/g,"ı").toLowerCase().replace(/ı/g,"i").replace(/ş/g,"s").replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ö/g,"o").replace(/ç/g,"c")}
 function tr(x){return String(x).replace(/\\B(?=(\\d{3})+(?!\\d))/g,".")}
 function az(a,b){return fold(a)<fold(b)?-1:1}
-ils.style.display="block";ils.innerHTML='<option value="">İlçe seç, mahalle ve yerleri gör…</option>';
-function yukle(){fetch("mahalle/"+encodeURIComponent(cur.f)+".json").then(function(r){return r.json()}).then(function(j){V=j;ils.innerHTML='<option value="">İlçe seç, mahalle ve yerleri gör…</option>'+Object.keys(V.i).sort(az).map(function(n){return'<option value="'+esc(n)+'">'+esc(n)+' ('+V.i[n].length+' mahalle)</option>'}).join("")}).catch(function(){ils.style.display="none"})}
+ils.style.display="block";ils.innerHTML='<option value="">İlçe seç…</option>';
+function yukle(){fetch("mahalle/"+encodeURIComponent(cur.f)+".json").then(function(r){return r.json()}).then(function(j){V=j;ils.innerHTML='<option value="">İlçe seç…</option>'+Object.keys(V.i).sort(az).map(function(n){return'<option value="'+esc(n)+'">'+esc(n)+' ('+V.i[n].length+' mahalle)</option>'}).join("")}).catch(function(){ils.style.display="none"})}
 setTimeout(yukle,400);
 ils.onchange=function(){R.innerHTML="";ms.style.display=ils.value?"block":"none";if(!ils.value||!V)return;var A=V.i[ils.value];ms.innerHTML='<option value="">Tüm mahalleler</option>'+A.map(function(z,i){return[z,i]}).sort(function(a,b){return az(a[0][0],b[0][0])}).map(function(p){return'<option value="'+p[1]+'">'+esc(p[0][0])+' ('+p[0][1]+' yer)</option>'}).join("");lim=50;goster()};
 var BC={};function sk(r){var p=+r[1]||0,y=+r[2]||0;return p?(y*p+215)/(y+50):0}

@@ -73,6 +73,7 @@ YAYIN_KOK_DOSYALAR = [
     "sitemap.xml",
     "robots.txt",
     "manifest.json",
+    "nav.js",
     "sw.js",
     "ikon-192.png",
     "ikon-512.png",

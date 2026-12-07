@@ -147,6 +147,12 @@ html[data-tema="light"] .chips a{background:rgba(15,23,42,.05)}
 .izgara.g3{grid-template-columns:1fr 1fr 1fr}.izgara.g3 .mini{font-size:12.5px}
 a.il-a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:inherit;margin-bottom:8px;background:var(--card-bg);border:1px solid var(--card-border);border-radius:16px; list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 18px; font-size: 16.5px; font-weight: 700; letter-spacing: -0.01em; }
 .il-m{margin-bottom:8px;background:var(--card-bg);border:1px solid var(--card-border);border-radius:16px;overflow:hidden}.il-m a.il-a{border:0;margin:0;border-radius:0;background:transparent}.il-m .chips{padding:0 14px 14px}
+@media (min-width: 860px) {
+  .container { max-width: 900px; padding: 20px 24px 36px; }
+  #rehberListesi { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+  #rehberListesi > .state-msg, #rehberListesi > details.il[open] { grid-column: 1 / -1; }
+  #rehberListesi > details.il, #rehberListesi > .il-m, #rehberListesi > a.il-a { margin-bottom: 0; }
+}
 </style>
 <script>/*temaPaketi*/try{var _t=localStorage.getItem('tema');if(_t==='dark'||_t==='light')document.documentElement.dataset.tema=_t;}catch(e){}</script>
 <link rel="manifest" href="manifest.json">
@@ -175,6 +181,8 @@ a.il-a{display:flex;justify-content:space-between;align-items:center;text-decora
       <a href="kesfet.html" class="mini"><i>🧭</i>Keşfet</a>
     </div>
     <p style="margin:2px 4px 12px;font-size:12.5px"><a href="puanlama.html" style="color:#94a3b8">ℹ️ Sıralamalar nasıl hesaplanıyor?</a></p>
+
+    <div id="sonBaktiklarin" style="display:none;margin-bottom:10px"></div>
 
     <div class="search-wrap" id="searchWrap">
       <input type="search" id="searchInput" class="search-input" placeholder="İl veya ilçe ara…" autocomplete="off">
@@ -540,5 +548,5 @@ b.onclick=function(){if(dp){dp.prompt();dp.userChoice.finally(function(){dp=null
 <nav id="mcek"><h3 style="display:flex;align-items:center;justify-content:space-between">🧭 Local Radar<button aria-label="Menüyü kapat" onclick="document.getElementById('mperde').click()" style="background:none;border:0;color:inherit;font-size:26px;line-height:1;padding:2px 8px;cursor:pointer">×</button></h3><a href="kesfet.html">✨ Keşfet · Tüm Sayfalar</a><h4>Mekan Bul</h4><a href="yakinimda.html?mod=konum">📍 Yakınımdakiler</a><a href="yol.html">🛣️ Yol Üstü Lezzet Molası</a><a href="kumeler.html">🚶 Yürünebilir Kümeler</a><a href="ilce.html">⭐ İlçesinin Yıldızları</a><a href="harita.html">🗺️ Harita</a><h4>Listeler</h4><a href="ara.html">🔎 Türkiye Geneli Arama</a><a href="ulusal.html">🏆 En Popülerler</a><a href="gizli.html">💎 Gizli Cevherler</a><a href="ustalar.html">🍽️ Tek İşin Ustaları</a><a href="imza.html">🍢 İmza Lezzetler</a><h4>Rakamlarla Türkiye</h4><a href="dna.html">🧬 Lezzet DNA'sı</a><a href="enler.html">🏅 Türkiye'nin En'leri</a><a href="puanlama.html">ℹ️ Puanlama</a></nav>
 <script>(function(){var d=document.body,c=function(){d.classList.remove("macik")};document.getElementById("menuBtn").onclick=function(){d.classList.add("macik")};document.getElementById("mperde").onclick=c;document.addEventListener("keydown",function(e){if(e.key==="Escape")c()});var mc=document.getElementById("mcek"),sx=null,dx=0;mc.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;dx=0;mc.style.transition="none"},{passive:true});mc.addEventListener("touchmove",function(e){if(sx===null)return;dx=Math.min(0,e.touches[0].clientX-sx);mc.style.transform="translateX("+dx+"px)"},{passive:true});mc.addEventListener("touchend",function(){if(sx===null)return;mc.style.transition="";mc.style.transform="";if(dx<-60)c();sx=null});document.getElementById("mcek").addEventListener("click",function(e){if(e.target.tagName=="A")c()})})();</script>
 <script>/*toast*/(function(){var t;window.toast=function(m,ms){var e=document.getElementById('toastKutu');if(!e){e=document.createElement('div');e.id='toastKutu';e.setAttribute('role','status');e.style.cssText='position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);max-width:88%;background:#1e293b;color:#f8fafc;border:1px solid rgba(148,163,184,.35);padding:12px 16px;border-radius:14px;font:600 13.5px/1.4 system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.45);opacity:0;transition:.25s;z-index:99;pointer-events:none;text-align:center';document.body.appendChild(e)}e.textContent=m;e.style.opacity=1;e.style.transform='translate(-50%,0)';clearTimeout(t);t=setTimeout(function(){e.style.opacity=0;e.style.transform='translate(-50%,20px)'},ms||4500)}})();</script>
-</body>
+<script>/*temaSenkron*/(function(){function u(){try{var v=localStorage.getItem('tema');if(v!=='light'&&v!=='dark')return;document.documentElement.dataset.tema=v;var k=v==='dark';document.querySelectorAll('.tema-btn,#temaBtn').forEach(function(b){b.textContent=k?'\u2600\uFE0F Açık':'\uD83C\uDF19 Koyu';b.setAttribute('aria-label',k?'Açık temaya geç':'Koyu temaya geç')})}catch(e){}}addEventListener('pageshow',function(e){if(e.persisted)u()});addEventListener('storage',function(e){if(e.key==='tema')u()});document.addEventListener('visibilitychange',function(){if(!document.hidden)u()})})();</script><script src="nav.js"></script></body>
 </html>

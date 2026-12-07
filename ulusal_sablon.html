@@ -10,7 +10,7 @@ __GTAG__<meta charset="utf-8">
 :root{--bg:#0b0f17;--card:rgba(26,32,44,.7);--line:rgba(255,255,255,.08);--text:#f8fafc;--muted:#94a3b8;--accent:#38bdf8;--gold:#fbbf24;--soft:#cbd5e1;--btn:#1e293b;--sel:#1a202c;--tint:rgba(255,255,255,.05);--rozet:rgba(251,191,36,.1)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background-color:var(--bg);background-image:radial-gradient(at 0% 0%,rgba(56,189,248,.12) 0,transparent 50%),radial-gradient(at 100% 100%,rgba(99,102,241,.12) 0,transparent 50%);background-attachment:fixed;color:var(--text);font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;line-height:1.45;min-height:100vh;-webkit-font-smoothing:antialiased;padding-bottom:48px}
-.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}.top .back{margin-bottom:0}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}.top .back{margin-bottom:0}
 .tema-btn{font:inherit;font-size:13px;font-weight:500;color:var(--muted);background:var(--tint);padding:6px 12px;border-radius:20px;border:1px solid var(--line);cursor:pointer;white-space:nowrap}
 html[data-tema="light"]{color-scheme:light;--bg:#f3f4f6;--card:rgba(255,255,255,.92);--line:rgba(15,23,42,.12);--text:#111827;--muted:#5b6678;--accent:#0369a1;--gold:#b45309;--soft:#374151;--btn:#e2e8f0;--sel:#fff;--tint:rgba(15,23,42,.05);--rozet:rgba(180,83,9,.1)}
 html[data-tema="light"] .et{background:rgba(3,105,161,.1)}
@@ -35,6 +35,7 @@ select{flex:1;min-width:0;background:var(--sel);color:var(--text);border:1px sol
 .df{width:100%;margin-top:10px;padding:12px;background:var(--tint);color:var(--text);border:1px solid var(--line);border-radius:12px;font-size:13.5px;font-weight:600;cursor:pointer}
 .bos{text-align:center;color:var(--muted);font-size:14px;padding:28px 12px;background:var(--card);border-radius:14px;border:1px solid var(--line)}
 .not{font-size:12px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-top:18px}.not a{color:var(--accent);text-decoration:none}
+@media (min-width:860px){.wrap{max-width:860px;padding:20px 24px}}
 </style>
 <script>try{var _t=localStorage.getItem('tema');if(_t==='dark'||_t==='light')document.documentElement.dataset.tema=_t;}catch(e){}</script></head><body><div class="wrap">
 <div class="top"><a class="back" href="index.html">← Ana sayfa</a><button type="button" class="tema-btn" id="temaBtn" aria-label="Temayı değiştir"></button></div>
@@ -87,4 +88,5 @@ sek('secki');
 <script>(function(){var d=document.documentElement,b=document.getElementById('temaBtn');if(!b)return;function yaz(){var k=(d.dataset.tema||'dark')==='dark';b.textContent=k?'\u2600\uFE0F Açık':'\uD83C\uDF19 Koyu';b.setAttribute('aria-label',k?'Açık temaya geç':'Koyu temaya geç')}
 b.onclick=function(){var y=(d.dataset.tema||'dark')==='dark'?'light':'dark';d.dataset.tema=y;try{localStorage.setItem('tema',y)}catch(e){}yaz()};yaz()})();</script><script>/*geri*/(function(){try{var r=document.referrer;if(!r||r.indexOf(location.origin)!==0)return;var p=new URL(r).pathname;if(/\/(index\.html)?$/.test(p))return;var a=document.querySelector('a.back,a.back-btn');if(!a)return;var b=document.createElement('a');b.href='#';b.className=a.className;b.textContent='\u2190 Geri';b.onclick=function(e){e.preventDefault();history.back()};a.parentNode.insertBefore(b,a)}catch(e){}})();</script>
 <script>/*toast*/(function(){var t;window.toast=function(m,ms){var e=document.getElementById('toastKutu');if(!e){e=document.createElement('div');e.id='toastKutu';e.setAttribute('role','status');e.style.cssText='position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);max-width:88%;background:#1e293b;color:#f8fafc;border:1px solid rgba(148,163,184,.35);padding:12px 16px;border-radius:14px;font:600 13.5px/1.4 system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.45);opacity:0;transition:.25s;z-index:99;pointer-events:none;text-align:center';document.body.appendChild(e)}e.textContent=m;e.style.opacity=1;e.style.transform='translate(-50%,0)';clearTimeout(t);t=setTimeout(function(){e.style.opacity=0;e.style.transform='translate(-50%,20px)'},ms||4500)}})();</script>
+<script src="nav.js"></script>
 </body></html>

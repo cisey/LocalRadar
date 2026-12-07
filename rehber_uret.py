@@ -27,6 +27,7 @@ import os
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import quote
 
 from ortak import (
     C,
@@ -94,14 +95,40 @@ def _sablon_oku(ad, sablon_klasoru=SABLON_KLASOR):
 
 
 def _ek_de(ad):
-    """Yer eki: Gaziantep'te, Kilis'te, Hatay'da, İstanbul'da."""
+    """Bulunma eki: Gaziantep'te, Kilis'te, Hatay'da, İstanbul'da."""
     l = (ad or "").replace("İ", "i").replace("I", "ı").lower()
-    unluler = "aıoueiöü"
+    unluler = "aıoueiöüâîû"
     son_unlu = next((c for c in reversed(l) if c in unluler), "e")
-    arka = son_unlu in "aıou"
+    arka = son_unlu in "aıouâû"
     son = l[-1:] or "e"
     t = "t" if (son in "fstkçşhp" and son not in unluler) else "d"
     return f"{ad}'{t}{'a' if arka else 'e'}"
+
+
+def _ek_e(ad):
+    """Yönelme eki: Gaziantep'e, İstanbul'a, Antalya'ya, İzmir'e, Bolu'ya."""
+    l = (ad or "").replace("İ", "i").replace("I", "ı").lower()
+    unluler = "aıoueiöüâîû"
+    son_unlu = next((c for c in reversed(l) if c in unluler), "e")
+    arka = son_unlu in "aıouâû"
+    kayn = "y" if (l[-1:] in unluler) else ""
+    return f"{ad}'{kayn}{'a' if arka else 'e'}"
+
+
+def _populer_banner_html(populer_dosya):
+    if not populer_dosya:
+        return ""
+    u = html.escape(f"../populer/{populer_dosya}", quote=True)
+    return (
+        f'<a href="{u}" style="display:flex;align-items:center;gap:12px;margin:12px 0 4px;'
+        f'padding:14px 16px;border-radius:16px;background:var(--card);'
+        f'background:color-mix(in srgb,var(--gold) 15%,var(--card));border:1.5px solid var(--gold);'
+        f'color:var(--text);text-decoration:none;box-shadow:0 4px 14px rgba(180,120,20,.22)">'
+        f'<span style="font-size:26px">🍽</span>'
+        f'<span style="flex:1;line-height:1.25"><b style="display:block;font-size:16px">Burada neler yenir?</b>'
+        f'<span style="font-size:12.5px;color:var(--muted)">Şehrin en çok sevilen yerleri · Misafir rehberi</span></span>'
+        f'<b style="font-size:20px;color:var(--gold)">→</b></a>'
+    )
 
 
 def _balik_mi(ad, tur):
@@ -199,18 +226,27 @@ def _populer_seo_uret(cikis_dosya, il_adi):
     return _seo_blok(f"{SITE_TABAN_URL}populer/{cikis_dosya}", baslik, aciklama)
 
 
-def rehber_html_uret(veri, baslik, tarih=None, seo="", sablon_klasoru=SABLON_KLASOR, seo_dosya_adi=None, kisa_ad=None):
+def rehber_html_uret(
+    veri, baslik, tarih=None, seo="", sablon_klasoru=SABLON_KLASOR,
+    seo_dosya_adi=None, kisa_ad=None, il_adi=None, populer_dosya=None,
+):
     """Veri sözlüğünden (`{"O": ..., "I": [...]}`) `templates/rehber.html` ile temiz HTML üretir."""
     temiz = _veri_temizle(veri)
     tarih = tarih or time.strftime("%d.%m.%Y")
     if not seo and seo_dosya_adi:
         ad_kullan = kisa_ad or str(baslik).split("·")[0].strip()
         seo = _rehber_seo_uret(seo_dosya_adi, str(baslik), ad_kullan, temiz)
+    il_link = (
+        f'<a class="back" href="../il.html?il={quote(str(il_adi))}">← {html.escape(str(il_adi))}</a>'
+        if il_adi else ""
+    )
     veri_json = json.dumps(temiz, ensure_ascii=False).replace("</", "<\\/")
     return (
         _sablon_oku("rehber.html", sablon_klasoru)
         .replace("__BASLIK__", html.escape(str(baslik)))
         .replace("__SEO__", seo or "")
+        .replace("__IL_LINK__", il_link)
+        .replace("__POPULER_BANNER__", _populer_banner_html(populer_dosya))
         .replace("__TARIH__", html.escape(str(tarih)))
         .replace("__DATA__", veri_json)
     )
@@ -350,12 +386,17 @@ def populer_html_uret(veri, dosya_adi, ad=None, ust=None, tarih=None, seo="", sa
         ))
     tarih = tarih or time.strftime("%d.%m.%Y")
     ilde = _ek_de(il)
+    ile = _ek_e(il)
+    il_hedef = ust or il
+    il_link = f'<a class="geri" href="../il.html?il={quote(str(il_hedef))}">← {e(il_hedef)}</a>' if il_hedef else ""
     cipler = "".join(f'<a href="#{sid}">{e(etiket)}</a>' for sid, etiket, _ in bol)
     govde = "".join(b for _, _, b in bol)
     return (
         _sablon_oku("populer.html", sablon_klasoru)
         .replace("__ILDE__", e(ilde))
+        .replace("__ILE__", e(ile))
         .replace("__IL__", e(il))
+        .replace("__IL_LINK__", il_link)
         .replace("__UST_ON__", e(ust + " · " if ust else ""))
         .replace("__REHBER__", e(dosya_adi))
         .replace("__TB__", tb)
@@ -409,25 +450,45 @@ def derle(
         with open(yol, encoding="utf-8") as fh:
             il_verileri.append(json.load(fh))
 
+    # Önce hangi rehberlerin 'Neler yenir?' sayfası olacağını hesapla (sıçramasız gömülü banner için)
+    populer_harita = {}  # rehber_dosya_adi -> populer_dosya_adi
+    il_pop_adlar = set()
+    for d in il_verileri:
+        slug = d.get("slug") or ""
+        tum_dosya = f"{slug}-Tum-Ilceler.html"
+        _, v_tum = il_rehber_coz(d, tum_dosya)
+        if v_tum is not None:
+            cikis = f"{slug}.html"
+            populer_harita[tum_dosya] = cikis
+            il_pop_adlar.add(cikis)
+    for d in il_verileri:
+        for dosya_adi, meta in (d.get("rehberler") or {}).items():
+            if meta.get("tur") != "ilce" or dosya_adi in il_pop_adlar:
+                continue
+            _, v_ilce = il_rehber_coz(d, dosya_adi)
+            if v_ilce is not None and populer_ilce_uygun_mu(v_ilce, dosya_adi):
+                populer_harita[dosya_adi] = dosya_adi
+
     rehber_say = 0
     if rehber_uret_aktif:
         is_listesi = []
         for d in il_verileri:
+            slug = d.get("slug") or ""
+            il_adi = il_adi_duzelt(d.get("il") or slug, slug)
             rehberler = d.get("rehberler") or {}
             if rehberler:
                 for dosya_adi in rehberler:
                     meta, v_dict = il_rehber_coz(d, dosya_adi)
                     if v_dict is not None:
-                        is_listesi.append((dosya_adi, meta, v_dict))
+                        is_listesi.append((dosya_adi, il_adi, meta, v_dict))
             else:
-                slug = d.get("slug") or ""
                 dosya_adi = f"{slug}-Tum-Ilceler.html"
                 meta, v_dict = il_rehber_coz(d, dosya_adi)
                 if v_dict is not None:
-                    is_listesi.append((dosya_adi, meta, v_dict))
+                    is_listesi.append((dosya_adi, il_adi, meta, v_dict))
 
         def _yaz_rehber(gorev):
-            dosya_adi, meta, v_dict = gorev
+            dosya_adi, il_adi, meta, v_dict = gorev
             baslik = meta.get("baslik") or meta.get("ad") or dosya_adi[:-5]
             icerik = rehber_html_uret(
                 v_dict,
@@ -436,6 +497,8 @@ def derle(
                 sablon_klasoru=sablon_klasoru,
                 seo_dosya_adi=dosya_adi,
                 kisa_ad=meta.get("ad") or baslik.split("·")[0].strip(),
+                il_adi=il_adi,
+                populer_dosya=populer_harita.get(dosya_adi),
             )
             guvenli_yaz(os.path.join(rehber_hedef, dosya_adi), icerik)
             return 1
