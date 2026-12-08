@@ -15,8 +15,12 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+from xml.etree import ElementTree
 
 from ortak import DATA_IL_KLASOR, REPO_KOK
 import rehber_uret
@@ -65,6 +69,7 @@ YAYIN_KOK_DOSYALAR = [
     "yol.html",
     "enler.html",
     "il.html",
+    "il.htm",
     "mahalle.html",
     "rehberler.json",
     "ozet.json",
@@ -83,7 +88,16 @@ YAYIN_KLASORLER = [
     "rehberler",
     "populer",
     "mahalle",
+    "arama_veri",
 ]
+
+PAKET_ISARETI = ".localradar-yayin"
+PAKET_KIMLIGI = "LocalRadar yayın paketi\n"
+
+
+def _json_oku(yol):
+    with open(yol, encoding="utf-8") as dosya:
+        return json.load(dosya)
 
 
 def _betik_calistir(betik_adi, cwd=REPO_KOK):
@@ -115,8 +129,9 @@ def site_dogrula(hedef_kok):
     if eksikler:
         raise RuntimeError(f"Yayin paketinde eksik veya bos kok dosyalar var: {eksikler}")
 
-    rehberler_liste = json.load(open(os.path.join(hedef_kok, "rehberler.json"), encoding="utf-8"))
-    populer_liste = json.load(open(os.path.join(hedef_kok, "populer.json"), encoding="utf-8"))
+    kok = Path(hedef_kok)
+    rehberler_liste = _json_oku(kok / "rehberler.json")
+    populer_liste = _json_oku(kok / "populer.json")
 
     rehber_dosyalar = [f for f in os.listdir(os.path.join(hedef_kok, "rehberler")) if f.endswith(".html")]
     populer_dosyalar = [f for f in os.listdir(os.path.join(hedef_kok, "populer")) if f.endswith(".html")]
@@ -133,6 +148,25 @@ def site_dogrula(hedef_kok):
     if len(mahalle_dosyalar) < 80:
         raise RuntimeError(f"Mahalle JSON sayisi eksik: {len(mahalle_dosyalar)}")
 
+    populer_hedefler = [ad.replace("-Tum-Ilceler.html", ".html") for ad in populer_liste]
+    if set(rehberler_liste) != set(rehber_dosyalar) or set(populer_hedefler) != set(populer_dosyalar):
+        raise RuntimeError("Rehber veya Neler Yenir dizinindeki dosya adları yayın paketiyle eşleşmiyor.")
+    indeks = _json_oku(kok / "rehber_indeks.json")
+    kayip = {satir["f"] for satir in indeks} - set(rehber_dosyalar)
+    if kayip:
+        raise RuntimeError(f"Konum dizininde eksik rehberler: {sorted(kayip)}")
+    adresler = ElementTree.parse(kok / "sitemap.xml").findall("./{*}url/{*}loc")
+    if not adresler:
+        raise RuntimeError("Sitemap içinde yayın adresi yok.")
+    for etiket in adresler:
+        adres = urlsplit(etiket.text or "")
+        yol = unquote(adres.path)
+        if adres.scheme != "https" or adres.netloc != "cisey.github.io" or not yol.startswith("/LocalRadar/"):
+            raise RuntimeError(f"Sitemap adresi geçersiz: {etiket.text}")
+        hedef = kok / (yol.removeprefix("/LocalRadar/") or "index.html")
+        if not hedef.resolve().is_relative_to(kok.resolve()) or not hedef.is_file():
+            raise RuntimeError(f"Sitemap hedefi bulunamadı: {etiket.text}")
+
     # Sızıntı kontrolü: kaynak/üretim dosyaları `_site/` içinde olmamalı
     yasak = [f for f in os.listdir(hedef_kok) if f.endswith(".py") or f in ("data", "templates")]
     if yasak:
@@ -141,7 +175,71 @@ def site_dogrula(hedef_kok):
     return len(rehber_dosyalar), len(populer_dosyalar), len(mahalle_dosyalar)
 
 
+def _yayin_hedefi(klasor):
+    yol = Path(os.path.abspath(klasor))
+    hedef = yol.resolve()
+    depo = Path(REPO_KOK).resolve()
+    if yol != hedef or depo.is_relative_to(hedef):
+        raise ValueError(f"Güvenli olmayan yayın klasörü: {yol}")
+    if hedef.is_relative_to(depo):
+        ust_klasor = hedef.relative_to(depo).parts[0]
+        if ust_klasor.startswith(".") or ust_klasor in (*YAYIN_KLASORLER, "data", "templates"):
+            raise ValueError(f"Yayın klasörü kaynak diziniyle çakışıyor: {hedef}")
+    if hedef.exists():
+        isaret = hedef / PAKET_ISARETI
+        if isaret.is_symlink() or not isaret.is_file() or isaret.read_text(encoding="utf-8") != PAKET_KIMLIGI:
+            raise ValueError(f"Var olan klasör LocalRadar yayın paketi olarak işaretlenmemiş: {hedef}")
+    return hedef
+
+
+def _paketle(hedef):
+    hedef.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".localradar-", dir=hedef.parent) as gecici:
+        paket = Path(gecici) / "paket"
+        paket.mkdir()
+        for ad in YAYIN_KOK_DOSYALAR:
+            shutil.copy2(Path(REPO_KOK) / ad, paket / ad)
+        for ad in ("cerez.js", "CNAME"):
+            kaynak = Path(REPO_KOK) / ad
+            if kaynak.is_file():
+                shutil.copy2(kaynak, paket / ad)
+        for ad in YAYIN_KLASORLER:
+            if ad == "arama_veri":
+                (paket / ad).mkdir()
+                il_nolari = {r[3] for r in _json_oku(paket / "ara_veri.json")["y"]}
+                for il_no in il_nolari:
+                    dosya = Path(ad) / f"{il_no}.json"
+                    shutil.copy2(Path(REPO_KOK) / dosya, paket / dosya)
+            else:
+                shutil.copytree(Path(REPO_KOK) / ad, paket / ad)
+        (paket / ".nojekyll").touch()
+        (paket / PAKET_ISARETI).write_text(PAKET_KIMLIGI, encoding="utf-8")
+        sayilar = site_dogrula(paket)
+
+        # Doğrulama bitene kadar önceki yayını hazır tut.
+        kilit = hedef.parent / f".{hedef.name}.localradar-kilit"
+        with kilit.open("x", encoding="utf-8"):
+            pass
+        try:
+            _yayin_hedefi(hedef)
+            onceki = Path(gecici + "-onceki")
+            if hedef.exists():
+                hedef.rename(onceki)
+            try:
+                paket.rename(hedef)
+            except BaseException:
+                if onceki.exists():
+                    onceki.rename(hedef)
+                raise
+            if onceki.exists():
+                onceki.rename(Path(gecici) / "onceki")
+        finally:
+            kilit.unlink()
+    return sayilar
+
+
 def site_derle(cikti_klasoru=None, is_parcacigi=4):
+    hedef = _yayin_hedefi(cikti_klasoru) if cikti_klasoru else None
     t_bas = time.time()
     print("=== [1/5] JSON kaynagindan rehberler + 'Neler yenir?' + dizinler derleniyor ===")
     r_say, il_p, ilce_p = rehber_uret.derle(
@@ -169,32 +267,9 @@ def site_derle(cikti_klasoru=None, is_parcacigi=4):
     ad, sure, satir = _betik_calistir("seo_ekle.py")
     print(f"   -> {ad:18s} ({sure:4.1f} sn): {satir[:80]}")
 
-    if cikti_klasoru:
-        hedef = os.path.abspath(cikti_klasoru)
-        if hedef == os.path.abspath(REPO_KOK):
-            raise ValueError("--cikti klasoru depo koku ile ayni olamaz")
+    if hedef is not None:
         print(f"=== [5/5] Temiz yayin paketi hazirlaniyor: {hedef} ===")
-        if os.path.exists(hedef):
-            shutil.rmtree(hedef)
-        os.makedirs(hedef, exist_ok=True)
-
-        for d_ad in YAYIN_KOK_DOSYALAR:
-            shutil.copy2(os.path.join(REPO_KOK, d_ad), os.path.join(hedef, d_ad))
-        # İsteğe bağlı statik dosyalar (ör. cerez.js veya CNAME varsa)
-        for ek_ad in ("cerez.js", "CNAME"):
-            ek_yol = os.path.join(REPO_KOK, ek_ad)
-            if os.path.isfile(ek_yol):
-                shutil.copy2(ek_yol, os.path.join(hedef, ek_ad))
-
-        for kl in YAYIN_KLASORLER:
-            kaynak_kl = os.path.join(REPO_KOK, kl)
-            hedef_kl = os.path.join(hedef, kl)
-            shutil.copytree(kaynak_kl, hedef_kl)
-
-        with open(os.path.join(hedef, ".nojekyll"), "w", encoding="utf-8") as fh:
-            fh.write("")
-
-        n_r, n_p, n_m = site_dogrula(hedef)
+        n_r, n_p, n_m = _paketle(hedef)
         toplam_sure = time.time() - t_bas
         print(
             f"TAMAMLANDI ({toplam_sure:.1f} sn): _site dogrulandi -> "

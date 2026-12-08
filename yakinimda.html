@@ -306,23 +306,6 @@ function placeId(link){
   return m ? m[1] : link;
 }
 
-async function bolgeAdiBul(lat, lon){
-  try {
-    const ctrl = new AbortController();
-    setTimeout(() => ctrl.abort(), 2500);
-    const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=tr`, {signal: ctrl.signal});
-    const j = await r.json();
-    const ilHam = (j.principalSubdivision || '').replace(/\s*(Province|İli|İl)$/i,'').trim();
-    const ilceHam = (j.locality || j.city || '').trim();
-    const takma = { icel:'Mersin', afyon:'Afyonkarahisar', izmit:'Kocaeli', adapazari:'Sakarya', antakya:'Hatay' };
-    const fHam = fold(ilHam);
-    const eslesen = ILLER.find(([ad]) => fold(ad) === fHam) || (takma[fHam] ? ILLER.find(([ad]) => ad === takma[fHam]) : null);
-    return { il: eslesen ? eslesen[0] : null, ilce: ilceHam };
-  } catch(e) {
-    return { il: null, ilce: '' };
-  }
-}
-
 // ---- Dosya seçimi: il sınırına bakmadan, koordinata göre ----
 // Konumun çevresindeki rehber dosyalarını (bbox) seçer; yeterli mekan (≥150) bulunana kadar çevreyi büyütür.
 let yuklenenR = 0;   // şu an garanti yüklü olan yarıçap (km)
@@ -360,7 +343,7 @@ function dosyaSecEski(hedefIl, siraliIller){
   return dosyalar;
 }
 
-function seritHazirla(hedefIl, tespitIlce, ilceS){
+function seritHazirla(hedefIl, ilceS){
   const l = [];
   const kayit = ilDosyaHaritasi[hedefIl];
   if (kayit) {
@@ -369,19 +352,11 @@ function seritHazirla(hedefIl, tespitIlce, ilceS){
   }
   if (ilceS) {
     l.unshift({ ad: '📍 ' + ilceS.ad + ' Rehberini Aç', dosya: ilceS.f });
-  } else if (tespitIlce && !INDEKS) {
-    const fIlce = fold(tespitIlce);
-    const ilceDosya = tumDosyalar.find(f => {
-      const ff = fold(f.replace(/\.html?$/i,''));
-      return ff === fIlce || ff === fold(hedefIl) + fIlce;
-    });
-    if (ilceDosya) l.unshift({ ad: '📍 ' + tespitIlce + ' Rehberini Aç', dosya: ilceDosya });
   }
   return l;
 }
 
-// Konumun hangi ilçe rehberine ait olduğunu rehber indeksinden bul (konum servisinin mahalle adına güvenme:
-// "Karşıyaka" gibi mahalle adları başka ilin ilçesiyle karışıyordu).
+// Mekânların kapsadığı alanlardan yakın ilçe rehberini tahmin et.
 function ilceBul(lat, lon){
   if (!INDEKS) return null;
   const pay = 0.01;
@@ -390,7 +365,7 @@ function ilceBul(lat, lon){
     if (s.t || s.n < 5) return;
     if (lat < s.b[0] - pay || lat > s.b[2] + pay || lon < s.b[1] - pay || lon > s.b[3] + pay) return;
     const d = km(lat, lon, (s.b[0] + s.b[2]) / 2, (s.b[1] + s.b[3]) / 2);
-    if (!en || d < en.d) en = { d, ad: s.ad || s.f, f: s.f };
+    if (!en || d < en.d) en = { d, ad: s.ad || s.f, f: s.f, il: s.il };
   });
   return en;
 }
@@ -484,16 +459,13 @@ async function konumaGoreYukle(lat, lon, manuelIl, opts){
   yuklemeHatasi = 0;
 
   const siraliIller = ILLER.map(([ad, la, lo]) => ({ ad, d: km(lat, lon, la, lo) })).sort((a,b) => a.d - b.d);
-  const geoP = manuelIl ? Promise.resolve({ il: manuelIl, ilce: '' }) : bolgeAdiBul(lat, lon);
-  let dosyalar = INDEKS ? dosyaSecIndeks(lat, lon, opts.minR) : null;   // geo beklenirken dosyalar zaten hazır
-  const geo = await geoP;
-  const hedefIl = manuelIl || geo.il || siraliIller[0].ad;
-  aktifIl = manuelIl || null;
   const ilceS = manuelIl ? null : ilceBul(lat, lon);
-  const tespitIlce = ilceS ? ilceS.ad : (INDEKS ? '' : (geo.ilce || ''));
-  if (!dosyalar) dosyalar = dosyaSecEski(hedefIl, siraliIller);
+  const hedefIl = manuelIl || ilceS?.il || siraliIller[0].ad;
+  aktifIl = manuelIl || null;
+  const indeksDosyalari = INDEKS ? dosyaSecIndeks(lat, lon, opts.minR) : [];
+  const dosyalar = indeksDosyalari.length ? indeksDosyalari : dosyaSecEski(hedefIl, siraliIller);
 
-  $('rehberSerit').innerHTML = seritHazirla(hedefIl, tespitIlce, ilceS).map(s =>
+  $('rehberSerit').innerHTML = seritHazirla(hedefIl, ilceS).map(s =>
     `<a class="rehber-link" href="${yolu(s.dosya)}"><span>${esc(s.ad)}</span><span>→</span></a>`
   ).join('');
 
@@ -528,7 +500,7 @@ async function konumaGoreYukle(lat, lon, manuelIl, opts){
     x._yi = x._skor - 0.3 * Math.log(1 + x._d / 0.5);   // yakın ve iyi: skor − mesafe cezası
   });
 
-  aktifYerAdi = tespitIlce && fold(tespitIlce) !== fold(hedefIl) ? `${tespitIlce}, ${hedefIl}` : hedefIl;
+  aktifYerAdi = ilceS && fold(ilceS.ad) !== fold(hedefIl) ? `${ilceS.ad}, ${hedefIl}` : hedefIl;
   gosterAdet = 30;
   if (!opts.koru) otoAyar();
   if (yuklemeHatasi) {

@@ -8,7 +8,7 @@ if len(sys.argv) <= 1 and os.path.exists(DATA_ILCE_LISTESI):
     with open(DATA_ILCE_LISTESI, encoding='utf-8') as _fh:
         _meta = json.load(_fh).get('rehberler', [])
     sonuc = [
-        {'f': r['f'], 'ad': r['ad'], 'n': r['n_koord'], 'b': r['b'], 'k': r['k'], 't': r['t'], 'kap': r['kap']}
+        {'f': r['f'], 'ad': r['ad'], 'il': r['il'], 'n': r['n_koord'], 'b': r['b'], 'k': r['k'], 't': r['t'], 'kap': r['kap']}
         for r in _meta if r.get('n_koord') and r.get('b')
     ]
     guvenli_json_yaz(OUT, sonuc)

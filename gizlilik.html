@@ -13,10 +13,10 @@ button{padding:9px 14px;border-radius:10px;border:1px solid var(--ac);background
 <div class="c">
 <h2>Kısaca</h2><p>Local Radar, hesap ve üyelik gerektirmeyen kişisel bir projedir. Ad, e-posta gibi kişisel bilgilerini istemiyoruz ve sunucuda saklamıyoruz.</p>
 <h2>İstatistik ve çerez</h2><p>Bu sitede izleme, reklam ya da analiz çerezi kullanılmıyor. Ziyaretçi istatistiği toplamıyoruz.</p>
-<h2>Konum</h2><p>"Yakınımdakiler" gibi özellikler konumunu yalnızca sen izin verirsen kullanır. Konum bilgisi tarayıcında işlenir, bizim sunucumuza gönderilmez.</p>
+<h2>Konum</h2><p>Tarayıcı konumu, izin verdiğinde kullanılır. Yakınımdakiler, mesafeleri ve bölge adını tarayıcında, Local Radar’ın rehber dizininden hesaplar. Bölge adı bir tahmindir.</p>
 <h2>Tarayıcıda saklananlar</h2><p>Tema seçimi gibi ayarlar yalnızca senin tarayıcında (localStorage) saklanır.</p>
 <h2>Üçüncü taraf hizmetler</h2><p>Haritalar OpenStreetMap karoları ve yazı tipleri Google Fonts üzerinden yüklenebilir. Bu sırada IP adresin ilgili hizmete iletilir. Mekan bağlantıları seni Google Haritalar'a götürür; orada Google'ın kendi gizlilik koşulları geçerlidir.</p>
 <h2>Haklarının kullanımı</h2><p>6698 sayılı KVKK kapsamındaki haklarını kullanmak ya da soru sormak için <a href="https://github.com/cisey/LocalRadar/issues" target="_blank" rel="noopener">GitHub sayfamızdan</a> bize yazabilirsin.</p>
-<p><small>Son güncelleme: 3 Aralık 2026. Veri kaynakları ve puanlama için <a href="puanlama.html">Puanlama Nasıl Çalışır?</a> sayfasına bak.</small></p>
+<p><small>Son güncelleme: 9 Aralık 2026. Veri kaynakları ve puanlama için <a href="puanlama.html">Puanlama Nasıl Çalışır?</a> sayfasına bak.</small></p>
 </div></div>
 <script>/*temaSenkron*/(function(){function u(){try{var v=localStorage.getItem('tema');if(v!=='light'&&v!=='dark')return;document.documentElement.dataset.tema=v;var k=v==='dark';document.querySelectorAll('.tema-btn,#temaBtn').forEach(function(b){b.textContent=k?'\u2600\uFE0F Açık':'\uD83C\uDF19 Koyu';b.setAttribute('aria-label',k?'Açık temaya geç':'Koyu temaya geç')})}catch(e){}}addEventListener('pageshow',function(e){if(e.persisted)u()});addEventListener('storage',function(e){if(e.key==='tema')u()});document.addEventListener('visibilitychange',function(){if(!document.hidden)u()})})();</script><script src="nav.js"></script></body></html>

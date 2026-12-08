@@ -9,7 +9,7 @@ Bu depo, [Local Radar](https://github.com/cisey/local-radar) projesinin canlı �
 ## ✨ Özellikler ve Keşif Sayfaları
 
 - 📱 **Telefon öncelikli tasarım & Koyu/Açık tema:** Hızlı açılan arayüz, katlanır filtre çekmecesi ve tarayıcıda hatırlanan `☀️ Açık` / `🌙 Koyu` tema geçişi
-- 🔎 **Türkiye Geneli Arama (`ara.html`):** 81 ilde yemek veya mekan adına göre anlık arama, kategori/il filtresi ve konuma göre sıralama
+- 🔎 **Türkiye Geneli Arama (`ara.html`):** 81 ilde yemek veya mekan adına göre arama, kategori/il filtresi ve konuma göre sıralama. İl seçildiğinde yalnızca o ilin arama verisi yüklenir.
 - 📍 **Yakınımdakiler (`yakinimda.html`) & Harita (`harita.html`, `bolge.html`):** Bulunduğun konuma en yakın iyi mekanlar veya Türkiye haritasından il/ilçe seçimi
 - 🏛️ **İl & Mahalle Sayfaları (`il.html`, `mahalle.html`):** Her ilin öne çıkan kategorisi, ilçeleri, mahalle bazlı en iyi yerleri, TÜRKPATENT coğrafi işaretli tescilli lezzetleri ve gurman seçkileri
 - 🏆 **Özel Seçkiler (`kesfet.html`):**
@@ -51,7 +51,7 @@ Bu depo **tek doğruluk kaynağı (Single Source of Truth)** olarak yapılandır
      - `seo_ekle.py` ile canonical, Open Graph, `schema.org/ItemList`, `sitemap.xml` ve `robots.txt` üretir,
      - `_site/` paketini bütünlük kontrolünden geçirip `actions/deploy-pages` ile doğrudan GitHub Pages'a yayınlar.
    - Türetilmiş HTML ve dizin dosyaları `.gitignore` ile repo geçmişinin dışında tutulur; böylece repo şişmez ve bot kaynaklı merge çakışması yaşanmaz.
-   - Yerelde tam önizleme derlemek için: `python site_derle.py --cikti _site` (tek il için `python rehber_uret.py --il Gaziantep`).
+   - Yerelde tam önizleme derlemek için `python site_derle.py --cikti _site` komutunu çalıştır (tek il için `python rehber_uret.py --il Gaziantep`). Eski derleyiciden kalma bir çıktı klasörü varsa ilk derlemede yeni bir klasör adı kullan. Derleyici, doğrulamadan sonra kendi işaretini taşıyan yayın paketini yeniler.
 
 ## 🗺️ Veri Kaynakları ve Lisanslar
 
