@@ -3,7 +3,7 @@ Kullanim: LocalRadar klasorunde  python seo_ekle.py   (rehberleri yeniden uretti
 import re,glob,os,html
 BASE='https://cisey.github.io/LocalRadar/'
 OZEL={'index.html':'Türkiye\'nin yeme-içme rehberi: 81 il, 600+ ilçede Google puanı ve yorum sayısına göre en iyi restoran, kafe ve lokantalar.',
-'kesfet.html':'Local Radar\'ın tüm keşif sayfaları: gizli cevherler, imza lezzetler, yürünebilir kümeler, yol üstü molalar ve daha fazlası.',
+'kesfet.html':'Lezzet Atlası\'ın tüm keşif sayfaları: gizli cevherler, imza lezzetler, yürünebilir kümeler, yol üstü molalar ve daha fazlası.',
 'ara.html':'Türkiye genelinde mekan, yemek ve ilçe ara; puana ve yoruma göre sırala.',
 'yakinimda.html':'Bulunduğun yere en yakın yüksek puanlı restoran, kafe ve lokantalar.',
 'yol.html':'Yolculukta güzergah üstündeki en iyi lezzet duraklarını bul.',
@@ -16,15 +16,15 @@ OZEL={'index.html':'Türkiye\'nin yeme-içme rehberi: 81 il, 600+ ilçede Google
 'ulusal.html':'Türkiye genelinde en popüler restoran ve kafeler.',
 'harita.html':'Türkiye haritasında il il yeme-içme rehberi.',
 'bolge.html':'Bölge bölge yeme-içme haritası.',
-'puanlama.html':'Local Radar mekanları nasıl puanlıyor ve sıralıyor? Güvenilir Skor, veri kaynakları ve filtreler.',
-'gizlilik.html':'Local Radar gizlilik ve çerez bilgilendirmesi.',
+'puanlama.html':'Lezzet Atlası mekanları nasıl puanlıyor ve sıralıyor? Güvenilir Skor, veri kaynakları ve filtreler.',
+'gizlilik.html':'Lezzet Atlası gizlilik ve çerez bilgilendirmesi.',
 'il.html':'İl sayfası: ilin en iyi mekanları, ilçeler, mahalleler, tescilli lezzetler ve gurman tavsiyeleri.',
 'ilce.html':'İlçenin en yüksek puanlı yıldız mekanları.'}
 SKIP={'mahalle.html','ulusal_sablon.html','404.html'}
 def blok(url,title,desc,tur='website'):
     d=html.escape(desc,quote=True);t=html.escape(title,quote=True)
     return ('<!--seo--><meta name="description" content="%s"><link rel="canonical" href="%s">'
-     '<meta property="og:type" content="%s"><meta property="og:site_name" content="Local Radar"><meta property="og:locale" content="tr_TR">'
+     '<meta property="og:type" content="%s"><meta property="og:site_name" content="Lezzet Atlası"><meta property="og:locale" content="tr_TR">'
      '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">'
      '<meta name="twitter:card" content="summary"><meta name="twitter:title" content="%s"><meta name="twitter:description" content="%s"><!--/seo-->')%(d,url,tur,t,d,url,t,d)
 SRI={
@@ -45,7 +45,7 @@ def itemlist(h,url,ad):
     L=[x for x in V.get('I',[]) if not x.get('u')]
     L.sort(key=lambda x:-x.get('s',0));L=L[:10]
     if not L:return ''
-    d={"@context":"https://schema.org","@type":"ItemList","name":ad+" · Local Radar","url":url,"itemListElement":[{"@type":"ListItem","position":i+1,"name":x['n']} for i,x in enumerate(L)]}
+    d={"@context":"https://schema.org","@type":"ItemList","name":ad+" · Lezzet Atlası","url":url,"itemListElement":[{"@type":"ListItem","position":i+1,"name":x['n']} for i,x in enumerate(L)]}
     return '<!--ld--><script type="application/ld+json">'+json.dumps(d,ensure_ascii=False).replace('</','<\\/')+'</script><!--/ld-->'
 GA=re.compile(r'(?:<!-- Google tag \(gtag\.js\) -->\s*)?<script async src="https://www\.googletagmanager\.com/gtag/js\?id=G-8E6VV7GT3C"></script>\s*<script>.*?</script>',re.S)
 TEMA_JS="<script>/*temaSenkron*/(function(){function u(){try{var v=localStorage.getItem('tema');if(v!=='light'&&v!=='dark')return;document.documentElement.dataset.tema=v;var k=v==='dark';document.querySelectorAll('.tema-btn,#temaBtn').forEach(function(b){b.textContent=k?'\\u2600\\uFE0F Açık':'\\uD83C\\uDF19 Koyu';b.setAttribute('aria-label',k?'Açık temaya geç':'Koyu temaya geç')})}catch(e){}}addEventListener('pageshow',function(e){if(e.persisted)u()});addEventListener('storage',function(e){if(e.key==='tema')u()});document.addEventListener('visibilitychange',function(){if(!document.hidden)u()})})();</script>"
@@ -70,7 +70,7 @@ for fn in sorted(glob.glob('*.html')):
     if fn=='il.html':
         uygula(fn,BASE+'il.html',OZEL[fn]);urls.append(BASE+fn);continue
     u=BASE if fn=='index.html' else BASE+fn
-    if uygula(fn,u,OZEL.get(fn,'Local Radar · yeme-içme keşif rehberi.')):urls.append(u)
+    if uygula(fn,u,OZEL.get(fn,'Lezzet Atlası · yeme-içme keşif rehberi.')):urls.append(u)
 import sys
 ZORLA = '--zorla' in sys.argv
 n=0
@@ -95,7 +95,7 @@ for fn in sorted(glob.glob('populer/*.html')):
             urls.append(BASE+fn);p+=1;continue
     h=open(fn,encoding='utf-8',errors='ignore').read();m=re.search(r'<title>([^<]*)</title>',h)
     ad=html.unescape(m.group(1)).split('·')[0].strip() if m else os.path.basename(fn)[:-5]
-    if uygula(fn,BASE+fn,'%s için en popüler yerler ve yenilecek lezzetler: Google puanı ve yorum sayısına göre sıralı Local Radar listesi.'%ad):urls.append(BASE+fn);p+=1
+    if uygula(fn,BASE+fn,'%s için en popüler yerler ve yenilecek lezzetler: Google puanı ve yorum sayısına göre sıralı Lezzet Atlası listesi.'%ad):urls.append(BASE+fn);p+=1
 # il sayfalari
 ils=re.search(r'const IL_SAYFA = \[(.*?)\]',open('index.html',encoding='utf-8').read(),re.S)
 if ils:
