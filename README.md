@@ -1,4 +1,4 @@
-# 🌐 Local Radar · Canlı Rehberler
+# 🌐 Lezzet Atlası · Canlı Rehberler
 
 Türkiye'nin **81 ilinin tamamı ve 600 ilçesi** (toplam **681 rehber · 172.000+ mekan**) için hazırlanmış, Google Haritalar verisine dayalı etkileşimli yeme-içme ve keşif rehberleri.
 
