@@ -1,0 +1,49 @@
+/* Mobil il rehberi önizlemesi. Canlı il.html kendi temasını kullanır. */
+html[data-tema="light"] {
+  --bg: #f7f4eb;
+  --card: #fffdf8;
+  --line: #dcded0;
+  --text: #203c32;
+  --muted: #526358;
+  --accent: #285e48;
+  --gold: #79501b;
+  --soft: #40574a;
+  --btn: #e6ebde;
+  --sel: #fffdf8;
+  --tint: #edefe4;
+  --rozet: #f7e7c5;
+}
+body { background-image: none; }
+.wrap { width: 100%; max-width: 920px; }
+.top { justify-content: space-between; }
+.back, .tema-btn { min-height: 44px; display: inline-flex; align-items: center; }
+.atlas-preview-hero {
+  background: #19392e;
+  color: #fff8df;
+  border-radius: 18px;
+  padding: clamp(20px, 5vw, 40px);
+  margin-bottom: 14px;
+}
+.atlas-preview-hero h1 { font: normal clamp(34px, 8vw, 62px)/1.03 Georgia, serif; overflow-wrap: anywhere; }
+.atlas-preview-hero .ac { color: #f4e8c9; margin: 10px 0 0; }
+.atlas-preview-kicker { color: #ebc47e; font-size: .8rem; font-weight: 750; margin: 0 0 8px; }
+#ilsec, #mahf select { min-height: 46px; font-size: 1rem; }
+.kb { font: normal 27px/1.18 Georgia, serif; color: var(--text); text-transform: none; letter-spacing: 0; margin: 25px 0 11px; }
+.iz.b2 { gap: 10px; }
+.iz.b2 a.ust { border-color: var(--line); background: var(--card); }
+.iz.b2 a.ust:last-child { background: #234f3d; color: #fff8df; border-color: #234f3d; }
+.iz.b2 a.ust:last-child small { color: #f4e8c9; }
+.il-gecis { margin-bottom: 14px; }
+.il-gecis .ch .c { border-radius: 10px; }
+.il-gecis .ch a { min-height: 44px; }
+.ac2, .mahalle-satir { border-radius: 12px; }
+.ac2 summary, a.ac2, .mahalle-satir { min-height: 58px; }
+.ac2 .t { min-width: 0; overflow-wrap: anywhere; }
+.mahalle-baslik button { min-height: 44px; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+@media (max-width: 480px) {
+  .wrap { padding: 12px; }
+  .iz.b2 > a { min-width: 0; overflow-wrap: anywhere; }
+  .il-gecis .ch { gap: 6px; }
+  .il-gecis .ch .c a { padding-inline: 9px; }
+}

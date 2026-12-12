@@ -192,6 +192,28 @@ def _yayin_hedefi(klasor):
     return hedef
 
 
+def _il_onizlemesini_uret(paket):
+    """Tam il rehberini güncel verileriyle ayrı bir test sayfasında göster."""
+    rehber = (paket / "il.html").read_text(encoding="utf-8")
+    css = (Path(REPO_KOK) / "il_onizleme.css").read_text(encoding="utf-8")
+    degisiklikler = (
+        ("<head>", '<head><meta name="robots" content="noindex">'),
+        ("</style>", f"</style><style>\n{css}</style>"),
+        ('<html lang="tr">', '<html lang="tr" data-tema="light">'),
+        (
+            '<h1>📍 İl</h1>\n<p class="ac" id="ac"></p>',
+            '<div class="atlas-preview-hero"><p class="atlas-preview-kicker">'
+            'Lezzet Atlası · İl rehberi</p><h1>İl seç</h1><p class="ac" id="ac"></p></div>',
+        ),
+        ('q=param.get("il")||""', 'q=param.get("il")||"Gaziantep"'),
+        ('location.href="il.html?il="', 'location.href="test.html?il="'),
+        ('textContent="📍 "+cur.il', 'textContent=cur.il'),
+    )
+    for eski, yeni in degisiklikler:
+        rehber = rehber.replace(eski, yeni, 1)
+    (paket / "test.html").write_text(rehber, encoding="utf-8")
+
+
 def _paketle(hedef):
     hedef.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".localradar-", dir=hedef.parent) as gecici:
@@ -199,8 +221,8 @@ def _paketle(hedef):
         paket.mkdir()
         for ad in YAYIN_KOK_DOSYALAR:
             shutil.copy2(Path(REPO_KOK) / ad, paket / ad)
-        # Varsa bağımsız tasarım önizlemesini de yayınla.
-        for ad in ("cerez.js", "CNAME", "test.html"):
+        _il_onizlemesini_uret(paket)
+        for ad in ("cerez.js", "CNAME"):
             kaynak = Path(REPO_KOK) / ad
             if kaynak.is_file():
                 shutil.copy2(kaynak, paket / ad)
