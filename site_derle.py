@@ -199,7 +199,8 @@ def _paketle(hedef):
         paket.mkdir()
         for ad in YAYIN_KOK_DOSYALAR:
             shutil.copy2(Path(REPO_KOK) / ad, paket / ad)
-        for ad in ("cerez.js", "CNAME"):
+        # Varsa bağımsız tasarım önizlemesini de yayınla.
+        for ad in ("cerez.js", "CNAME", "test.html"):
             kaynak = Path(REPO_KOK) / ad
             if kaynak.is_file():
                 shutil.copy2(kaynak, paket / ad)
