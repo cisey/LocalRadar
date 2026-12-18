@@ -1,5 +1,7 @@
 # 🌐 Lezzet Atlası · Canlı Rehberler
 
+**Kod lisansı:** [MIT](LICENSE), yalnızca `cisey` tarafından yazılan özgün kodu kapsar. Mekân kayıtları, puan ve yorum verileri, harita, sınır, görsel ve üçüncü taraf içerikler kendi kaynak koşullarına tabidir.
+
 Türkiye'nin **81 ilinin tamamı ve 600 ilçesi** (toplam **681 rehber · 172.000+ mekan**) için hazırlanmış, Google Haritalar verisine dayalı etkileşimli yeme-içme ve keşif rehberleri.
 
 Bu depo, [Local Radar](https://github.com/cisey/local-radar) projesinin canlı çıktılarını, yapılandırılmış il veri katmanını (`data/iller/*.json`) ve Türkiye geneli keşif sayfalarını üreten betikleri barındırır; **GitHub Pages** üzerinden yayınlanır.
