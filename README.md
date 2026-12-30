@@ -1,3 +1,13 @@
+# LocalRadar (Arşiv) — Yemek Atlası taşındı
+
+**Güncel proje:** [cisey/yemek](https://github.com/cisey/yemek) · [Yemek Atlası](https://cisey.github.io/yemek/).
+
+Bu depo artık güncellenmeyecek. Eski HTML bağlantıları güncel adrese yönlendirilir. Kaynak dosyaları ve Git geçmişi korunur; bu depodan yeni mekân verisi yayımlanmaz. Masaüstü tarama programı ayrı depodadır: [cisey/local-radar](https://github.com/cisey/local-radar).
+
+---
+
+## Tarihsel proje açıklaması (arşiv öncesi)
+
 # 🌐 Lezzet Atlası · Canlı Rehberler
 
 **Kod lisansı:** [MIT](LICENSE), yalnızca `cisey` tarafından yazılan özgün kodu kapsar. Mekân kayıtları, puan ve yorum verileri, harita, sınır, görsel ve üçüncü taraf içerikler kendi kaynak koşullarına tabidir.
@@ -6,7 +16,7 @@ Türkiye'nin **81 ilinin tamamı ve 600 ilçesi** (toplam **681 rehber · 172.00
 
 Bu depo, [Local Radar](https://github.com/cisey/local-radar) projesinin canlı çıktılarını, yapılandırılmış il veri katmanını (`data/iller/*.json`) ve Türkiye geneli keşif sayfalarını üreten betikleri barındırır; **GitHub Pages** üzerinden yayınlanır.
 
-👉 **Canlı site:** [https://cisey.github.io/LocalRadar/](https://cisey.github.io/LocalRadar/)
+👉 **Canlı site:** [https://cisey.github.io/yemek/](https://cisey.github.io/yemek/)
 
 ## ✨ Özellikler ve Keşif Sayfaları
 
@@ -34,7 +44,7 @@ Rehberler yalnızca puana ya da yalnızca yorum sayısına göre dizilmez. Az sa
 - İlçe rehberlerinin üstündeki **En iyi 10** kutusuna yalnızca puanı **4,3+** ve yeterli yorumu olan yerler girer; çeşitlilik için aynı türden en fazla 3 yer yer alır (il birleşik rehberlerinde bunun yerine o ilin **Neler Yenir?** misafir rehberi sunulur).
 - Aynı mekan farklı taramalarda birden fazla kez bulunsa bile Google mekan kimliğine göre tek kayda indirilir.
 
-Tüm formüller, özel seçki kuralları ve canlı hesap makinesi için: [Puanlama nasıl çalışıyor?](https://cisey.github.io/LocalRadar/puanlama.html)
+Tüm formüller, özel seçki kuralları ve canlı hesap makinesi için: [Puanlama nasıl çalışıyor?](https://cisey.github.io/yemek/puanlama.html)
 
 ## 🛠️ Mimari ve Veri Akışı
 
@@ -65,7 +75,7 @@ Bu depo **tek doğruluk kaynağı (Single Source of Truth)** olarak yapılandır
 ## 🤝 İlgili Projeler
 
 - [cisey/local-radar](https://github.com/cisey/local-radar): Modüler Python tarayıcı (`local_radar/`), masaüstü arayüzü, şablonlar ve gece tarama otomasyonu
-- [Gizlilik ve Çerez Bilgilendirmesi](https://cisey.github.io/LocalRadar/gizlilik.html)
+- [Gizlilik ve Çerez Bilgilendirmesi](https://cisey.github.io/yemek/gizlilik.html)
 
 ## ⚠️ Uyarı
 
