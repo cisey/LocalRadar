@@ -1,4 +1,4 @@
-name: Siteyi Derle ve Yayinla (GitHub Pages)
+name: Eski LocalRadar adreslerini Yemek Atlasina yonlendir
 
 on:
   push:
@@ -26,8 +26,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Tum siteyi data/iller/*.json kaynagindan derle ve dogrula
-        run: python3 site_derle.py --cikti _site
+      - name: Yalniz dogrulanmis HTML yonlendirmelerini olustur
+        run: |
+          python3 -m unittest test_redirect_site.py
+          python3 redirect_site.py --cikti _site
 
       - name: Pages paketini yukle
         uses: actions/upload-pages-artifact@v3
